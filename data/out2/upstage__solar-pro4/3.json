@@ -1,0 +1,86 @@
+{
+  "title": "Космически кораб в школата",
+  "duration": 30,
+  "setting": "schoolyard",
+  "lang_note": "Child describes a spaceship landing in the schoolyard, an alien coming out and giving Mimi a glowing stone, then the ship flying away.",
+  "unsupported": [
+    "glowing stone effect approximated by alternating color + sparkle particles; no persistent emissive glow in the vocabulary",
+    "realistic alien design built from simple primitives (no library alien available)"
+  ],
+  "assets": [
+    {
+      "id": "spaceship",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "body", "shape": "cylinder", "size": [1.4, 0.5, 1.2], "color": "#c0c8d8"},
+        {"id": "cabin", "shape": "hemisphere", "size": [0.9, 0.5, 1.0], "parent": "body", "pos": [0, 0.5, 0], "color": "#dde3ee"},
+        {"id": "wing_left", "shape": "box", "size": [0.15, 0.05, 0.8], "parent": "body", "pos": [-0.85, 0.1, 0], "color": "#a8b4c8"},
+        {"id": "wing_right", "shape": "box", "size": [0.15, 0.05, 0.8], "parent": "body", "pos": [0.85, 0.1, 0], "color": "#a8b4c8"},
+        {"id": "panels", "shape": "box", "size": [1.3, 0.4, 0.8], "parent": "body", "pos": [0, -0.1, -0.5], "color": "#9aa6bc"},
+        {"id": "legs_left", "shape": "cylinder", "size": [0.1, 0.3, 0.1], "parent": "body", "pos": [-0.5, -0.25, 0.6], "color": "#7a8596"},
+        {"id": "legs_right", "shape": "cylinder", "size": [0.1, 0.3, 0.1], "parent": "body", "pos": [0.5, -0.25, 0.6], "color": "#7a8596"}
+      ]
+    },
+    {
+      "id": "alien",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {"id": "head", "shape": "sphere", "size": [0.5, 0.5, 0.5], "color": "#9bc4e8"},
+        {"id": "eye_left", "shape": "sphere", "size": [0.12, 0.12, 0.12], "parent": "head", "pos": [-0.14, 0.12, 0.45], "color": "#ffcc55"},
+        {"id": "eye_right", "shape": "sphere", "size": [0.12, 0.12, 0.12], "parent": "head", "pos": [0.14, 0.12, 0.45], "color": "#ffcc55"},
+        {"id": "body", "shape": "capsule", "size": [0.7, 0.6, 0.4], "color": "#5f8fb8"},
+        {"id": "arm_left", "shape": "cylinder", "size": [0.1, 0.55, 0.1], "parent": "body", "pos": [-0.35, 0.2, 0], "color": "#5f8fb8"},
+        {"id": "arm_right", "shape": "cylinder", "size": [0.1, 0.55, 0.1], "parent": "body", "pos": [0.35, 0.2, 0], "color": "#5f8fb8"},
+        {"id": "leg_left", "shape": "cylinder", "size": [0.16, 0.5, 0.16], "parent": "body", "pos": [-0.2, -0.6, 0], "color": "#3a5a7a"},
+        {"id": "leg_right", "shape": "cylinder", "size": [0.16, 0.5, 0.16], "parent": "body", "pos": [0.2, -0.6, 0], "color": "#3a5a7a"}
+      ],
+      "joints": [
+        {"id": "jow", "part": "head", "pivot": [0, 0.5, 0], "axis": "y"},
+        {"id": "jarm_l", "part": "arm_left", "pivot": [0, 0.55, 0], "axis": "z"},
+        {"id": "jarm_r", "part": "arm_right", "pivot": [0, 0.55, 0], "axis": "z"}
+      ]
+    },
+    {
+      "id": "glow_stone",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "stone", "shape": "sphere", "size": [0.18, 0.18, 0.18], "color": "#55ccff"}
+      ]
+    },
+    {
+      "id": "mimi",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 2, "actor": "camera_operator", "action": "camera", "params": {"shot": "wide", "target": "spaceship"}},
+    {"t": 2.5, "dur": 4, "actor": "spaceship", "action": "fly_path", "params": {"path": [{"anchor": "roof_eave", "offset": [1, 0.6, 1]}, {"anchor": "schoolyard", "offset": [0, 0, 0]}]}},
+    {"t": 6.5, "dur": 1.5, "actor": "alien", "action": "spawn", "params": {"at": {"anchor": "spaceship", "offset": [0, 0.5, 0]}, "facing": 180}},
+    {"t": 8, "dur": 2, "actor": "alien", "action": "move_to", "params": {"to": {"anchor": "schoolyard", "offset": [2, 0, 0]}, "gait": "walk"}},
+    {"t": 10, "dur": 1, "actor": "mimi", "action": "place", "params": {"at": {"anchor": "schoolyard", "offset": [2.5, 0, -0.5]}, "facing": -90}},
+    {"t": 11, "dur": 3, "actor": "mimi", "action": "play_anim", "params": {"name": "stand"}},
+    {"t": 11.5, "dur": 1.5, "actor": "alien", "action": "play_anim", "params": {"name": "wave"}},
+    {"t": 13, "dur": 0.5, "actor": "glow_stone", "action": "spawn", "params": {"at": {"anchor": "alien", "offset": [0, -0.5, 0]}, "facing": 270}},
+    {"t": 13.5, "dur": 0.2, "actor": "alien", "action": "attach", "params": {"to": "mimi", "slot": "hand_right", "offset": [0, 0, 0]}},
+    {"t": 14, "dur": 1, "actor": "mimi", "action": "say", "params": {"text_bg": "Вау, какво е това?"}},
+    {"t": 14, "dur": 2, "actor": "glow_stone", "action": "set_prop", "params": {"prop": "color", "value": "#aaddff"}},
+    {"t": 14, "dur": 2, "actor": "glow_stone", "action": "emit_particles", "params": {"type": "sparkles", "from": {"actor": "glow_stone"}, "rate": 8}},
+    {"t": 16, "dur": 2, "actor": "mimi", "action": "say", "params": {"text_bg": "Браво, чудо камък!"}},
+    {"t": 17, "dur": 1, "actor": "alien", "action": "play_anim", "params": {"name": "clap"}},
+    {"t": 18.5, "dur": 1.5, "actor": "alien", "action": "move_to", "params": {"to": {"anchor": "schoolyard", "offset": [0.5, 0, 0]}, "gait": "walk"}},
+    {"t": 20, "dur": 1, "actor": "glow_stone", "action": "detach", "params": {"at": {"anchor": "mimi", "offset": [0.4, 0, 0]}}},
+    {"t": 21, "dur": 0.5, "actor": "alien", "action": "rotate", "params": {"target": "jow", "axis": "x", "degrees": -20}},
+    {"t": 21.5, "dur": 1, "actor": "alien", "action": "play_anim", "params": {"name": "wave"}},
+    {"t": 22, "dur": 2, "actor": "alien", "action": "move_to", "params": {"to": {"anchor": "schoolyard", "offset": [2.2, 0, 0]}, "gait": "walk"}},
+    {"t": 23, "dur": 0.5, "actor": "alien", "action": "rotate", "params": {"target": "jow", "axis": "x", "degrees": 20}},
+    {"t": 24, "dur": 1, "actor": "alien", "action": "despawn", "params": {}},
+    {"t": 24.5, "dur": 4, "actor": "spaceship", "action": "play_anim", "params": {"name": "spin", "loop": false}},
+    {"t": 25.5, "dur": 3, "actor": "spaceship", "action": "fly_path", "params": {"path": [{"anchor": "schoolyard", "offset": [0, 0.3, 0]}, {"anchor": "sky_above_school", "offset": [0, 3, 0]}]}},
+    {"t": 29, "dur": 0.5, "actor": "glow_stone", "action": "set_prop", "params": {"prop": "color", "value": "#55ccff"}}
+  ]
+}

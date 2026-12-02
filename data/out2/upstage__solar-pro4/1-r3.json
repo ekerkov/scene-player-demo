@@ -1,0 +1,68 @@
+{
+  "title": "Драконът в училището",
+  "duration": 28,
+  "setting": "roof",
+  "lang_note": "Child imagines a dragon flying over the school, landing on the roof, breathing fire, then turning into a child who sits on a swing and swings its legs.",
+  "unsupported": [
+    "approximated dragon fire by spitting fire particles (no flame/damage effect)",
+    "approximated 'breathing fire' as burst fire particles from the dragon's mouth for a few seconds",
+    "transform_into into a child in this vocabulary is a visual swap without age/shape tween",
+    "child 'sitting on the swing' modeled as attach to swing asset with offset (no explicit sit-on-swing animation)"
+  ],
+  "assets": [
+    {
+      "id": "dragon",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {"id":"body","shape":"capsule","size":[0.9,1.4,0.9],"pos":[0,0.7,0],"color":"#c8302a"},
+        {"id":"neck","shape":"cylinder","size":[0.3,0.9,0.3],"pos":[0,1.4,0.2],"rot":[10,0,0],"color":"#c8302a"},
+        {"id":"head","shape":"cone","size":[0.5,0.6,0.5],"pos":[0,1.9,0.4],"rot":[20,0,0],"color":"#d8403a"},
+        {"id":"wing_left","shape":"box","size":[2.2,0.1,0.7],"pos":[-1.1,1.2,0.0],"color":"#d8d830"},
+        {"id":"wing_right","shape":"box","size":[2.2,0.1,0.7],"pos":[1.1,1.2,0.0],"color":"#d8d830"},
+        {"id":"tail","shape":"capsule","size":[0.25,1.2,0.25],"pos":[0,0.2,-0.7],"rot":[0,0,30],"color":"#c8302a"},
+        {"id":"leg_left","shape":"capsule","size":[0.18,0.5,0.18],"pos":[-0.4,0.2,0.4],"color":"#a0201c"},
+        {"id":"leg_right","shape":"capsule","size":[0.18,0.5,0.18],"pos":[0.4,0.2,0.4],"color":"#a0201c"}
+      ],
+      "joints": [
+        {"id":"wing_left","part":"wing_left","pivot":[-1.1,1.2,0.0],"axis":"z"},
+        {"id":"wing_right","part":"wing_right","pivot":[1.1,1.2,0.0],"axis":"z"}
+      ]
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "swing_set",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id":"frame_left","shape":"cylinder","size":[0.12,1.8,0.12],"pos":[-0.7,0.9,0],"color":"#8a5a2b"},
+        {"id":"frame_right","shape":"cylinder","size":[0.12,1.8,0.12],"pos":[0.7,0.9,0],"color":"#8a5a2b"},
+        {"id":"top_bar","shape":"box","size":[1.6,0.1,0.1],"pos":[0,1.85,0],"color":"#8a5a2b"},
+        {"id":"rope_left","shape":"capsule","size":[0.05,1.0,0.05],"pos":[-0.5,1.25,0],"color":"#3a3a3a"},
+        {"id":"rope_right","shape":"capsule","size":[0.05,1.0,0.05],"pos":[0.5,1.25,0],"color":"#3a3a3a"},
+        {"id":"seat","shape":"box","size":[0.8,0.05,0.06],"pos":[0,0.75,0],"color":"#d05030"}
+      ]
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 2, "actor": "camera_0", "action": "camera", "params": {"shot": "wide", "target": "dragon"}},
+    {"t": 0, "dur": 0, "actor": "dragon", "action": "place", "params": {"at": {"anchor": "sky_above_school", "offset": [0, 8, -6]}, "facing": -30}},
+    {"t": 0, "dur": 4, "actor": "dragon", "action": "fly_path", "params": {"path": [{"anchor": "sky_above_school", "offset": [0, 8, -6]}, {"anchor": "roof_eave", "offset": [1, 4, 0]}, {"anchor": "roof_eave", "offset": [-0.2, 1.2, 0.4]}]}},
+    {"t": 4.0, "dur": 1.0, "actor": "dragon", "action": "play_anim", "params": {"name": "land"}},
+    {"t": 5.0, "dur": 0.5, "actor": "dragon", "action": "play_anim", "params": {"name": "stand"}},
+    {"t": 5.5, "dur": 2.0, "actor": "dragon", "action": "emit_particles", "params": {"type": "fire", "from": {"anchor": "roof_eave", "offset": [-0.2, 1.9, 0.4]}}},
+    {"t": 7.5, "dur": 0, "actor": "dragon", "action": "rotate", "params": {"target": "whole", "axis": "x", "degrees": 75}},
+    {"t": 8.0, "dur": 1.0, "actor": "dragon", "action": "transform_into", "params": {"to": "child_1"}},
+    {"t": 8.8, "dur": 0, "actor": "child_1", "action": "place", "params": {"at": {"anchor": "roof_eave", "offset": [-0.2, 1.2, 0.4]}, "facing": 90}},
+    {"t": 9.0, "dur": 1.0, "actor": "child_1", "action": "move_to", "params": {"to": {"anchor": "roof_eave", "offset": [-0.2, 0.85, 0.4]}, "gait": "walk"}},
+    {"t": 10.0, "dur": 0.3, "actor": "child_1", "action": "play_anim", "params": {"name": "sit"}},
+    {"t": 10.3, "dur": 0, "actor": "child_1", "action": "attach", "params": {"to": "swing_set", "slot": "center", "offset": [0, 0.3, 0]}},
+    {"t": 10.6, "dur": 6.0, "actor": "child_1", "action": "play_anim", "params": {"name": "swing_legs"}},
+    {"t": 12.0, "dur": 2.0, "actor": "child_1", "action": "say", "params": {"text_bg": "Виено огън! Аз съм този дракон!"}}
+  ]
+}

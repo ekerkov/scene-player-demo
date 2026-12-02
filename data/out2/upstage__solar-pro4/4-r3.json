@@ -1,0 +1,222 @@
+{
+  "title": "Наводнение в класната стая",
+  "duration": 20,
+  "setting": "classroom",
+  "lang_note": "The child describes a classroom flooding: water rises to the desks and two children float on boards, laughing.",
+  "unsupported": [
+    "realistic gushing flood water from a pipe/rain is approximated by a rising water surface",
+    "children physically paddling/swimming on boards is approximated by board + child floating with play_anim swim"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "board_1",
+      "source": "library",
+      "ref": "desk",
+      "variant": "normal"
+    },
+    {
+      "id": "board_2",
+      "source": "library",
+      "ref": "desk",
+      "variant": "normal"
+    },
+    {
+      "id": "water",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "water_surface",
+          "shape": "plane",
+          "size": [4, 4, 0.05],
+          "pos": [0, 0, 0],
+          "color": "#4fa8d4"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0.75, 0]},
+        "facing": 90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_2", "offset": [0, 0.75, 0]},
+        "facing": -90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "board_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0.75, 0]},
+        "facing": 90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "board_2",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_2", "offset": [0, 0.75, 0]},
+        "facing": -90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "water",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "floor_center", "offset": [0, 0, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 3,
+      "actor": "camera",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "floor_center"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 8,
+      "actor": "water",
+      "action": "water_level",
+      "params": {
+        "height": 0.75,
+        "from": 0
+      }
+    },
+    {
+      "t": 2,
+      "dur": 10,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "swim",
+        "loop": true
+      }
+    },
+    {
+      "t": 2,
+      "dur": 10,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "swim",
+        "loop": true
+      }
+    },
+    {
+      "t": 2,
+      "dur": 10,
+      "actor": "board_1",
+      "action": "attach",
+      "params": {
+        "to": "child_1",
+        "slot": "back",
+        "offset": [0, 0.1, 0]
+      }
+    },
+    {
+      "t": 2,
+      "dur": 10,
+      "actor": "board_2",
+      "action": "attach",
+      "params": {
+        "to": "child_2",
+        "slot": "back",
+        "offset": [0, 0.1, 0]
+      }
+    },
+    {
+      "t": 3,
+      "dur": 9,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Вода, вода! Плуваме като зайци!"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 9,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Ха-ха! Дъските летят!"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 10,
+      "actor": "camera",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 10,
+      "dur": 6,
+      "actor": "camera",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "child_2"
+      }
+    },
+    {
+      "t": 16,
+      "dur": 4,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh",
+        "loop": false
+      }
+    },
+    {
+      "t": 16,
+      "dur": 4,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh",
+        "loop": false
+      }
+    }
+  ]
+}

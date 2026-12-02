@@ -1,0 +1,190 @@
+{
+  "title": "Драконът се превръща в дете",
+  "duration": 28,
+  "setting": "roof",
+  "lang_note": "Child wants a dragon that flies, lands, breathes fire, transforms into a child, and sits dangling legs on the roof eave.",
+  "unsupported": [
+    "fire breath effect approximated by particle emitter",
+    "dangling legs approximated by swing_legs animation"
+  ],
+  "assets": [
+    {
+      "id": "dragon_1",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {"id": "body", "shape": "capsule", "size": [2, 1.2, 1.2], "pos": [0, 1.5, 0], "color": "#2a5c44"},
+        {"id": "head", "shape": "sphere", "size": [0.8, 0.8, 0.8], "pos": [1.2, 1.5, 0], "color": "#2a5c44"},
+        {"id": "wing_l", "shape": "plane", "size": [3, 2, 0], "pos": [-0.3, 1.5, -0.8], "rot": [0, 0, 30], "color": "#3a7d62"},
+        {"id": "wing_r", "shape": "plane", "size": [3, 2, 0], "pos": [-0.3, 1.5, 0.8], "rot": [0, 0, -30], "color": "#3a7d62"},
+        {"id": "tail", "shape": "cone", "size": [1.5, 0.5, 0.5], "pos": [-1.5, 1.5, 0], "rot": [0, 0, 180], "color": "#2a5c44"},
+        {"id": "horn_l", "shape": "cone", "size": [0.3, 0.3, 0.3], "pos": [1.5, 2, -0.3], "rot": [0, 0, 45], "color": "#5a3c22"},
+        {"id": "horn_r", "shape": "cone", "size": [0.3, 0.3, 0.3], "pos": [1.5, 2, 0.3], "rot": [0, 0, -45], "color": "#5a3c22"}
+      ],
+      "joints": [
+        {"id": "wing_l_joint", "part": "wing_l", "pivot": [-0.3, 1.5, -0.8], "axis": "y"},
+        {"id": "wing_r_joint", "part": "wing_r", "pivot": [-0.3, 1.5, 0.8], "axis": "y"}
+      ]
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "fire_emitter",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "emitter", "shape": "sphere", "size": [0.1, 0.1, 0.1], "pos": [0, 0, 0], "color": "#ff0000"}
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "dragon_1",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "sky_above_school", "offset": [0, 20, 0]},
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "fire_emitter",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "sky_above_school", "offset": [0, 20, 0]}
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "camera_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "dragon_1"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 6,
+      "actor": "dragon_1",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {"anchor": "sky_above_school", "offset": [0, 20, 0]},
+          {"anchor": "sky_above_school", "offset": [10, 15, 5]},
+          {"anchor": "roof_eave", "offset": [0, 2, 0]}
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "dur": 4,
+      "actor": "dragon_1",
+      "action": "play_anim",
+      "params": {
+        "name": "flap",
+        "loop": true
+      }
+    },
+    {
+      "t": 7,
+      "dur": 2,
+      "actor": "dragon_1",
+      "action": "play_anim",
+      "params": {
+        "name": "land"
+      }
+    },
+    {
+      "t": 9,
+      "dur": 0,
+      "actor": "fire_emitter",
+      "action": "place",
+      "params": {
+        "at": {"actor": "dragon_1", "offset": [1.5, 0, 0]}
+      }
+    },
+    {
+      "t": 9,
+      "dur": 2,
+      "actor": "fire_emitter",
+      "action": "emit_particles",
+      "params": {
+        "type": "fire",
+        "rate": 50
+      }
+    },
+    {
+      "t": 11,
+      "dur": 0,
+      "actor": "fire_emitter",
+      "action": "despawn",
+      "params": {}
+    },
+    {
+      "t": 11,
+      "dur": 1,
+      "actor": "dragon_1",
+      "action": "transform_into",
+      "params": {
+        "to": "child_1"
+      }
+    },
+    {
+      "t": 12,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "roof_eave", "offset": [0, 0.5, 0]},
+        "facing": 180
+      }
+    },
+    {
+      "t": 12,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "sit"
+      }
+    },
+    {
+      "t": 13,
+      "dur": 15,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "swing_legs",
+        "loop": true
+      }
+    },
+    {
+      "t": 13,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Уау, колко е високо!"
+      }
+    },
+    {
+      "t": 15,
+      "dur": 0,
+      "actor": "camera_1",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "child_1"
+      }
+    }
+  ]
+}

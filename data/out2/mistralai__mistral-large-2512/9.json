@@ -1,0 +1,339 @@
+{
+  "title": "Динозавърът приятел",
+  "duration": 28,
+  "setting": "corridor",
+  "lang_note": "Child described a dinosaur breaking a wall to enter the corridor, children running away, and a boy befriending it with an apple.",
+  "unsupported": [
+    "wall breaks into pieces (approximated by removing a wall section)",
+    "sound effects for crashing and roaring"
+  ],
+  "assets": [
+    {
+      "id": "dino",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {"id": "body", "shape": "box", "size": [2.5, 1.8, 4], "pos": [0, 1.2, 0], "color": "#4a7023"},
+        {"id": "head", "shape": "box", "size": [1.2, 0.8, 1.5], "pos": [0, 1.8, 2.2], "color": "#4a7023"},
+        {"id": "neck", "shape": "cylinder", "size": [0.6, 1.2, 0.6], "pos": [0, 1.5, 1.2], "rot": [0, 0, 0], "color": "#4a7023"},
+        {"id": "tail", "shape": "cone", "size": [0.8, 3, 0.8], "pos": [0, 0.8, -2.5], "rot": [0, 0, 180], "color": "#4a7023"},
+        {"id": "leg_front_left", "shape": "cylinder", "size": [0.5, 1.5, 0.5], "pos": [0.6, 0.75, 1], "color": "#3a5a1a"},
+        {"id": "leg_front_right", "shape": "cylinder", "size": [0.5, 1.5, 0.5], "pos": [-0.6, 0.75, 1], "color": "#3a5a1a"},
+        {"id": "leg_back_left", "shape": "cylinder", "size": [0.5, 1.5, 0.5], "pos": [0.6, 0.75, -1], "color": "#3a5a1a"},
+        {"id": "leg_back_right", "shape": "cylinder", "size": [0.5, 1.5, 0.5], "pos": [-0.6, 0.75, -1], "color": "#3a5a1a"},
+        {"id": "eye_left", "shape": "sphere", "size": [0.15, 0.15, 0.15], "pos": [0.3, 2, 2.8], "color": "#000000"},
+        {"id": "eye_right", "shape": "sphere", "size": [0.15, 0.15, 0.15], "pos": [-0.3, 2, 2.8], "color": "#000000"}
+      ],
+      "joints": [
+        {"id": "neck_joint", "part": "neck", "pivot": [0, 0.6, 0], "axis": "x"},
+        {"id": "tail_joint", "part": "tail", "pivot": [0, 0.4, 0], "axis": "x"}
+      ]
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_3",
+      "source": "library",
+      "ref": "child",
+      "variant": "tall"
+    },
+    {
+      "id": "apple",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "body", "shape": "sphere", "size": [0.15, 0.15, 0.15], "pos": [0, 0, 0], "color": "#ff0000"},
+        {"id": "stem", "shape": "cylinder", "size": [0.02, 0.05, 0.02], "pos": [0, 0.08, 0], "color": "#8b4513"},
+        {"id": "leaf", "shape": "plane", "size": [0.04, 0.03, 0.01], "pos": [0.01, 0.09, 0], "rot": [0, 0, 30], "color": "#228b22"}
+      ]
+    },
+    {
+      "id": "wall_section",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "wall", "shape": "box", "size": [3, 2.5, 0.2], "pos": [0, 1.25, 0], "color": "#d3d3d3"}
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "corridor_end"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "wall_section",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "corridor_end", "offset": [0, 0, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "corridor_end", "offset": [-1, 0, -2]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "corridor_end", "offset": [1, 0, -2]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_3",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "corridor_end", "offset": [0, 0, -3]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "apple",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "child_3", "offset": [0, 0.8, 0.2]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 1,
+      "dur": 2,
+      "actor": "dino",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "corridor_end", "offset": [0, 0, -8]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 3,
+      "dur": 2,
+      "actor": "dino",
+      "action": "play_anim",
+      "params": {
+        "name": "run",
+        "loop": true
+      }
+    },
+    {
+      "t": 3,
+      "dur": 2,
+      "actor": "dino",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "corridor_end", "offset": [0, 0, -1]},
+        "gait": "run"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 0.5,
+      "actor": "wall_section",
+      "action": "set_prop",
+      "params": {
+        "prop": "visible",
+        "value": false
+      }
+    },
+    {
+      "t": 5,
+      "dur": 1,
+      "actor": "dino",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 6,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "corridor_end", "offset": [-3, 0, -5]},
+        "gait": "run"
+      }
+    },
+    {
+      "t": 6,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "corridor_end", "offset": [3, 0, -5]},
+        "gait": "run"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "child_3",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "child_3",
+      "action": "say",
+      "params": {
+        "text_bg": "Ето, вземи ябълка!"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 1,
+      "actor": "child_3",
+      "action": "attach",
+      "params": {
+        "to": "dino",
+        "slot": "hand_left",
+        "offset": [0, 1.2, 0.5]
+      }
+    },
+    {
+      "t": 8,
+      "dur": 0.5,
+      "actor": "apple",
+      "action": "detach",
+      "params": {
+        "at": {"anchor": "dino", "offset": [0.5, 1.5, 0.5]}
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 1,
+      "actor": "dino",
+      "action": "play_anim",
+      "params": {
+        "name": "sit",
+        "loop": false
+      }
+    },
+    {
+      "t": 9.5,
+      "dur": 1,
+      "actor": "dino",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 10.5,
+      "dur": 1,
+      "actor": "dino",
+      "action": "say",
+      "params": {
+        "text_bg": "Благодаря! Сега сме приятели!"
+      }
+    },
+    {
+      "t": 11.5,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "corridor_end", "offset": [-1, 0, -2]},
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 11.5,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "corridor_end", "offset": [1, 0, -2]},
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 12.5,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 12.5,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 13,
+      "dur": 2,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "dino"
+      }
+    }
+  ]
+}

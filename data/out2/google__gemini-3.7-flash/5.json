@@ -1,0 +1,226 @@
+{
+  "title": "Рекс взима показалката",
+  "duration": 17,
+  "setting": "classroom",
+  "lang_note": "A playful dog named Rex enters the classroom, jumps on the teacher's desk, grabs the teacher's pointer stick, and gets chased by the laughing teacher.",
+  "unsupported": [],
+  "assets": [
+    {
+      "id": "rex",
+      "source": "library",
+      "ref": "dog"
+    },
+    {
+      "id": "teacher",
+      "source": "library",
+      "ref": "teacher"
+    },
+    {
+      "id": "pointer_stick",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "rod",
+          "shape": "cylinder",
+          "size": [0.03, 0.7, 0.03],
+          "pos": [0, 0.35, 0],
+          "rot": [0, 0, 90],
+          "color": "#d2b48c"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "teacher_desk",
+          "offset": [-0.6, 0, -0.4]
+        },
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "pointer_stick",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "teacher_desk",
+          "offset": [0, 0.75, 0]
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 0.1,
+      "actor": "rex",
+      "action": "spawn",
+      "params": {
+        "at": "door",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0.6,
+      "dur": 3.4,
+      "actor": "rex",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "teacher_desk",
+          "offset": [0, 0, 0.6]
+        },
+        "gait": "run"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 1,
+      "actor": "rex",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 1,
+      "actor": "rex",
+      "action": "set_prop",
+      "params": {
+        "prop": "position",
+        "value": {
+          "anchor": "teacher_desk",
+          "offset": [0, 0.75, 0]
+        }
+      }
+    },
+    {
+      "t": 5,
+      "dur": 0.5,
+      "actor": "pointer_stick",
+      "action": "attach",
+      "params": {
+        "to": "rex",
+        "slot": "mouth"
+      }
+    },
+    {
+      "t": 5.2,
+      "dur": 2,
+      "actor": "teacher",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 2.5,
+      "actor": "teacher",
+      "action": "say",
+      "params": {
+        "text_bg": "Рекс, върни ми показалката!"
+      }
+    },
+    {
+      "t": 6,
+      "dur": 1,
+      "actor": "teacher",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "rex"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "rex",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "rex",
+      "action": "set_prop",
+      "params": {
+        "prop": "position",
+        "value": {
+          "anchor": "floor_center"
+        }
+      }
+    },
+    {
+      "t": 8,
+      "dur": 4,
+      "actor": "rex",
+      "action": "move_to",
+      "params": {
+        "to": "desk_4",
+        "gait": "run"
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 7.5,
+      "actor": "teacher",
+      "action": "follow",
+      "params": {
+        "target": {
+          "actor": "rex"
+        },
+        "mode": "chase",
+        "gait": "run"
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 7.5,
+      "actor": "teacher",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "rex"
+      }
+    },
+    {
+      "t": 12,
+      "dur": 4,
+      "actor": "rex",
+      "action": "move_to",
+      "params": {
+        "to": "door",
+        "gait": "run"
+      }
+    },
+    {
+      "t": 15,
+      "dur": 1.5,
+      "actor": "rex",
+      "action": "say",
+      "params": {
+        "text_bg": "Бау-бау!"
+      }
+    }
+  ]
+}

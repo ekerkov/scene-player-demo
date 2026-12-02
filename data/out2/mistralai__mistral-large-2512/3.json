@@ -1,0 +1,231 @@
+{
+  "title": "Космическият гост на Мими",
+  "duration": 25,
+  "setting": "schoolyard",
+  "lang_note": "Child described a spaceship landing, alien giving a glowing stone to Mimi, then spaceship taking off.",
+  "unsupported": [
+    "glowing effect on the stone (approximated with emit_particles sparkles)",
+    "spaceship sound effects"
+  ],
+  "assets": [
+    {
+      "id": "spaceship",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {"id": "body", "shape": "sphere", "size": [2, 1.5, 2], "color": "#aaaaaa"},
+        {"id": "cockpit", "shape": "sphere", "size": [0.8, 0.8, 0.8], "pos": [0, 0.5, 0], "color": "#66ccff"},
+        {"id": "wing_left", "shape": "box", "size": [0.3, 0.1, 1.5], "pos": [-0.8, -0.2, 0], "rot": [0, 0, -15], "color": "#555555"},
+        {"id": "wing_right", "shape": "box", "size": [0.3, 0.1, 1.5], "pos": [0.8, -0.2, 0], "rot": [0, 0, 15], "color": "#555555"},
+        {"id": "engine_left", "shape": "cylinder", "size": [0.3, 0.5, 0.3], "pos": [-0.5, -0.5, 0], "rot": [90, 0, 0], "color": "#ff3333"},
+        {"id": "engine_right", "shape": "cylinder", "size": [0.3, 0.5, 0.3], "pos": [0.5, -0.5, 0], "rot": [90, 0, 0], "color": "#ff3333"}
+      ]
+    },
+    {
+      "id": "alien",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {"id": "body", "shape": "sphere", "size": [0.5, 0.6, 0.5], "color": "#77ff77"},
+        {"id": "head", "shape": "sphere", "size": [0.4, 0.4, 0.4], "pos": [0, 0.7, 0], "color": "#77ff77"},
+        {"id": "eye_left", "shape": "sphere", "size": [0.1, 0.1, 0.1], "pos": [-0.1, 0.75, 0.15], "color": "#000000"},
+        {"id": "eye_right", "shape": "sphere", "size": [0.1, 0.1, 0.1], "pos": [0.1, 0.75, 0.15], "color": "#000000"},
+        {"id": "arm_left", "shape": "cylinder", "size": [0.1, 0.4, 0.1], "pos": [-0.3, 0.4, 0], "rot": [0, 0, -30], "color": "#77ff77"},
+        {"id": "arm_right", "shape": "cylinder", "size": [0.1, 0.4, 0.1], "pos": [0.3, 0.4, 0], "rot": [0, 0, 30], "color": "#77ff77"},
+        {"id": "leg_left", "shape": "cylinder", "size": [0.15, 0.5, 0.15], "pos": [-0.15, -0.3, 0], "rot": [0, 0, 0], "color": "#77ff77"},
+        {"id": "leg_right", "shape": "cylinder", "size": [0.15, 0.5, 0.15], "pos": [0.15, -0.3, 0], "rot": [0, 0, 0], "color": "#77ff77"}
+      ]
+    },
+    {
+      "id": "mimi",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "glowing_stone",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "stone", "shape": "sphere", "size": [0.15, 0.15, 0.15], "color": "#ffff00"}
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "spaceship"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "mimi",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "yard", "offset": [3, 0, 0]},
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 3,
+      "actor": "spaceship",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "sky_above_school", "offset": [0, 20, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 3,
+      "dur": 4,
+      "actor": "spaceship",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {"anchor": "sky_above_school", "offset": [0, 20, 0]},
+          {"anchor": "yard", "offset": [0, 0, 0]}
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "spaceship",
+      "action": "play_anim",
+      "params": {
+        "name": "land"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 1,
+      "actor": "alien",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "spaceship", "offset": [0, 1, 0]},
+        "facing": 180
+      }
+    },
+    {
+      "t": 9,
+      "dur": 2,
+      "actor": "alien",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "yard", "offset": [1, 0, 0]},
+        "facing": 180,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 11,
+      "dur": 1,
+      "actor": "glowing_stone",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "alien", "offset": [0, 0.5, 0.3]}
+      }
+    },
+    {
+      "t": 12,
+      "dur": 1,
+      "actor": "alien",
+      "action": "play_anim",
+      "params": {
+        "name": "wave"
+      }
+    },
+    {
+      "t": 12,
+      "dur": 1,
+      "actor": "alien",
+      "action": "say",
+      "params": {
+        "text_bg": "Здравей, Мими! Вземи този камък!"
+      }
+    },
+    {
+      "t": 13,
+      "dur": 1,
+      "actor": "glowing_stone",
+      "action": "attach",
+      "params": {
+        "to": "mimi",
+        "slot": "hand_right"
+      }
+    },
+    {
+      "t": 14,
+      "dur": 1,
+      "actor": "glowing_stone",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 20
+      }
+    },
+    {
+      "t": 15,
+      "dur": 1,
+      "actor": "mimi",
+      "action": "play_anim",
+      "params": {
+        "name": "clap"
+      }
+    },
+    {
+      "t": 16,
+      "dur": 2,
+      "actor": "alien",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "spaceship", "offset": [0, 1, 0]},
+        "facing": 0,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 18,
+      "dur": 1,
+      "actor": "alien",
+      "action": "despawn",
+      "params": {}
+    },
+    {
+      "t": 19,
+      "dur": 4,
+      "actor": "spaceship",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {"anchor": "yard", "offset": [0, 0, 0]},
+          {"anchor": "sky_above_school", "offset": [0, 20, 0]}
+        ]
+      }
+    },
+    {
+      "t": 23,
+      "dur": 1,
+      "actor": "spaceship",
+      "action": "despawn",
+      "params": {}
+    },
+    {
+      "t": 20,
+      "dur": 5,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "mimi"
+      }
+    }
+  ]
+}

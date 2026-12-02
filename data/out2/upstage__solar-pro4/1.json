@@ -1,0 +1,195 @@
+{
+  "title": "Драконът, огъня и детето",
+  "duration": 26,
+  "setting": "schoolyard",
+  "lang_note": "Child wants a dragon that flies over the school, lands, breathes fire, transforms into a child, sits on the window sill and swings its legs.",
+  "unsupported": [
+    "breathes fire approximated by orange/yellow glow light plus sparkle and smoke particles from the dragon's mouth",
+    "transform into child approximated by change to child_1 asset and an instant resize/color swap rather than a detailed morph"
+  ],
+  "assets": [
+    {
+      "id": "dragon",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.5, 0.7, 0.3],
+          "pos": [0, 0.35, 0],
+          "color": "#8a3a1a"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.25, 0.25, 0.25],
+          "pos": [0.45, 0.65, 0],
+          "color": "#b84a1e"
+        },
+        {
+          "id": "tail",
+          "shape": "capsule",
+          "size": [0.15, 0.45, 0.15],
+          "pos": [-0.4, 0.2, 0],
+          "color": "#8a3a1a"
+        },
+        {
+          "id": "wing_left",
+          "shape": "plane",
+          "size": [0.7, 0.02, 0.4],
+          "pos": [0.2, 0.55, 0.2],
+          "rot": [0, 0, 30],
+          "color": "#d95a2a"
+        },
+        {
+          "id": "wing_right",
+          "shape": "plane",
+          "size": [0.7, 0.02, 0.4],
+          "pos": [0.2, 0.55, -0.2],
+          "rot": [0, 0, -30],
+          "color": "#d95a2a"
+        },
+        {
+          "id": "jaw",
+          "shape": "box",
+          "size": [0.18, 0.08, 0.12],
+          "pos": [0.55, 0.6, 0],
+          "color": "#b84a1e"
+        }
+      ],
+      "joints": [
+        { "id": "jaw_joint", "part": "jaw", "pivot": [0.45, 0.6, 0], "axis": "x" },
+        { "id": "wing_l_joint", "part": "wing_left", "pivot": [0.2, 0.55, 0], "axis": "z" },
+        { "id": "wing_r_joint", "part": "wing_right", "pivot": [0.2, 0.55, 0], "axis": "z" }
+      ]
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "camera",
+      "action": "camera",
+      "params": { "shot": "wide", "target": "dragon" }
+    },
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "dragon",
+      "action": "spawn",
+      "params": { "at": { "anchor": "sky_above_school", "offset": [0, 0, 0] }, "facing": 90 }
+    },
+    {
+      "t": 1,
+      "dur": 4,
+      "actor": "dragon",
+      "action": "fly_path",
+      "params": { "path": [
+        { "anchor": "sky_above_school", "offset": [0, 0, 0] },
+        { "anchor": "sky_above_school", "offset": [3, 2, 0] },
+        { "anchor": "sky_above_school", "offset": [5, 1, 0] }
+      ] }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "dragon",
+      "action": "fly_path",
+      "params": { "path": [
+        { "anchor": "sky_above_school", "offset": [5, 1, 0] },
+        { "anchor": "roof_eave", "offset": [0, 0.2, 0] }
+      ] }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "dragon",
+      "action": "rotate",
+      "params": { "target": "jaw", "axis": "x", "degrees": 25 }
+    },
+    {
+      "t": 7.5,
+      "dur": 1.5,
+      "actor": "dragon",
+      "action": "light",
+      "params": { "color": "#ff8800", "intensity": 4 }
+    },
+    {
+      "t": 7.5,
+      "dur": 1.5,
+      "actor": "dragon",
+      "action": "emit_particles",
+      "params": { "type": "sparkles", "rate": 30, "from": { "anchor": "roof_eave", "offset": [0.5, 0.6, 0] } }
+    },
+    {
+      "t": 7.5,
+      "dur": 1.5,
+      "actor": "dragon",
+      "action": "emit_particles",
+      "params": { "type": "smoke", "rate": 15, "from": { "anchor": "roof_eave", "offset": [0.5, 0.6, 0] } }
+    },
+    {
+      "t": 9,
+      "dur": 1,
+      "actor": "dragon",
+      "action": "rotate",
+      "params": { "target": "jaw", "axis": "x", "degrees": -25 }
+    },
+    {
+      "t": 9,
+      "dur": 1.5,
+      "actor": "dragon",
+      "action": "light",
+      "params": { "color": "#ff8800", "intensity": 0 }
+    },
+    {
+      "t": 10,
+      "dur": 1,
+      "actor": "dragon",
+      "action": "transform_into",
+      "params": { "to": "child_1" }
+    },
+    {
+      "t": 10.5,
+      "dur": 0.5,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": { "prop": "scale", "value": 0.85 }
+    },
+    {
+      "t": 11,
+      "dur": 0.5,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": { "to": { "anchor": "window", "offset": [0, 0.6, 0] }, "facing": -90 }
+    },
+    {
+      "t": 11.5,
+      "dur": 0.5,
+      "actor": "child_1",
+      "action": "attach",
+      "params": { "to": "child_1", "slot": "back" }
+    },
+    {
+      "t": 12,
+      "dur": 10,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": { "name": "swing_legs", "loop": true }
+    },
+    {
+      "t": 22,
+      "dur": 4,
+      "actor": "camera",
+      "action": "camera",
+      "params": { "shot": "close", "target": "child_1" }
+    }
+  ]
+}

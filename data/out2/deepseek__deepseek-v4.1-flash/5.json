@@ -1,0 +1,43 @@
+{
+  "title": "Рекс взема пръчката на учителката",
+  "duration": 20,
+  "setting": "classroom",
+  "lang_note": "The child wants Rex the dog to come into the classroom, jump onto the teacher's desk, take her stick, and then the laughing teacher chases him.",
+  "unsupported": [
+    "there is no 'stick' in the library, so it was built as a new simple cylinder object",
+    "no exact 'take from someone's hand' action exists: approximated by detaching the stick from the teacher's hand and attaching it to the dog's mouth",
+    "jumping up onto the desk is approximated by moving the dog to a position above the desk while playing the jump animation",
+    "holding the stick in the mouth is approximated with the 'mouth' attach slot"
+  ],
+  "assets": [
+    {"id": "rex", "source": "library", "ref": "dog", "variant": "normal"},
+    {"id": "teacher_1", "source": "library", "ref": "teacher", "variant": "normal"},
+    {
+      "id": "stick",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "stick_body", "shape": "cylinder", "size": [0.04, 0.6, 0.04], "pos": [0, 0, 0], "rot": [90, 0, 0], "color": "#a9713b"}
+      ]
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 1.5, "actor": "teacher_1", "action": "camera", "params": {"shot": "wide"}},
+    {"t": 0, "dur": 0, "actor": "teacher_1", "action": "place", "params": {"at": {"anchor": "teacher_desk", "offset": [0, 0, -0.8]}, "facing": 180}},
+    {"t": 0, "dur": 0, "actor": "stick", "action": "attach", "params": {"to": "teacher_1", "slot": "hand_right"}},
+    {"t": 0.5, "dur": 0.5, "actor": "rex", "action": "spawn", "params": {"at": {"anchor": "door"}, "facing": 0}},
+    {"t": 1.0, "dur": 2.0, "actor": "rex", "action": "move_to", "params": {"to": {"anchor": "teacher_desk", "offset": [0, 0, 0.9]}, "facing": {"look_at": "teacher_1"}, "gait": "run"}},
+    {"t": 3.0, "dur": 1.0, "actor": "rex", "action": "move_to", "params": {"to": {"anchor": "teacher_desk", "offset": [0, 0.75, 0]}, "facing": {"look_at": "teacher_1"}, "gait": "walk"}},
+    {"t": 3.0, "dur": 1.0, "actor": "rex", "action": "play_anim", "params": {"name": "jump", "loop": false}},
+    {"t": 4.0, "dur": 0, "actor": "stick", "action": "detach", "params": {}},
+    {"t": 4.1, "dur": 0, "actor": "stick", "action": "attach", "params": {"to": "rex", "slot": "mouth"}},
+    {"t": 4.3, "dur": 1.5, "actor": "teacher_1", "action": "play_anim", "params": {"name": "laugh", "loop": false}},
+    {"t": 4.5, "dur": 2.0, "actor": "teacher_1", "action": "say", "params": {"text_bg": "Ха-ха! Рекс, върни ми пръчката!"}},
+    {"t": 5.8, "dur": 1.2, "actor": "rex", "action": "move_to", "params": {"to": {"anchor": "floor_center", "offset": [1.5, 0, 0.5]}, "facing": 180, "gait": "run"}},
+    {"t": 5.8, "dur": 1.2, "actor": "rex", "action": "play_anim", "params": {"name": "jump", "loop": false}},
+    {"t": 7.0, "dur": 1.0, "actor": "teacher_1", "action": "camera", "params": {"shot": "follow", "target": "rex"}},
+    {"t": 7.0, "dur": 10.0, "actor": "teacher_1", "action": "follow", "params": {"target": {"actor": "rex"}, "mode": "chase", "distance": 1.2, "gait": "run"}},
+    {"t": 7.0, "dur": 10.0, "actor": "rex", "action": "follow", "params": {"target": {"actor": "teacher_1"}, "mode": "flee", "distance": 3.0, "gait": "run"}},
+    {"t": 17.0, "dur": 2.0, "actor": "teacher_1", "action": "camera", "params": {"shot": "wide"}}
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "title": "Рекс на учителското бюро",
+  "duration": 25,
+  "setting": "classroom",
+  "lang_note": "Understood the child wants a dog named Рекс to jump on the teacher's desk, grab the stick, and be chased by the laughing teacher.",
+  "unsupported": ["sound effects for laughter and barking", "approximated the teacher's stick with a simple cylinder part"],
+  "assets": [
+    {
+      "id": "rex",
+      "source": "library",
+      "ref": "dog",
+      "variant": "normal"
+    },
+    {
+      "id": "teacher",
+      "source": "library",
+      "ref": "teacher",
+      "variant": "normal"
+    },
+    {
+      "id": "teacher_stick",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "stick_body",
+          "shape": "cylinder",
+          "size": [0.03, 0.5, 0.03],
+          "color": "#8B4513"
+        }
+      ]
+    },
+    {
+      "id": "teacher_desk",
+      "source": "library",
+      "ref": "desk"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher_desk",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "teacher_desk"}
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher_stick",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "teacher_desk", "offset": [0.2, 0.8, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "teacher_desk", "offset": [0, 0, -1]},
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 2,
+      "actor": "rex",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "door", "offset": [0, 0, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 3,
+      "dur": 2,
+      "actor": "rex",
+      "action": "play_anim",
+      "params": {
+        "name": "run",
+        "loop": true
+      }
+    },
+    {
+      "t": 3,
+      "dur": 2,
+      "actor": "rex",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "teacher_desk", "offset": [0, 0, -0.5]},
+        "gait": "run"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 1,
+      "actor": "rex",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 1,
+      "actor": "rex",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "teacher_desk", "offset": [0, 0.8, 0]}
+      }
+    },
+    {
+      "t": 6,
+      "dur": 0.5,
+      "actor": "rex",
+      "action": "attach",
+      "params": {
+        "to": "teacher_stick",
+        "slot": "mouth"
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 1,
+      "actor": "rex",
+      "action": "play_anim",
+      "params": {
+        "name": "stand"
+      }
+    },
+    {
+      "t": 7.5,
+      "dur": 1,
+      "actor": "teacher",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 0.5,
+      "actor": "teacher",
+      "action": "say",
+      "params": {
+        "text_bg": "Рекс, ела тук!"
+      }
+    },
+    {
+      "t": 9,
+      "dur": 2,
+      "actor": "teacher",
+      "action": "play_anim",
+      "params": {
+        "name": "run",
+        "loop": true
+      }
+    },
+    {
+      "t": 9,
+      "dur": 2,
+      "actor": "teacher",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "teacher_desk", "offset": [0, 0, 0.5]},
+        "gait": "run"
+      }
+    },
+    {
+      "t": 11,
+      "dur": 1,
+      "actor": "rex",
+      "action": "play_anim",
+      "params": {
+        "name": "run",
+        "loop": true
+      }
+    },
+    {
+      "t": 11,
+      "dur": 3,
+      "actor": "rex",
+      "action": "follow",
+      "params": {
+        "target": {"actor": "teacher"},
+        "mode": "flee",
+        "distance": 1,
+        "gait": "run"
+      }
+    },
+    {
+      "t": 11,
+      "dur": 0,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "rex"
+      }
+    },
+    {
+      "t": 14,
+      "dur": 1,
+      "actor": "teacher",
+      "action": "say",
+      "params": {
+        "text_bg": "Спри се, Рекс!"
+      }
+    }
+  ]
+}

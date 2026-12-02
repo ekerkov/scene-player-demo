@@ -1,0 +1,226 @@
+{
+  "title": "Вълшебната дъска на Бип",
+  "duration": 14,
+  "setting": "classroom",
+  "lang_note": "Robot Beep cleans the whiteboard, but the board comes alive, emits sparkles, and creates flower drawings on itself, leaving Beep puzzled and amazed.",
+  "unsupported": [
+    "board wiping/cleaning action (approximated by waving near the board)",
+    "board coming alive and autonomously drawing flowers on its surface (approximated by board wiggling, emitting sparkles, and spawning a flower object on the board)",
+    "puzzled/wondering animation (approximated by scared/surprised animation)"
+  ],
+  "assets": [
+    {
+      "id": "bip",
+      "source": "library",
+      "ref": "robot"
+    },
+    {
+      "id": "whiteboard",
+      "source": "library",
+      "ref": "whiteboard"
+    },
+    {
+      "id": "magic_flower",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "stem",
+          "shape": "cylinder",
+          "size": [0.03, 0.4, 0.03],
+          "pos": [0, 0.2, 0],
+          "color": "#2e7d32"
+        },
+        {
+          "id": "center",
+          "shape": "sphere",
+          "size": [0.12, 0.12, 0.05],
+          "pos": [0, 0.42, 0.02],
+          "color": "#fbc02d"
+        },
+        {
+          "id": "petal_top",
+          "shape": "sphere",
+          "size": [0.1, 0.1, 0.04],
+          "pos": [0, 0.52, 0.02],
+          "color": "#e91e63"
+        },
+        {
+          "id": "petal_bottom",
+          "shape": "sphere",
+          "size": [0.1, 0.1, 0.04],
+          "pos": [0, 0.32, 0.02],
+          "color": "#e91e63"
+        },
+        {
+          "id": "petal_left",
+          "shape": "sphere",
+          "size": [0.1, 0.1, 0.04],
+          "pos": [-0.1, 0.42, 0.02],
+          "color": "#e91e63"
+        },
+        {
+          "id": "petal_right",
+          "shape": "sphere",
+          "size": [0.1, 0.1, 0.04],
+          "pos": [0.1, 0.42, 0.02],
+          "color": "#e91e63"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "bip",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "board",
+          "offset": [0, 0, 1]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "bip",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "bip"
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 1.5,
+      "actor": "bip",
+      "action": "say",
+      "params": {
+        "text_bg": "Време е да изчистя дъската!"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 2.5,
+      "actor": "bip",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": true
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 0,
+      "actor": "bip",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "whiteboard"
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 2,
+      "actor": "whiteboard",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 15
+      }
+    },
+    {
+      "t": 5,
+      "dur": 0.6,
+      "actor": "whiteboard",
+      "action": "rotate",
+      "params": {
+        "axis": "z",
+        "degrees": 4
+      }
+    },
+    {
+      "t": 5.6,
+      "dur": 0.6,
+      "actor": "whiteboard",
+      "action": "rotate",
+      "params": {
+        "axis": "z",
+        "degrees": -4
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 0,
+      "actor": "magic_flower",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "board",
+          "offset": [0, 0.8, 0.05]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 2,
+      "actor": "magic_flower",
+      "action": "emit_particles",
+      "params": {
+        "type": "glow",
+        "rate": 10
+      }
+    },
+    {
+      "t": 7.5,
+      "dur": 0,
+      "actor": "bip",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "bip"
+      }
+    },
+    {
+      "t": 7.5,
+      "dur": 2,
+      "actor": "bip",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 3,
+      "actor": "bip",
+      "action": "say",
+      "params": {
+        "text_bg": "Бийп?! Дъската сама си нарисува цвете!"
+      }
+    },
+    {
+      "t": 11,
+      "dur": 0,
+      "actor": "bip",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "bip"
+      }
+    },
+    {
+      "t": 11.5,
+      "dur": 2,
+      "actor": "bip",
+      "action": "play_anim",
+      "params": {
+        "name": "clap"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "title": "Тайният люк под килима",
+  "duration": 28,
+  "setting": "classroom",
+  "lang_note": "Two friends find a secret hatch under the classroom carpet, climb down a rope and discover a treasure glowing golden.",
+  "unsupported": [
+    "climbing down a rope (no climb action; approximated by moving the children smoothly downward with set_prop position)",
+    "an underground room below the classroom floor (no underground setting exists; approximated by placing the children and the treasure below floor level and using close camera shots)",
+    "moving the classroom's built-in carpet (approximated with a new carpet object that slides aside)",
+    "golden glowing treasure (approximated with glow particles and a warm light)"
+  ],
+  "assets": [
+    {"id": "child_1", "source": "library", "ref": "child"},
+    {"id": "child_2", "source": "library", "ref": "child"},
+    {
+      "id": "carpet",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "rug", "shape": "box", "size": [1.8, 0.03, 1.3], "pos": [0, 0.015, 0], "color": "#a33b2a"},
+        {"id": "pattern", "shape": "box", "size": [1.2, 0.035, 0.7], "pos": [0, 0.018, 0], "color": "#d9a441"}
+      ]
+    },
+    {
+      "id": "hatch",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "frame", "shape": "box", "size": [1.3, 0.06, 1.1], "pos": [0, 0.03, 0], "color": "#5c3a21"},
+        {"id": "lid", "shape": "box", "size": [1.2, 0.08, 1.0], "pos": [0, 0.07, -0.02], "color": "#8b5a2b"}
+      ],
+      "joints": [
+        {"id": "hinge", "part": "lid", "pivot": [0, 0.07, -0.52], "axis": "x"}
+      ]
+    },
+    {
+      "id": "rope",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "rope_body", "shape": "cylinder", "size": [0.06, 2.0, 0.06], "pos": [0, 1.0, 0], "color": "#c8a165"}
+      ]
+    },
+    {
+      "id": "treasure",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "chest_base", "shape": "box", "size": [0.9, 0.55, 0.6], "pos": [0, 0.275, 0], "color": "#6b3f1f"},
+        {"id": "gold_pile", "shape": "sphere", "size": [0.6, 0.35, 0.45], "pos": [0, 0.62, 0], "color": "#ffcf40"},
+        {"id": "coin_1", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0.3, 0.78, 0.1], "color": "#ffe27a"},
+        {"id": "coin_2", "shape": "sphere", "size": [0.1, 0.1, 0.1], "pos": [-0.25, 0.75, -0.05], "color": "#ffe27a"}
+      ]
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 0, "actor": "child_1", "action": "place", "params": {"at": {"anchor": "carpet", "offset": [-1.3, 0, 0.9]}, "facing": {"look_at": "carpet"}}},
+    {"t": 0, "dur": 0, "actor": "child_2", "action": "place", "params": {"at": {"anchor": "carpet", "offset": [1.3, 0, 1.1]}, "facing": {"look_at": "carpet"}}},
+    {"t": 0, "dur": 0, "actor": "carpet", "action": "place", "params": {"at": {"anchor": "carpet"}}},
+    {"t": 0, "dur": 0, "actor": "hatch", "action": "place", "params": {"at": {"anchor": "carpet"}}},
+    {"t": 0, "dur": 0.2, "actor": "hatch", "action": "set_prop", "params": {"prop": "visible", "value": false}},
+    {"t": 0, "dur": 1, "actor": "child_1", "action": "camera", "params": {"shot": "wide"}},
+    {"t": 0.3, "dur": 2, "actor": "child_1", "action": "move_to", "params": {"to": {"anchor": "carpet", "offset": [-0.9, 0, 0.35]}, "gait": "walk"}},
+    {"t": 0.3, "dur": 2, "actor": "child_2", "action": "move_to", "params": {"to": {"anchor": "carpet", "offset": [0.9, 0, 0.45]}, "gait": "walk"}},
+    {"t": 2.5, "dur": 1.5, "actor": "child_1", "action": "say", "params": {"text_bg": "Виж, килимът тук е различен!"}},
+    {"t": 4, "dur": 1.5, "actor": "child_2", "action": "say", "params": {"text_bg": "Да го дръпнем!"}},
+    {"t": 4.5, "dur": 1.5, "actor": "carpet", "action": "set_prop", "params": {"prop": "position", "value": {"anchor": "carpet", "offset": [1.7, 0, 0]}}},
+    {"t": 6.2, "dur": 0.3, "actor": "hatch", "action": "set_prop", "params": {"prop": "visible", "value": true}},
+    {"t": 6.5, "dur": 1.2, "actor": "child_1", "action": "say", "params": {"text_bg": "Ето! Таен люк!"}},
+    {"t": 7.5, "dur": 1, "actor": "child_2", "action": "say", "params": {"text_bg": "Я да го отворим!"}},
+    {"t": 8.5, "dur": 1.2, "actor": "hatch", "action": "rotate", "params": {"target": "hinge", "axis": "x", "degrees": 100}},
+    {"t": 9.3, "dur": 1, "actor": "child_1", "action": "say", "params": {"text_bg": "Има въже! Слизаме!"}},
+    {"t": 9.5, "dur": 0, "actor": "rope", "action": "spawn", "params": {"at": {"anchor": "carpet", "offset": [0.25, -1, 0]}}},
+    {"t": 9.8, "dur": 3, "actor": "child_1", "action": "set_prop", "params": {"prop": "position", "value": {"anchor": "carpet", "offset": [-0.45, -1.5, 0.3]}}},
+    {"t": 9.8, "dur": 3.2, "actor": "child_2", "action": "set_prop", "params": {"prop": "position", "value": {"anchor": "carpet", "offset": [0.45, -1.5, 0.4]}}},
+    {"t": 9.6, "dur": 2.8, "actor": "child_1", "action": "camera", "params": {"shot": "follow", "target": "child_1"}},
+    {"t": 13, "dur": 1, "actor": "child_2", "action": "camera", "params": {"shot": "close", "target": "child_1"}},
+    {"t": 13.3, "dur": 0, "actor": "treasure", "action": "spawn", "params": {"at": {"anchor": "carpet", "offset": [0, -1.5, -0.4]}}},
+    {"t": 13.6, "dur": 2,

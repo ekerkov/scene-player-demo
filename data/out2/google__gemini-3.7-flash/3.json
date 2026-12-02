@@ -1,0 +1,396 @@
+{
+  "title": "Извънземният подарък за Мими",
+  "duration": 22,
+  "setting": "schoolyard",
+  "lang_note": "A spaceship lands in the yard, an alien steps out, gives Mimi a glowing stone, and flies away.",
+  "unsupported": [
+    "hand-to-hand item handover is approximated by detaching and attaching the stone",
+    "spaceship door hatch opening animation"
+  ],
+  "assets": [
+    {
+      "id": "mimi",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "spaceship",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "hull",
+          "shape": "cylinder",
+          "size": [3.0, 0.6, 3.0],
+          "pos": [0, 0.6, 0],
+          "color": "#8899a6"
+        },
+        {
+          "id": "dome",
+          "shape": "sphere",
+          "size": [1.6, 1.2, 1.6],
+          "pos": [0, 1.0, 0],
+          "color": "#66ccff"
+        },
+        {
+          "id": "ring",
+          "shape": "torus",
+          "size": [3.4, 0.3, 3.4],
+          "pos": [0, 0.6, 0],
+          "color": "#ffaa00"
+        },
+        {
+          "id": "leg_1",
+          "shape": "cylinder",
+          "size": [0.2, 0.6, 0.2],
+          "pos": [1.0, 0.3, 0.8],
+          "rot": [15, 0, 15],
+          "color": "#445566"
+        },
+        {
+          "id": "leg_2",
+          "shape": "cylinder",
+          "size": [0.2, 0.6, 0.2],
+          "pos": [-1.0, 0.3, 0.8],
+          "rot": [15, 0, -15],
+          "color": "#445566"
+        },
+        {
+          "id": "leg_3",
+          "shape": "cylinder",
+          "size": [0.2, 0.6, 0.2],
+          "pos": [0.0, 0.3, -1.2],
+          "rot": [-15, 0, 0],
+          "color": "#445566"
+        }
+      ]
+    },
+    {
+      "id": "alien",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.4, 0.6, 0.3],
+          "pos": [0, 0.6, 0],
+          "color": "#33cc66"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.45, 0.45, 0.45],
+          "pos": [0, 1.05, 0],
+          "color": "#33cc66"
+        },
+        {
+          "id": "eye_left",
+          "shape": "sphere",
+          "size": [0.12, 0.12, 0.12],
+          "pos": [-0.1, 1.1, 0.2],
+          "color": "#000000"
+        },
+        {
+          "id": "eye_right",
+          "shape": "sphere",
+          "size": [0.12, 0.12, 0.12],
+          "pos": [0.1, 1.1, 0.2],
+          "color": "#000000"
+        },
+        {
+          "id": "antenna",
+          "shape": "cylinder",
+          "size": [0.04, 0.25, 0.04],
+          "pos": [0, 1.35, 0],
+          "color": "#33cc66"
+        },
+        {
+          "id": "antenna_ball",
+          "shape": "sphere",
+          "size": [0.1, 0.1, 0.1],
+          "pos": [0, 1.5, 0],
+          "color": "#ffff00"
+        },
+        {
+          "id": "arm_left",
+          "shape": "capsule",
+          "size": [0.12, 0.45, 0.12],
+          "pos": [-0.28, 0.6, 0],
+          "color": "#33cc66"
+        },
+        {
+          "id": "arm_right",
+          "shape": "capsule",
+          "size": [0.12, 0.45, 0.12],
+          "pos": [0.28, 0.6, 0],
+          "color": "#33cc66"
+        },
+        {
+          "id": "leg_left",
+          "shape": "capsule",
+          "size": [0.14, 0.4, 0.14],
+          "pos": [-0.14, 0.2, 0],
+          "color": "#28a745"
+        },
+        {
+          "id": "leg_right",
+          "shape": "capsule",
+          "size": [0.14, 0.4, 0.14],
+          "pos": [0.14, 0.2, 0],
+          "color": "#28a745"
+        }
+      ]
+    },
+    {
+      "id": "glowing_stone",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "crystal",
+          "shape": "sphere",
+          "size": [0.18, 0.18, 0.18],
+          "pos": [0, 0.09, 0],
+          "color": "#00ffff"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "mimi",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "yard",
+          "offset": [2.5, 0, 0]
+        },
+        "facing": -90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 4,
+      "actor": "mimi",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "mimi"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "spaceship",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "sky_above_school",
+          "offset": [-3, 10, 0]
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 4,
+      "actor": "spaceship",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {
+            "anchor": "sky_above_school",
+            "offset": [-3, 10, 0]
+          },
+          {
+            "anchor": "yard",
+            "offset": [-2.5, 0, 0]
+          }
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "dur": 0,
+      "actor": "alien",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "yard",
+          "offset": [-1.8, 0, 0.5]
+        },
+        "facing": 90
+      }
+    },
+    {
+      "t": 4,
+      "dur": 0,
+      "actor": "glowing_stone",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "yard",
+          "offset": [-1.8, 0.6, 0.5]
+        }
+      }
+    },
+    {
+      "t": 4,
+      "dur": 0,
+      "actor": "glowing_stone",
+      "action": "attach",
+      "params": {
+        "to": "alien",
+        "slot": "hand_right"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 18,
+      "actor": "glowing_stone",
+      "action": "emit_particles",
+      "params": {
+        "type": "glow",
+        "rate": 10
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 3.5,
+      "actor": "alien",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "yard",
+          "offset": [1.5, 0, 0]
+        },
+        "facing": 90,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 4,
+      "actor": "alien",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "alien"
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 2.5,
+      "actor": "alien",
+      "action": "say",
+      "params": {
+        "text_bg": "Здравей, Мими! Това е космически подарък за теб!"
+      }
+    },
+    {
+      "t": 11,
+      "dur": 0,
+      "actor": "glowing_stone",
+      "action": "detach",
+      "params": {}
+    },
+    {
+      "t": 11,
+      "dur": 0,
+      "actor": "glowing_stone",
+      "action": "attach",
+      "params": {
+        "to": "mimi",
+        "slot": "hand_right"
+      }
+    },
+    {
+      "t": 11,
+      "dur": 2,
+      "actor": "mimi",
+      "action": "play_anim",
+      "params": {
+        "name": "clap"
+      }
+    },
+    {
+      "t": 11.5,
+      "dur": 2,
+      "actor": "mimi",
+      "action": "say",
+      "params": {
+        "text_bg": "Уау, благодаря! Толкова красиво свети!"
+      }
+    },
+    {
+      "t": 13.5,
+      "dur": 3.5,
+      "actor": "alien",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "yard",
+          "offset": [-1.8, 0, 0.5]
+        },
+        "facing": -90,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 17,
+      "dur": 0,
+      "actor": "alien",
+      "action": "despawn",
+      "params": {}
+    },
+    {
+      "t": 17,
+      "dur": 5,
+      "actor": "mimi",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "spaceship"
+      }
+    },
+    {
+      "t": 17.5,
+      "dur": 4,
+      "actor": "spaceship",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {
+            "anchor": "yard",
+            "offset": [-2.5, 0, 0]
+          },
+          {
+            "anchor": "sky_above_school",
+            "offset": [-2.5, 14, 0]
+          }
+        ]
+      }
+    },
+    {
+      "t": 18,
+      "dur": 3.5,
+      "actor": "mimi",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": true
+      }
+    },
+    {
+      "t": 18.5,
+      "dur": 2,
+      "actor": "mimi",
+      "action": "say",
+      "params": {
+        "text_bg": "Довиждане, приятелю!"
+      }
+    }
+  ]
+}

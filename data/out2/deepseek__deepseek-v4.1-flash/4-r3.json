@@ -1,0 +1,80 @@
+{
+  "title": "Наводнение в класната стая",
+  "duration": 24,
+  "setting": "classroom",
+  "lang_note": "The child describes a flood in the classroom: water rises up to the desks and two children swim and laugh on wooden planks.",
+  "unsupported": [
+    "children really paddling/floating on wooden planks (approximated by attaching a plank under each child and playing the swim animation)",
+    "waves, splashes and rippling water surface (only a flat water level that rises)",
+    "desks getting visibly wet or bobbing in the water"
+  ],
+  "assets": [
+    {"id": "child_1", "source": "library", "ref": "child"},
+    {"id": "child_2", "source": "library", "ref": "child"},
+    {"id": "desk_1", "source": "library", "ref": "desk"},
+    {"id": "desk_2", "source": "library", "ref": "desk"},
+    {"id": "whiteboard", "source": "library", "ref": "whiteboard"},
+    {
+      "id": "water",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "surface", "shape": "box", "size": [8, 0.06, 6], "pos": [0, 0.03, 0], "color": "#3fa9f5"}
+      ]
+    },
+    {
+      "id": "plank_1",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "board", "shape": "box", "size": [1.2, 0.08, 0.45], "pos": [0, 0.04, 0], "color": "#c98b4b"}
+      ]
+    },
+    {
+      "id": "plank_2",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "board", "shape": "box", "size": [1.2, 0.08, 0.45], "pos": [0, 0.04, 0], "color": "#d9a05b"}
+      ]
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 1, "actor": "child_1", "action": "camera", "params": {"shot": "wide"}},
+    {"t": 0, "dur": 0, "actor": "child_1", "action": "place", "params": {"at": {"anchor": "floor_center", "offset": [-1.2, 0, 0.8]}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "child_2", "action": "place", "params": {"at": {"anchor": "floor_center", "offset": [1.2, 0, 0.8]}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "desk_1", "action": "place", "params": {"at": {"anchor": "desk_1"}}},
+    {"t": 0, "dur": 0, "actor": "desk_2", "action": "place", "params": {"at": {"anchor": "desk_2"}}},
+    {"t": 0, "dur": 0, "actor": "whiteboard", "action": "place", "params": {"at": {"anchor": "board"}}},
+
+    {"t": 1, "dur": 0.5, "actor": "water", "action": "spawn", "params": {"at": {"anchor": "floor_center"}}},
+    {"t": 1.5, "dur": 7, "actor": "water", "action": "water_level", "params": {"from": 0.05, "height": 0.75}},
+
+    {"t": 2, "dur": 2, "actor": "child_1", "action": "say", "params": {"text_bg": "Ооо! Водата идва в класната стая!"}},
+    {"t": 3.5, "dur": 2, "actor": "child_2", "action": "say", "params": {"text_bg": "Аха! Направи се наводнение!"}},
+
+    {"t": 5, "dur": 0.5, "actor": "plank_1", "action": "spawn", "params": {"at": {"anchor": "floor_center", "offset": [-1.2, 0.5, 0.8]}}},
+    {"t": 5, "dur": 0.5, "actor": "plank_2", "action": "spawn", "params": {"at": {"anchor": "floor_center", "offset": [1.2, 0.5, 0.8]}}},
+    {"t": 6, "dur": 0.5, "actor": "plank_1", "action": "attach", "params": {"to": "child_1", "slot": "feet"}},
+    {"t": 6, "dur": 0.5, "actor": "plank_2", "action": "attach", "params": {"to": "child_2", "slot": "feet"}},
+
+    {"t": 6.5, "dur": 4, "actor": "child_1", "action": "play_anim", "params": {"name": "swim", "loop": true}},
+    {"t": 6.5, "dur": 4, "actor": "child_2", "action": "play_anim", "params": {"name": "swim", "loop": true}},
+    {"t": 6.5, "dur": 4, "actor": "child_1", "action": "move_to", "params": {"to": {"anchor": "board", "offset": [0, 0.75, 1.5]}, "facing": {"look_at": "child_2"}, "gait": "swim"}},
+    {"t": 6.5, "dur": 4, "actor": "child_2", "action": "move_to", "params": {"to": {"anchor": "desk_3", "offset": [0, 0.75, 0.6]}, "facing": {"look_at": "child_1"}, "gait": "swim"}},
+
+    {"t": 8, "dur": 2, "actor": "child_2", "action": "say", "params": {"text_bg": "Ха-ха! Плувам на дъска!"}},
+    {"t": 10, "dur": 1.5, "actor": "child_1", "action": "play_anim", "params": {"name": "laugh"}},
+    {"t": 10.5, "dur": 2, "actor": "child_1", "action": "camera", "params": {"shot": "close", "target": "child_1"}},
+    {"t": 11, "dur": 2, "actor": "child_1", "action": "say", "params": {"text_bg": "Хи-хи! Аз съм като на сърф!"}},
+
+    {"t": 13, "dur": 5, "actor": "child_1", "action": "move_to", "params": {"to": {"anchor": "door", "offset": [0, 0.75, 1.2]}, "facing": {"look_at": "child_2"}, "gait": "swim"}},
+    {"t": 13, "dur": 5, "actor": "child_2", "action": "move_to", "params": {"to": {"anchor": "desk_5", "offset": [0, 0.75, 0.6]}, "facing": {"look_at": "child_1"}, "gait": "swim"}},
+    {"t": 13.5, "dur": 2, "actor": "child_2", "action": "say", "params": {"text_bg": "Цялата класна стая е море!"}},
+    {"t": 14, "dur": 1.5, "actor": "child_2", "action": "camera", "params": {"shot": "follow", "target": "child_1"}},
+    {"t": 18.5, "dur": 1.5, "actor": "child_1", "action": "play_anim", "params": {"name": "laugh"}},
+    {"t": 18.5, "dur": 1.5, "actor": "child_2", "action": "play_anim", "params": {"name": "laugh"}},
+    {"t": 20.5, "dur": 2, "actor": "child_1", "action": "say", "params": {"text_bg": "Да плуваме до вратата! Ха-ха!"}},
+    {"t": 22, "dur": 2, "actor": "child_1", "action": "camera", "params": {"shot": "wide"}}
+  ]
+}

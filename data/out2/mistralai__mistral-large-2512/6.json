@@ -1,0 +1,40 @@
+{
+  "title": "Бип и живата дъска",
+  "duration": 25,
+  "setting": "classroom",
+  "lang_note": "Robot named Бип cleans the board, board comes to life and draws flowers, robot is surprised.",
+  "unsupported": ["board drawing flowers by itself (approximated by emitting sparkles and showing pre-drawn flowers)", "sound effects for robot's reaction"],
+  "assets": [
+    {"id": "bip", "source": "library", "ref": "robot", "variant": "small"},
+    {"id": "whiteboard", "source": "library", "ref": "whiteboard"},
+    {"id": "flowers", "source": "new", "rig": "static",
+     "parts": [
+       {"id": "flower_1", "shape": "sphere", "size": [0.15, 0.15, 0.15], "color": "#ff69b4", "pos": [0.3, 1.2, -0.01]},
+       {"id": "stem_1", "shape": "cylinder", "size": [0.02, 0.3, 0.02], "color": "#228b22", "pos": [0.3, 1.05, -0.01]},
+       {"id": "flower_2", "shape": "sphere", "size": [0.15, 0.15, 0.15], "color": "#ffd700", "pos": [0.5, 1.3, -0.01]},
+       {"id": "stem_2", "shape": "cylinder", "size": [0.02, 0.35, 0.02], "color": "#228b22", "pos": [0.5, 1.12, -0.01]},
+       {"id": "flower_3", "shape": "sphere", "size": [0.15, 0.15, 0.15], "color": "#00bfff", "pos": [0.7, 1.25, -0.01]},
+       {"id": "stem_3", "shape": "cylinder", "size": [0.02, 0.32, 0.02], "color": "#228b22", "pos": [0.7, 1.09, -0.01]}
+     ]},
+    {"id": "sparkles", "source": "new", "rig": "static",
+     "parts": [{"id": "emitter", "shape": "sphere", "size": [0.01, 0.01, 0.01], "color": "#ffffff", "pos": [0, 0, 0]}]}
+  ],
+  "timeline": [
+    {"t": 0, "dur": 0, "actor": "bip", "action": "place", "params": {"at": {"anchor": "floor_center", "offset": [0, 0, 1]}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "whiteboard", "action": "place", "params": {"at": {"anchor": "board"}}},
+    {"t": 0, "dur": 0, "actor": "flowers", "action": "place", "params": {"at": {"anchor": "board"}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "sparkles", "action": "place", "params": {"at": {"anchor": "board"}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "camera_1", "action": "camera", "params": {"shot": "wide"}},
+    {"t": 1, "dur": 3, "actor": "bip", "action": "move_to", "params": {"to": {"anchor": "board", "offset": [0, 0.5, 0.5]}, "gait": "walk"}},
+    {"t": 4, "dur": 4, "actor": "bip", "action": "play_anim", "params": {"name": "swing_legs", "loop": true}},
+    {"t": 4, "dur": 0.5, "actor": "whiteboard", "action": "set_prop", "params": {"prop": "color", "value": "#ffffff"}},
+    {"t": 8, "dur": 0, "actor": "flowers", "action": "set_prop", "params": {"prop": "visible", "value": false}},
+    {"t": 8, "dur": 1, "actor": "sparkles", "action": "emit_particles", "params": {"type": "sparkles", "rate": 50, "from": {"anchor": "board", "offset": [0, 0.5, 0]}}},
+    {"t": 9, "dur": 0, "actor": "flowers", "action": "set_prop", "params": {"prop": "visible", "value": true}},
+    {"t": 9, "dur": 1, "actor": "sparkles", "action": "emit_particles", "params": {"type": "sparkles", "rate": 0}},
+    {"t": 10, "dur": 2, "actor": "bip", "action": "play_anim", "params": {"name": "scared"}},
+    {"t": 12, "dur": 3, "actor": "bip", "action": "say", "params": {"text_bg": "Ооо! Дъската рисува сама!"}},
+    {"t": 15, "dur": 5, "actor": "camera_1", "action": "camera", "params": {"shot": "close", "target": "bip"}},
+    {"t": 20, "dur": 5, "actor": "camera_1", "action": "camera", "params": {"shot": "wide"}}
+  ]
+}

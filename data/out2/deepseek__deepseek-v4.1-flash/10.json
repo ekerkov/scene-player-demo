@@ -1,0 +1,46 @@
+{
+  "title": "Часовникът върви назад",
+  "duration": 14,
+  "setting": "classroom",
+  "lang_note": "Understood: the wall clock's hands start running backwards and all the children in the class turn into little babies.",
+  "unsupported": [
+    "approximated 'children become small like babies' by switching them to the existing 'baby' variant instead of a gradual shrinking transformation",
+    "no clock ticking / backwards-ticking sound effect"
+  ],
+  "assets": [
+    { "id": "clock_1", "source": "library", "ref": "clock" },
+    { "id": "child_1", "source": "library", "ref": "child" },
+    { "id": "child_2", "source": "library", "ref": "child" },
+    { "id": "child_3", "source": "library", "ref": "child" }
+  ],
+  "timeline": [
+    { "t": 0, "dur": 3, "actor": "child_1", "action": "camera", "params": { "shot": "wide" } },
+    { "t": 0, "dur": 0, "actor": "child_1", "action": "place", "params": { "at": { "anchor": "desk_1", "offset": [0, 0, -0.5] }, "facing": 0 } },
+    { "t": 0, "dur": 0, "actor": "child_2", "action": "place", "params": { "at": { "anchor": "desk_2", "offset": [0, 0, -0.5] }, "facing": 0 } },
+    { "t": 0, "dur": 0, "actor": "child_3", "action": "place", "params": { "at": { "anchor": "desk_3", "offset": [0, 0, -0.5] }, "facing": 0 } },
+    { "t": 0, "dur": 5, "actor": "child_1", "action": "play_anim", "params": { "name": "sit", "loop": true } },
+    { "t": 0, "dur": 5, "actor": "child_2", "action": "play_anim", "params": { "name": "sit", "loop": true } },
+    { "t": 0, "dur": 5, "actor": "child_3", "action": "play_anim", "params": { "name": "sit", "loop": true } },
+
+    { "t": 1.5, "dur": 7, "actor": "clock_1", "action": "spin", "params": { "target": "hand_minute", "axis": "z", "deg_per_sec": -360 } },
+    { "t": 1.5, "dur": 7, "actor": "clock_1", "action": "spin", "params": { "target": "hand_hour", "axis": "z", "deg_per_sec": -30 } },
+    { "t": 1.5, "dur": 2.5, "actor": "clock_1", "action": "emit_particles", "params": { "type": "sparkles", "rate": 8 } },
+
+    { "t": 2.5, "dur": 1, "actor": "child_2", "action": "say", "params": { "text_bg": "Часовникът върви назад!" } },
+    { "t": 2.5, "dur": 2, "actor": "child_1", "action": "play_anim", "params": { "name": "scared", "loop": false } },
+    { "t": 2.5, "dur": 2, "actor": "child_3", "action": "play_anim", "params": { "name": "scared", "loop": false } },
+
+    { "t": 3, "dur": 4, "actor": "child_2", "action": "camera", "params": { "shot": "close", "target": "child_1" } },
+
+    { "t": 5.5, "dur": 1, "actor": "child_1", "action": "set_prop", "params": { "prop": "variant", "value": "baby" } },
+    { "t": 5.5, "dur": 1, "actor": "child_2", "action": "set_prop", "params": { "prop": "variant", "value": "baby" } },
+    { "t": 5.5, "dur": 1, "actor": "child_3", "action": "set_prop", "params": { "prop": "variant", "value": "baby" } },
+
+    { "t": 6.5, "dur": 1.5, "actor": "child_1", "action": "say", "params": { "text_bg": "Ооо, станахме бебета!" } },
+    { "t": 7, "dur": 2, "actor": "child_3", "action": "play_anim", "params": { "name": "laugh", "loop": false } },
+    { "t": 7.5, "dur": 2, "actor": "child_1", "action": "play_anim", "params": { "name": "laugh", "loop": false } },
+
+    { "t": 9.5, "dur": 4, "actor": "child_2", "action": "camera", "params": { "shot": "wide" } },
+    { "t": 10, "dur": 1.5, "actor": "child_3", "action": "say", "params": { "text_bg": "Искам пак да съм голям!" } }
+  ]
+}

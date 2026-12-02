@@ -1,0 +1,375 @@
+{
+  "title": "Наводнение в класната стая",
+  "duration": 20,
+  "setting": "classroom",
+  "lang_note": "Child describes a flood in the classroom where water rises to the desks and two children float on boards laughing.",
+  "unsupported": [
+    "water surface rendered as a single rising plane (no wave ripples)",
+    "children floating on boards approximated by attaching boards and swim animation rather than true buoyancy",
+    "no sound effects"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "desk_1",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "desk_2",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "desk_3",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "desk_4",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "board_1",
+      "source": "library",
+      "ref": "whiteboard",
+      "variant": "normal"
+    },
+    {
+      "id": "board_2",
+      "source": "library",
+      "ref": "whiteboard",
+      "variant": "normal"
+    },
+    {
+      "id": "flood",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "water_surface",
+          "shape": "plane",
+          "size": [8, 8, 0.05],
+          "pos": [0, 0, 0],
+          "color": "#3aa6ff"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "camera",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "desk_1"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "desk_1",
+      "action": "place",
+      "params": {
+        "at": "desk_1",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "desk_2",
+      "action": "place",
+      "params": {
+        "at": "desk_2",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "desk_3",
+      "action": "place",
+      "params": {
+        "at": "desk_3",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "desk_4",
+      "action": "place",
+      "params": {
+        "at": "desk_4",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "board_1",
+      "action": "place",
+      "params": {
+        "at": "desk_1",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "board_2",
+      "action": "place",
+      "params": {
+        "at": "desk_2",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": "desk_1",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": "desk_2",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "flood",
+      "action": "place",
+      "params": {
+        "at": "floor_center",
+        "facing": 0
+      }
+    },
+    {
+      "t": 2,
+      "dur": 1,
+      "actor": "flood",
+      "action": "water_level",
+      "params": {
+        "height": 0.05,
+        "from": 0
+      }
+    },
+    {
+      "t": 3,
+      "dur": 12,
+      "actor": "flood",
+      "action": "water_level",
+      "params": {
+        "height": 0.7,
+        "from": 0.05
+      }
+    },
+    {
+      "t": 4,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "position",
+        "value": {
+          "anchor": "desk_1",
+          "offset": [0, 0.5, 0]
+        }
+      }
+    },
+    {
+      "t": 4,
+      "dur": 1,
+      "actor": "board_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "position",
+        "value": {
+          "anchor": "desk_1",
+          "offset": [0, 0.35, 0]
+        }
+      }
+    },
+    {
+      "t": 4,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "attach",
+      "params": {
+        "to": "board_1",
+        "slot": "feet",
+        "offset": [0, 0.05, 0]
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "position",
+        "value": {
+          "anchor": "desk_2",
+          "offset": [0, 0.5, 0]
+        }
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 1,
+      "actor": "board_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "position",
+        "value": {
+          "anchor": "desk_2",
+          "offset": [0, 0.35, 0]
+        }
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "attach",
+      "params": {
+        "to": "board_2",
+        "slot": "feet",
+        "offset": [0, 0.05, 0]
+      }
+    },
+    {
+      "t": 5,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "visible",
+        "value": true
+      }
+    },
+    {
+      "t": 5,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "visible",
+        "value": true
+      }
+    },
+    {
+      "t": 10,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "swim",
+        "loop": true
+      }
+    },
+    {
+      "t": 10,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "swim",
+        "loop": true
+      }
+    },
+    {
+      "t": 12,
+      "dur": 6,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh",
+        "loop": true
+      }
+    },
+    {
+      "t": 12,
+      "dur": 6,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh",
+        "loop": true
+      }
+    },
+    {
+      "t": 12,
+      "dur": 6,
+      "actor": "camera",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 14,
+      "dur": 0.6,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Вода, вода! Играем!"
+      }
+    },
+    {
+      "t": 15,
+      "dur": 0.6,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Най-малките кораблици!"
+      }
+    },
+    {
+      "t": 16,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "swim",
+        "loop": true
+      }
+    },
+    {
+      "t": 16,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "swim",
+        "loop": true
+      }
+    }
+  ]
+}

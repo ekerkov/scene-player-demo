@@ -1,0 +1,75 @@
+{
+  "title": "Снежна буря и оживял снежен човек",
+  "duration": 18,
+  "setting": "classroom",
+  "lang_note": "The child wants snow blowing in through the window, children building a snowman in the classroom, and the snowman coming alive and waving to them.",
+  "unsupported": [
+    "building the snowman by rolling snowballs is approximated by the snowman growing in size while the children clap around it",
+    "snow piling up into mounds on the classroom floor",
+    "the snowman 'coming alive' is shown only by his arm waving (no face or magic animation)",
+    "storm sound effects"
+  ],
+  "assets": [
+    { "id": "child_1", "source": "library", "ref": "child" },
+    { "id": "child_2", "source": "library", "ref": "child", "variant": "tall" },
+    {
+      "id": "snow_flurry",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        { "id": "puff_1", "shape": "sphere", "size": [0.5, 0.5, 0.5], "pos": [-0.55, 0.1, 0], "color": "#eef6ff" },
+        { "id": "puff_2", "shape": "sphere", "size": [0.7, 0.7, 0.7], "pos": [0.05, 0.2, 0], "color": "#e2eefc" },
+        { "id": "puff_3", "shape": "sphere", "size": [0.45, 0.45, 0.45], "pos": [0.6, 0, 0], "color": "#f7fbff" }
+      ]
+    },
+    {
+      "id": "snowman",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        { "id": "base", "shape": "sphere", "size": [0.7, 0.7, 0.7], "pos": [0, 0.35, 0], "color": "#ffffff" },
+        { "id": "middle", "shape": "sphere", "size": [0.55, 0.55, 0.55], "pos": [0, 0.9, 0], "color": "#ffffff" },
+        { "id": "head", "shape": "sphere", "size": [0.4, 0.4, 0.4], "pos": [0, 1.35, 0], "color": "#ffffff" },
+        { "id": "eye_left", "shape": "sphere", "size": [0.06, 0.06, 0.06], "pos": [-0.09, 1.42, 0.17], "color": "#222222" },
+        { "id": "eye_right", "shape": "sphere", "size": [0.06, 0.06, 0.06], "pos": [0.09, 1.42, 0.17], "color": "#222222" },
+        { "id": "nose", "shape": "cone", "size": [0.09, 0.24, 0.09], "pos": [0, 1.34, 0.2], "rot": [90, 0, 0], "color": "#ff8c1a" },
+        { "id": "hat", "shape": "cylinder", "size": [0.3, 0.2, 0.3], "pos": [0, 1.66, 0], "color": "#2b2b2b" },
+        { "id": "hat_brim", "shape": "cylinder", "size": [0.46, 0.03, 0.46], "pos": [0, 1.55, 0], "color": "#2b2b2b" },
+        { "id": "arm_left", "shape": "cylinder", "size": [0.07, 0.5, 0.07], "pos": [-0.55, 0.95, 0], "rot": [0, 0, 75], "color": "#8a5a2b" },
+        { "id": "arm_right", "shape": "cylinder", "size": [0.07, 0.5, 0.07], "pos": [0.55, 0.95, 0], "rot": [0, 0, -75], "color": "#8a5a2b" }
+      ],
+      "joints": [
+        { "id": "arm_left_joint", "part": "arm_left", "pivot": [-0.3, 0.9, 0], "axis": "z" },
+        { "id": "arm_right_joint", "part": "arm_right", "pivot": [0.3, 0.9, 0], "axis": "z" }
+      ]
+    }
+  ],
+  "timeline": [
+    { "t": 0, "dur": 0, "actor": "child_1", "action": "camera", "params": { "shot": "wide" } },
+    { "t": 0, "dur": 0, "actor": "child_1", "action": "place", "params": { "at": { "anchor": "floor_center", "offset": [-1, 0, 1.5] }, "facing": 0 } },
+    { "t": 0, "dur": 0, "actor": "child_2", "action": "place", "params": { "at": { "anchor": "floor_center", "offset": [1, 0, 1.5] }, "facing": 0 } },
+    { "t": 0, "dur": 0, "actor": "snow_flurry", "action": "place", "params": { "at": { "anchor": "window", "offset": [0, 0.8, 0] } } },
+    { "t": 0.4, "dur": 17.5, "actor": "snow_flurry", "action": "emit_particles", "params": { "type": "snow", "rate": 60 } },
+    { "t": 0.8, "dur": 2, "actor": "child_1", "action": "play_anim", "params": { "name": "laugh", "loop": false } },
+    { "t": 1.2, "dur": 2.3, "actor": "child_1", "action": "say", "params": { "text_bg": "Вижте! Вали сняг в класната стая!" } },
+    { "t": 3.4, "dur": 1.8, "actor": "child_2", "action": "play_anim", "params": { "name": "clap", "loop": false } },
+    { "t": 3.6, "dur": 2.2, "actor": "child_2", "action": "say", "params": { "text_bg": "Хайде да направим снежен човек!" } },
+    { "t": 5, "dur": 1.5, "actor": "child_1", "action": "play_anim", "params": { "name": "clap", "loop": false } },
+    { "t": 5.5, "dur": 0, "actor": "snowman", "action": "spawn", "params": { "at": { "anchor": "floor_center", "offset": [0, 0, 0.3] }, "facing": 180 } },
+    { "t": 5.5, "dur": 0, "actor": "snowman", "action": "set_prop", "params": { "prop": "scale", "value": 0.05 } },
+    { "t": 5.6, "dur": 3.2, "actor": "snowman", "action": "set_prop", "params": { "prop": "scale", "value": 1 } },
+    { "t": 8.8, "dur": 1.6, "actor": "child_2", "action": "camera", "params": { "shot": "close", "target": "snowman" } },
+    { "t": 9.4, "dur": 0.35, "actor": "snowman", "action": "rotate", "params": { "target": "arm_right_joint", "axis": "z", "degrees": 80 } },
+    { "t": 9.75, "dur": 0.35, "actor": "snowman", "action": "rotate", "params": { "target": "arm_right_joint", "axis": "z", "degrees": -80 } },
+    { "t": 10.1, "dur": 0.35, "actor": "snowman", "action": "rotate", "params": { "target": "arm_right_joint", "axis": "z", "degrees": 80 } },
+    { "t": 10.45, "dur": 0.35, "actor": "snowman", "action": "rotate", "params": { "target": "arm_right_joint", "axis": "z", "degrees": -80 } },
+    { "t": 10, "dur": 2.5, "actor": "snowman", "action": "say", "params": { "text_bg": "Здравейте, деца! Аз съм снежният човек!" } },
+    { "t": 10.6, "dur": 2, "actor": "child_1", "action": "play_anim", "params": { "name": "wave", "loop": false } },
+    { "t": 11, "dur": 2, "actor": "child_2", "action": "play_anim", "params": { "name": "laugh", "loop": false } },
+    { "t": 12.6, "dur": 2, "actor": "child_2", "action": "say", "params": { "text_bg": "Той оживя! Браво!" } },
+    { "t": 13.2, "dur": 1.6, "actor": "child_1", "action": "say", "params": { "text_bg": "Ела да играем заедно!" } },
+    { "t": 14.6, "dur": 3, "actor": "child_1", "action": "camera", "params": { "shot": "wide" } },
+    { "t": 15.4, "dur": 2, "actor": "child_1", "action": "play_anim", "params": { "name": "clap", "loop": false } },
+    { "t": 15.6, "dur": 2, "actor": "child_2", "action": "play_anim", "params": { "name": "wave", "loop": false } }
+  ]
+}

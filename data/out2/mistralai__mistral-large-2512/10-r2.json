@@ -1,0 +1,220 @@
+{
+  "title": "Часовникът обърна времето",
+  "duration": 25,
+  "setting": "classroom",
+  "lang_note": "Child wants the clock to run backwards and all children to shrink to baby size.",
+  "unsupported": ["approximated shrinking children by scaling them down (no baby animations)"],
+  "assets": [
+    {
+      "id": "clock_1",
+      "source": "library",
+      "ref": "clock"
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_3",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "teacher_1",
+      "source": "library",
+      "ref": "teacher"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "clock_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "board",
+          "offset": [0, 1.5, -0.1]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_1",
+          "offset": [0, 0, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [0, 0, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_3",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_3",
+          "offset": [0, 0, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "teacher_desk",
+          "offset": [0, 0, 0]
+        },
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 5,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 10,
+      "actor": "clock_1",
+      "action": "spin",
+      "params": {
+        "target": "hand_hour",
+        "axis": "z",
+        "deg_per_sec": -30
+      }
+    },
+    {
+      "t": 2,
+      "dur": 10,
+      "actor": "clock_1",
+      "action": "spin",
+      "params": {
+        "target": "hand_minute",
+        "axis": "z",
+        "deg_per_sec": -360
+      }
+    },
+    {
+      "t": 5,
+      "dur": 5,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.5
+      }
+    },
+    {
+      "t": 5,
+      "dur": 5,
+      "actor": "child_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.5
+      }
+    },
+    {
+      "t": 5,
+      "dur": 5,
+      "actor": "child_3",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.5
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "child_3",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 7,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Олеле, станах бебе!"
+      }
+    },
+    {
+      "t": 10,
+      "dur": 5,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 15,
+      "dur": 5,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "title": "Динозавърът на вход в коридора",
+  "duration": 30,
+  "setting": "corridor",
+  "lang_note": "Child describes a dinosaur breaking the wall and entering the corridor, children running, and one boy offering an apple so the dinosaur becomes a friend.",
+  "unsupported": [
+    "cannot show a wall actually breaking into pieces; approximated by having the dinosaur push through a doorway opening",
+    "sound effects (roar, footsteps) cannot be expressed in this scene vocabulary"
+  ],
+  "assets": [
+    {
+      "id": "dinosaur",
+      "source": "new",
+      "variant": "normal",
+      "rig": "quadruped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [1.2, 1.0, 0.6],
+          "pos": [0, 0.8, 0],
+          "color": "#6b8e23"
+        },
+        {
+          "id": "neck",
+          "shape": "cylinder",
+          "size": [0.2, 0.6, 0.2],
+          "pos": [0.5, 1.2, 0],
+          "parent": "body"
+        },
+        {
+          "id": "head",
+          "shape": "capsule",
+          "size": [0.4, 0.3, 0.2],
+          "pos": [0.8, 1.45, 0],
+          "parent": "neck"
+        },
+        {
+          "id": "tail",
+          "shape": "capsule",
+          "size": [0.8, 0.2, 0.2],
+          "pos": [-0.9, 0.7, 0],
+          "parent": "body"
+        },
+        {
+          "id": "leg1",
+          "shape": "capsule",
+          "size": [0.15, 0.6, 0.15],
+          "pos": [0.35, 0.3, 0.35],
+          "parent": "body"
+        },
+        {
+          "id": "leg2",
+          "shape": "capsule",
+          "size": [0.15, 0.6, 0.15],
+          "pos": [-0.35, 0.3, 0.35],
+          "parent": "body"
+        }
+      ],
+      "joints": [
+        {"id": "neck_joint", "part": "neck", "pivot": [0, 0, 0], "axis": "z"},
+        {"id": "leg1_joint", "part": "leg1", "pivot": [0, 0, 0], "axis": "x"},
+        {"id": "leg2_joint", "part": "leg2", "pivot": [0, 0, 0], "axis": "x"}
+      ]
+    },
+    {
+      "id": "boy",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "apple",
+      "source": "new",
+      "variant": "normal",
+      "rig": "static",
+      "parts": [
+        {"id": "apple_body", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0, 0.06, 0], "color": "#c0392b"}
+      ]
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 2, "actor": "boy", "action": "place", "params": {"at": {"anchor": "corridor_end"}, "facing": 180}},
+    {"t": 0, "dur": 2, "actor": "child_1", "action": "place", "params": {"at": {"anchor": "corridor_end", "offset": [-0.6, 0, 0]}, "facing": 180}},
+    {"t": 0, "dur": 2, "actor": "child_2", "action": "place", "params": {"at": {"anchor": "corridor_end", "offset": [0.6, 0, 0]}, "facing": 180}},
+    {"t": 0, "dur": 3, "actor": "dinosaur", "action": "place", "params": {"at": {"anchor": "corridor_end", "offset": [0, 0, 2]}, "facing": 0}},
+    {"t": 0, "dur": 3, "actor": "dinosaur", "action": "play_anim", "params": {"name": "stand", "loop": false}},
+    {"t": 2, "dur": 5, "actor": "dinosaur", "action": "move_to", "params": {"to": {"anchor": "door", "offset": [0, 0, 1.5]}, "gait": "walk"}},
+    {"t": 5, "dur": 1, "actor": "dinosaur", "action": "rotate", "params": {"target": "whole", "axis": "y", "degrees": 90}},
+    {"t": 6, "dur": 1, "actor": "dinosaur", "action": "play_anim", "params": {"name": "wave", "loop": false}},
+    {"t": 7, "dur": 5, "actor": "child_1", "action": "move_to", "params": {"to": {"anchor": "corridor_end", "offset": [0.8, 0, 0]}, "gait": "run"}},
+    {"t": 7, "dur": 5, "actor": "child_2", "action": "move_to", "params": {"to": {"anchor": "corridor_end", "offset": [-0.8, 0, 0]}, "gait": "run"}},
+    {"t": 8, "dur": 1, "actor": "apple", "action": "spawn", "params": {"at": {"anchor": "boy", "offset": [0.2, 0.8, 0]}, "facing": 180}},
+    {"t": 8, "dur": 1, "actor": "boy", "action": "set_prop", "params": {"prop": "visible", "value": true}},
+    {"t": 8, "dur": 2, "actor": "apple", "action": "attach", "params": {"to": "boy", "slot": "hand_right"}},
+    {"t": 10, "dur": 4, "actor": "dinosaur", "action": "move_to", "params": {"to": {"anchor": "boy", "offset": [0.5, 0, 0]}, "gait": "walk"}},
+    {"t": 13, "dur": 2, "actor": "apple", "action": "detach", "params": {"at": {"anchor": "dinosaur", "offset": [0.5, 1.2, 0]}}},
+    {"t": 13, "dur": 1, "actor": "dinosaur", "action": "play_anim", "params": {"name": "clap", "loop": false}},
+    {"t": 14, "dur": 1, "actor": "boy", "action": "say", "params": {"text_bg": "Не се притеснявай! Ето ти ябълка."}},
+    {"t": 15, "dur": 1, "actor": "dinosaur", "action": "say", "params": {"text_bg": "Благодаря! Станахме приятели!"}},
+    {"t": 16, "dur": 4, "actor": "dinosaur", "action": "follow", "params": {"target": {"actor": "boy"}, "mode": "follow", "distance": 0.8, "gait": "walk"}},
+    {"t": 18, "dur": 4, "actor": "boy", "action": "move_to", "params": {"to": {"anchor": "floor_center"}, "gait": "walk"}},
+    {"t": 18, "dur": 4, "actor": "dinosaur", "action": "follow", "params": {"target": {"actor": "boy"}, "mode": "follow", "distance": 0.8, "gait": "walk"}},
+    {"t": 22, "dur": 2, "actor": "apple", "action": "despawn", "params": {}},
+    {"t": 24, "dur": 6, "actor": "camera", "action": "camera", "params": {"shot": "follow", "target": "dinosaur"}}
+  ]
+}

@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Детски сцени и ИИ модели</title>
+<style>
+:root{--bg:#eef1f0;--panel:#fff;--ink:#1d2326;--muted:#5d686d;--rule:#d6dcdc;--accent:#c2410c;--bad:#b91c1c;--warn:#a16207;--body:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#15191b;--panel:#1d2225;--ink:#e4e8e8;--muted:#9aa6aa;--rule:#323a3e;--accent:#f0814a;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--body);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+header{background:var(--panel);border-bottom:1px solid var(--rule);padding:8px 14px;display:grid;gap:4px;flex:none}
+header .row1{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#request{font-size:14px;font-weight:500}
+main{flex:1;min-height:0;display:flex}
+#stage{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:8px 10px;gap:6px}
+#wrap{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
+#view{position:relative;width:min(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16/9;background:#000;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+aside{flex:0 0 400px;width:400px;box-sizing:border-box;background:var(--panel);border-left:1px solid var(--rule);padding:12px 14px;overflow:auto;display:grid;gap:12px;align-content:start}
+body.big aside{display:none}
+#bar{flex:none;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bar input[type=range]{flex:1 1 200px;min-width:120px}
+#tlabel{min-width:110px;text-align:right;white-space:nowrap}
+h2{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+button,select{font:500 13px var(--body);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:4px 10px;cursor:pointer}
+select{background:var(--panel)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--muted)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#events{font:12px/1.35 var(--mono);display:grid;gap:1px;max-height:42vh;overflow:auto;border:1px solid var(--rule);border-radius:4px}
+#events div.ev{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:2px 6px;cursor:pointer}
+#events div.on{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+#events div.past{color:var(--muted)}
+#events .w{grid-column:2;color:var(--bad)}
+#events div.bad .a{color:var(--bad)}
+ul.l{margin:0;padding-left:18px;font-size:12.5px}
+ul.l.bad{color:var(--bad)} ul.l.warn{color:var(--warn)} ul.l.m{color:var(--muted)}
+#bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#111;border:2px solid #222;border-radius:14px;padding:5px 14px;font:600 clamp(16px,1.7vw,28px)/1.25 var(--body);max-width:36%;text-align:center;box-shadow:0 2px 6px #0003}
+#clock{position:absolute;left:12px;top:10px;font:600 13px var(--mono);background:#0008;color:#fff;padding:2px 8px;border-radius:4px}
+#shot{position:absolute;left:12px;bottom:10px;font:12px var(--mono);background:#0007;color:#fff;padding:2px 8px;border-radius:4px}
+#msg{position:absolute;inset:0;display:none;place-items:center;font-size:18px;background:#000a;color:#fff;text-align:center;padding:30px}
+@media (max-width:1000px){body{height:auto;min-height:100vh;overflow:auto}main{flex-direction:column}#wrap{flex:none;container-type:inline-size;display:block}#view{width:100cqw}aside{flex:none;width:auto;border-left:0;border-top:1px solid var(--rule)}#bigbtn{display:none}}
+#info{position:relative;flex:none;background:var(--panel);border-bottom:1px solid var(--rule)}
+#info>summary{cursor:pointer;padding:5px 14px;font-weight:600;font-size:13px}
+#info .body{position:absolute;z-index:20;left:0;right:0;top:100%;background:var(--panel);border-bottom:1px solid var(--rule);box-shadow:0 8px 20px #0003;padding:6px 18px 14px;max-height:72vh;overflow:auto;font-size:13.5px}
+#info .body p,#info .body ul{margin:6px 0;max-width:900px}
+#info table{border-collapse:collapse;margin:6px 0;font-size:13px}
+#info th,#info td{border:1px solid var(--rule);padding:3px 10px;text-align:left}
+#info td.n,#info th.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<details id="info" open>
+<summary>ℹ За какво е това (свий / разгъни)</summary>
+<div class="body">
+<p><b>За какво е.</b> Проверка как различни ИИ модели превръщат детски описания на сцени („дракон каца на двора и бълва огън“) в 3D сцени. Всеки модел е получил една и съща система от правила и същите 15 детски заявки; тук гледате какво е излязло.</p>
+<p><b>Фигурите са груби заместители.</b> Децата, драконът, чиновете са прости форми. Гледа се смисълът на движенията (кой какво прави и в какъв ред), не красотата. Няма звук. Нищо не се записва и не се изпраща никъде.</p>
+<p><b>Как се ползва.</b></p>
+<ul>
+<li>Изберете <i>Модел</i> и <i>Сцена</i> горе; сцената се пуска сама. Под платното има пауза, плъзгач, скорост 0.5×/1×/2× и „голямо платно“. Клик върху събитие в страничната лента скача на този момент.</li>
+<li>За сравнение: оставете същата сцена и сменете само модела. Сцени 1, 4 и 10 имат и повторни пускания („Пускане“).</li>
+<li><b>unsupported</b> — какво самият модел е казал, че не може да изрази с наличните действия (напр. „стената не може да се счупи → дим“). Празен списък при сложна сцена значи, че моделът е мълчал за заместванията.</li>
+<li><b>Валидатор</b> — автоматична проверка дали JSON-ът спазва правилата (позволени действия, нужни полета). Червено = грешка в схемата; жълто = предупреждение. Не оценява дали сцената е добра.</li>
+</ul>
+<div id="modeltable"></div>
+<p class="hint">Цените и времената са от теста (средно на сцена), не обещание. DeepSeek без „20k“ при 5 от 15 заявки остава без отговор (празен файл) — това също е резултат.</p>
+<p><b>Обратна връзка:</b> ______</p>
+</div>
+</details>
+<header>
+  <div class="row1">
+    <label>Модел <select id="selModel"></select></label>
+    <label>Сцена <select id="selScene"></select></label>
+    <label id="runWrap" hidden>Пускане <select id="selRun"></select></label>
+    <label class="hint"><input type="checkbox" id="flip"> обърни знака на ротациите (както го разбират моделите)</label>
+  </div>
+  <div id="request"></div>
+  <div class="hint" id="langnote"></div>
+</header>
+<main>
+<section id="stage"><div id="wrap"><div id="view"><canvas id="c"></canvas><div id="bubbles"></div><div id="clock"></div><div id="shot"></div><div id="msg"></div></div></div>
+<div id="bar">
+  <button id="play">⏸</button><button id="restart">⏮</button>
+  <span class="hint">скорост</span>
+  <button class="sp" data-s="0.5" aria-pressed="false">0.5×</button><button class="sp" data-s="1" aria-pressed="true">1×</button><button class="sp" data-s="2" aria-pressed="false">2×</button>
+  <input type="range" id="slider" min="0" max="1000" value="0" step="1" aria-label="време">
+  <button id="bigbtn" aria-pressed="false">⛶ голямо платно</button><span class="num" id="tlabel">0.0 / 0.0</span>
+</div>
+</section>
+<aside>
+  <div><h2>Събития</h2><div id="events"></div></div>
+  <div><h2>Предупреждения на плеъра</h2><div id="pwarn" class="hint">—</div></div>
+  <div><h2>unsupported (от JSON-а)</h2><div id="unsup" class="hint">—</div></div>
+  <div><h2>Валидатор (validate.v2)</h2><div id="valid" class="hint">—</div></div>
+</aside>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { buildAsset, buildLibrary, applyPose, LIBRARY, SHIRTS, hashStr } from './player2/library.js';
+import { createWorld } from './player2/world.js';
+
+const $ = s => document.querySelector(s);
+const D2R = Math.PI / 180, DT = 1 / 60;
+const ease = u => u * u * (3 - 2 * u);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const headingYaw = (dx, dz) => Math.atan2(dx, -dz) / D2R;
+const fwdOf = yaw => [Math.sin(yaw * D2R), 0, -Math.cos(yaw * D2R)];
+const ANIM_PERSIST = new Set(['sit', 'fall']);
+const KNOWN_ANIMS = ['walk', 'run', 'sit', 'stand', 'wave', 'jump', 'fall', 'swing_legs', 'laugh', 'scared', 'clap', 'flap', 'swim', 'land'];
+
+// ------------------------------------------------------------- renderer / scene
+const canvas = $('#c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#9fd0ee');
+const camera = new THREE.PerspectiveCamera(60, 1, .05, 400);
+scene.add(new THREE.HemisphereLight('#ffffff', '#8aa07a', 1.0));
+const sun = new THREE.DirectionalLight('#fff3dd', 1.1); sun.position.set(-12, 25, 10); scene.add(sun);
+function resize() { const r = $('#view').getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe($('#view')); addEventListener('resize', resize); resize();
+
+// ------------------------------------------------------------- state
+let world = null, actors = new Map(), data = null, events = [], frames = [], emitters = [], effects = [], cur = null;
+let T = 0, playing = true, speed = 1, duration = 10, flipRot = false;
+const partsGroup = new THREE.Group(); scene.add(partsGroup);
+let particleObjs = [];
+const bubbleEls = new Map();
+
+// ------------------------------------------------------------- building actors
+function buildActors(d) {
+  if (world) { scene.remove(world.group); }
+  partsGroup.clear(); actors = new Map(); particleObjs = [];
+  world = createWorld(); scene.add(world.group);
+  const evs = Array.isArray(d.timeline) ? d.timeline : [];
+  const warn = [];
+  for (const a of (Array.isArray(d.assets) ? d.assets : [])) {
+    if (!a || typeof a.id !== 'string') continue;
+    const mine = evs.filter(e => e && e.actor === a.id);
+    const hasSpawn = mine.some(e => e.action === 'spawn'), hasPlace = mine.some(e => e.action === 'place');
+    const targets = mine.filter(e => (e.action === 'rotate' || e.action === 'spin') && e.params && typeof e.params.target === 'string' && e.params.target !== 'whole').map(e => e.params.target);
+    const isWater = mine.some(e => e.action === 'water_level');
+    let b, fixture = null, lib = a.source === 'library';
+    try {
+      if (lib) {
+        if (!LIBRARY[a.ref]) { warn.push(`актив ${a.id}: непознат библиотечен елемент „${a.ref}“ – заменен с кутия`); b = buildAsset({ rig: 'static', parts: [{ id: 'x', shape: 'box', size: [.4, .4, .4], pos: [0, .2, 0], color: '#999' }] }); lib = false; }
+        else {
+          const unique = ['clock', 'whiteboard', 'window', 'door', 'lamp'].includes(a.ref);
+          if (!hasSpawn && (unique || !hasPlace)) fixture = world.fixture(a.ref, a.id);   // unique wall/ceiling objects always bind to the room's own object
+          if (fixture) { b = fixture.b; }
+          else b = buildLibrary(a.ref, a.id, { extraTargets: targets });
+          if (fixture && targets.length) { /* fixtures were built without extra targets; the clock/lamp already have the joints they need */ }
+        }
+      } else {
+        b = buildAsset({ rig: a.rig || 'static', parts: a.parts || [], joints: a.joints || [] }, { extraTargets: targets, waterish: isWater });
+      }
+    } catch (err) { warn.push(`актив ${a.id}: не може да се построи (${err.message})`); continue; }
+    const holder = new THREE.Group(), poseG = new THREE.Group(), rotG = new THREE.Group(), inner = new THREE.Group();
+    holder.add(poseG); poseG.add(rotG); rotG.add(inner);
+    rotG.position.set(b.center[0], b.center[1], b.center[2]); inner.position.set(-b.center[0], -b.center[1], -b.center[2]);
+    b.root.position.set(0, 0, 0); b.root.rotation.set(0, b.frontYaw || 0, 0); inner.add(b.root);
+    if (b.root.parent !== inner) inner.add(b.root);
+    partsGroup.add(holder);
+    const A = { id: a.id, a, lib, ref: a.ref, built: b, holder, poseG, rotG, inner, fixture, hasSpawn, hasPlace, isWater, light: null, lastColor: null, lastVariant: null,
+      shirt: a.ref === 'child' ? SHIRTS[hashStr(a.id) % SHIRTS.length] : null, isLamp: fixture?.key === 'lamp' };
+    if (fixture) { holder.visible = true; }
+    if (mine.some(e => e.action === 'light') && !A.isLamp) { A.light = new THREE.PointLight('#ffffff', 0, 9, 1); A.light.position.set(0, b.h * .55, 0); holder.add(A.light); }
+    // variant initial from asset
+    A.variant0 = a.variant || 'normal';
+    actors.set(a.id, A);
+  }
+  return warn;
+}
+
+// ------------------------------------------------------------- simulation (state is a pure function of the event list: frames are precomputed at 60 fps)
+function simulate(d) {
+  const evs = (Array.isArray(d.timeline) ? d.timeline : []).map((e, i) => ({ ...e, i, params: (e && e.params && typeof e.params === 'object') ? e.params : {}, warns: [], skip: false, started: false, done: false }));
+  evs.sort((a, b) => (a.t - b.t) || (a.i - b.i));
+  let dur = Number(d.duration) > 0 ? Math.min(Number(d.duration), 30) : 10;
+  for (const e of evs) if (Number.isFinite(e.t) && Number.isFinite(e.dur)) dur = Math.max(dur, e.t + e.dur);
+  const states = new Map();
+  for (const A of actors.values()) {
+    const fx = A.fixture;
+    states.set(A.id, {
+      vis: fx ? true : (A.hasSpawn ? false : (A.hasPlace ? true : false)), implicit: !fx && !A.hasSpawn && !A.hasPlace,
+      pos: fx ? [...fx.pos] : [0, 0, 0], yaw: fx ? fx.yaw : 0, scale: [1, 1, 1], color: null, variant: A.variant0, variantPrev: A.variant0, variantT: -9, variantDur: .3,
+      rotW: [0, 0, 0], jrot: {}, anim: null, base: null, motion: null, phase: 0, seatH: null, att: null, water: null, light: null, appear: -9, prev: null,
+    });
+  }
+  // initial water level (before first water_level event)
+  for (const e of evs) { const A = actors.get(e.actor); if (A && e.action === 'water_level' && A.isWater) { const s = states.get(A.id); if (s.water == null) s.water = Number.isFinite(e.params.from) ? e.params.from : 0; } }
+  emitters = []; effects = [];
+  const cam = { shot: 'wide', target: null, pos: null, look: null, fov: 60 };
+  const dflt = world.cameraDefaults(d.setting);
+  const frames = [];
+  const ids = new Set(actors.keys());
+  const warnEv = (e, m, fatal = true) => { e.warns.push(m); if (fatal) e.skip = true; };
+
+  const posOf = (v) => {
+    if (typeof v === 'string') { const a = world.anchor(v); if (!a) throw new Error(`„${v}“ не е котва`); return a.pos; }
+    if (v && typeof v === 'object') {
+      const off = Array.isArray(v.offset) && v.offset.length === 3 ? v.offset : [0, 0, 0];
+      if (typeof v.anchor === 'string') { const a = world.anchor(v.anchor); if (!a) throw new Error(`котвата „${v.anchor}“ не съществува`); return add3(a.pos, off); }
+      if (typeof v.actor === 'string') { const s = states.get(v.actor); if (!s) throw new Error(`непознат актьор „${v.actor}“`); return add3(s.pos, off); }
+    }
+    throw new Error(`невалидна позиция ${JSON.stringify(v)}`);
+  };
+  const facingOf = (f, from) => {
+    if (f === undefined || f === null) return null;
+    if (typeof f === 'number') return f;
+    if (typeof f === 'object' && 'look_at' in f) {
+      const t = f.look_at; const p = (typeof t === 'string' && ids.has(t)) ? states.get(t).pos : posOf(t);
+      return headingYaw(p[0] - from[0], p[2] - from[2]);
+    }
+    throw new Error(`невалидно facing ${JSON.stringify(f)}`);
+  };
+  const gaitSpeed = g => g === 'run' ? 3.2 : g === 'swim' ? 1.0 : g === 'crawl' ? .6 : 1.4;
+  const slotLocal = (A, ps, slot, off) => {
+    const h = A.built.h, k = (ps.scale[0] + ps.scale[1] + ps.scale[2]) / 3;
+    const base = { head: [0, h, 0], back: [0, h * .9, 0], feet: [0, h, 0], center: [0, h * .5, 0], hand_right: [-.35 * h * .3, h * .5, .2], hand_left: [.35 * h * .3, h * .5, .2], mouth: [0, h * .6, A.built.size[2] * .5] }[slot] || [0, h, 0];
+    const o = Array.isArray(off) && off.length === 3 ? off : [0, 0, 0];
+    return [(base[0] + o[0]) * k, (base[1] + o[1]) * ps.scale[1], (base[2] + o[2]) * k];
+  };
+  const rotYvec = (v, yaw) => { const psi = Math.PI - yaw * D2R, c = Math.cos(psi), s = Math.sin(psi); return [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c]; };
+  const jointKey = (A, name) => A.built.joints.has(name) ? name : A.built.joints.has('auto_' + name) ? 'auto_' + name : null;
+
+  const N = Math.ceil(dur / DT) + 1;
+  for (let k = 0; k <= N; k++) {
+    const now = k * DT;
+    for (const s of states.values()) { s.prev = s.pos; s.pos = [...s.pos]; s.motion = null; }
+    for (const e of evs) {
+      if (e.skip || e.done) continue;
+      if (!e.started) {
+        if (now < e.t - 1e-9) continue;
+        e.started = true;
+        try { startEv(e, now); } catch (err) { warnEv(e, 'не може да се изиграе: ' + err.message); continue; }
+        if (e.skip) continue;
+      }
+      const p = e.dur > 0 ? Math.min(1, (now - e.t) / e.dur) : 1;
+      try { tickEv(e, p, now); } catch (err) { warnEv(e, 'не може да се изиграе: ' + err.message); continue; }
+      if (p >= 1) { try { endEv(e, now); } catch {} e.done = true; }
+    }
+    // attachments
+    for (let pass = 0; pass < 3; pass++) for (const [id, s] of states) {
+      if (!s.att) continue;
+      const ps = states.get(s.att.to), PA = actors.get(s.att.to); if (!ps || !PA) continue;
+      const loc = slotLocal(PA, ps, s.att.slot, s.att.off), w = rotYvec(loc, ps.yaw);
+      s.pos = add3(ps.pos, w); s.yaw = ps.yaw + s.att.relYaw; if (!ps.vis) s.vis = false;
+    }
+    // phase accumulation (walking cycle follows distance travelled: no foot sliding)
+    for (const s of states.values()) {
+      if (s.motion) { const dx = s.pos[0] - s.prev[0], dz = s.pos[2] - s.prev[2]; const stride = s.motion === 'run' ? 1.7 : .9; s.phase += Math.hypot(dx, dz) / stride * Math.PI * 2; }
+    }
+    // camera
+    stepCamera(now, k === 0);
+    // emitter tracks
+    for (const E of emitters) if (now >= E.t0 - 1e-9 && now <= E.t1 + 1e-9) E.track.push(emitterPos(E));
+    // snapshot
+    const snap = {};
+    for (const [id, s] of states) snap[id] = { vis: s.vis, pos: s.pos, yaw: s.yaw, scale: s.scale, rotW: [...s.rotW], jrot: JSON.parse(JSON.stringify(s.jrot)), color: s.color, variant: s.variant, variantPrev: s.variantPrev, variantT: s.variantT, variantDur: s.variantDur,
+      anim: s.anim || s.base, motion: s.motion, phase: s.phase, seatH: s.seatH, water: s.water, light: s.light, appear: s.appear, att: !!s.att };
+    frames.push({ a: snap, cam: { pos: [...cam.pos], look: [...cam.look], fov: cam.fov } });
+  }
+  function emitterPos(E) {
+    if (E.from) return E.from;
+    const s = states.get(E.actor), A = actors.get(E.actor), f = fwdOf(s.yaw), h = A.built.h * s.scale[1];
+    return [s.pos[0] + f[0] * .45 * s.scale[0], s.pos[1] + h * .6, s.pos[2] + f[2] * .45 * s.scale[0]];
+  }
+  function stepCamera(now, first) {
+    const tgtState = cam.target && states.get(cam.target) ? states.get(cam.target) : null;
+    let tgt = null;
+    if (tgtState) { const A = actors.get(cam.target); tgt = { p: tgtState.pos, h: A.built.h * tgtState.scale[1], yaw: tgtState.yaw, size: Math.max(...A.built.size) * Math.max(...tgtState.scale) }; }
+    else if (cam.shot !== 'wide') { // no target: first visible non-static actor
+      for (const [id, s] of states) { const A = actors.get(id); if (s.vis && A.built.rig !== 'static') { tgt = { p: s.pos, h: A.built.h * s.scale[1], yaw: s.yaw, size: Math.max(...A.built.size) * Math.max(...s.scale) }; break; } }
+    }
+    let pos, look, fov = dflt.fov;
+    if (cam.shot === 'wide' || !tgt) { pos = [...dflt.pos]; look = tgt && cam.target ? lerp3(dflt.look, add3(tgt.p, [0, tgt.h * .5, 0]), .8) : [...dflt.look]; }
+    else if (cam.shot === 'close') { const f = fwdOf(tgt.yaw), dd = Math.max(1.9, tgt.size * 1.8); pos = add3(tgt.p, [f[0] * dd + .35, tgt.h * .75 + .25, f[2] * dd]); look = add3(tgt.p, [0, tgt.h * .65, 0]); fov = 50; }
+    else { const kk = Math.max(1, tgt.size / 1.5), out = d.setting !== 'classroom' ? 1.8 : 1; pos = add3(tgt.p, [2.8 * kk * out, 1.7 * kk + tgt.h * .3, 3.4 * kk * out]); look = add3(tgt.p, [0, tgt.h * .5, 0]); }
+    if (d.setting === 'classroom' && world.inRoom([look[0], 1, look[2]])) { pos[0] = clamp(pos[0], -3.8, 3.8); pos[2] = Math.min(pos[2], 4.3); pos[1] = clamp(pos[1], .35, 2.8); }
+    if (first || !cam.pos) { cam.pos = pos; cam.look = look; cam.fov = fov; }
+    else { const a = 1 - Math.exp(-DT * 3.5); cam.pos = lerp3(cam.pos, pos, a); cam.look = lerp3(cam.look, look, a); cam.fov = lerp(cam.fov, fov, a); }
+  }
+
+  // ---- event handlers
+  function setPlaceBits(s, p, A) {
+    if (p.at !== undefined) s.pos = posOf(p.at);
+    const f = facingOf(p.facing, s.pos); if (f !== null) s.yaw = f;
+  }
+  function startEv(e, now) {
+    const p = e.params, act = e.action;
+    const A = actors.get(e.actor), s = states.get(e.actor);
+    if (!['spawn','despawn','place','move_to','fly_path','follow','attach','detach','rotate','spin','play_anim','transform_into','set_prop','water_level','emit_particles','light','camera','say'].includes(act)) return warnEv(e, `непознато действие „${act}“`);
+    if (act === 'camera') {
+      if (!A && e.actor) e.warns.push(`(i) актьор „${e.actor}“ не е актив – приет за оператор на камерата`);
+      if (!['wide', 'follow', 'close'].includes(p.shot)) return warnEv(e, `непозната гледна точка „${p.shot}“`);
+      if (p.target !== undefined && !ids.has(p.target)) e.warns.push(`целта „${p.target}“ не съществува: камерата не следи нищо`);
+      cam.shot = p.shot; cam.target = ids.has(p.target) ? p.target : null; return;
+    }
+    if (!A) return warnEv(e, `непознат актьор „${e.actor}“`);
+    if (s.implicit && act !== 'despawn' && act !== 'say') { s.implicit = false; if (!s.vis) { s.vis = true; s.appear = now; e.warns.push('(i) активът няма spawn/place: появява се във floor_center при първото си действие'); } }
+    switch (act) {
+      case 'spawn': s.vis = true; s.appear = now; s.att = null; setPlaceBits(s, p, A); break;
+      case 'despawn': s.vis = false; break;
+      case 'place': {
+        if (A.fixture && typeof p.at === 'string' && p.at === A.fixture.key) { e.warns.push('(i) предметът вече е на това място'); break; }
+        if (A.fixture && typeof p.at === 'object' && p.at && p.at.anchor === A.fixture.key && !p.at.offset) break;
+        setPlaceBits(s, p, A); break;
+      }
+      case 'move_to': {
+        if (A.built.rig === 'static' && A.a.source === 'library' && A.ref !== 'ball' && A.ref !== 'book' && A.fixture) e.warns.push('(i) предмет от класната стая се мести');
+        s.att = null; s.base = null; s.anim = null;
+        e._from = [...s.pos]; e._to = posOf(p.to); e._tgt = p.to; e._face = facingOf(p.facing, e._to);
+        if (p.gait !== undefined && !['walk', 'run', 'swim', 'crawl'].includes(p.gait)) e.warns.push(`(i) непознато gait „${p.gait}“ – по скорост`);
+        break;
+      }
+      case 'fly_path': {
+        if (!Array.isArray(p.path) || !p.path.length) throw new Error('липсва path');
+        const pts = p.path.map(posOf); s.att = null; s.base = null; s.anim = null;
+        const arr = [[...s.pos], ...pts].filter((q, i, a) => i === 0 || Math.hypot(q[0] - a[i - 1][0], q[1] - a[i - 1][1], q[2] - a[i - 1][2]) > .05);
+        if (arr.length < 2) { e._curve = null; break; }
+        e._curve = new THREE.CatmullRomCurve3(arr.map(q => new THREE.Vector3(...q)), false, 'centripetal');
+        if (A.built.rig !== 'winged') e.warns.push(`(i) fly_path за актив с rig „${A.built.rig}“: движи се във въздуха`);
+        break;
+      }
+      case 'follow': {
+        const t = p.target && p.target.actor; if (!states.has(t)) throw new Error(`целта „${t}“ не съществува`);
+        if (!['follow', 'chase', 'flee'].includes(p.mode)) throw new Error(`непознат mode „${p.mode}“`);
+        s.att = null; s.base = null; s.anim = null; break;
+      }
+      case 'attach': {
+        if (!states.has(p.to)) throw new Error(`целта „${p.to}“ не съществува`);
+        if (!['hand_right', 'hand_left', 'head', 'back', 'mouth', 'feet', 'center'].includes(p.slot)) throw new Error(`непознат слот „${p.slot}“`);
+        const ps = states.get(p.to);
+        s.att = { to: p.to, slot: p.slot, off: p.offset, relYaw: s.yaw - ps.yaw };
+        if (p.slot === 'back' && A.built.rig === 'biped') { s.base = { name: 'sit', t0: now }; s.seatH = 0; }
+        break;
+      }
+      case 'detach': { if (s.att) { s.att = null; } if (p.at !== undefined) s.pos = posOf(p.at); if (s.base && s.base.name === 'sit' && p.at !== undefined) s.base = null; break; }
+      case 'rotate': case 'spin': {
+        const t = p.target === undefined ? 'whole' : p.target, ax = ['x', 'y', 'z'].indexOf(p.axis);
+        if (ax < 0) throw new Error(`непозната ос „${p.axis}“`);
+        const key = act === 'rotate' ? 'degrees' : 'deg_per_sec'; if (!Number.isFinite(p[key])) throw new Error(`липсва ${key}`);
+        if (act === 'spin' && e.dur <= 0) e.warns.push('(i) spin с dur 0 – няма въртене');
+        if (t === 'whole') e._arr = s.rotW; else { const jk = jointKey(A, t); if (!jk) throw new Error(`„${t}“ не е част/става на ${e.actor}`); e._arr = (s.jrot[jk] = s.jrot[jk] || [0, 0, 0]); }
+        e._ax = ax; e._base = e._arr[ax]; e._k = (flipRot ? -1 : 1) * D2R; break;
+      }
+      case 'play_anim': {
+        if (!KNOWN_ANIMS.includes(p.name)) throw new Error(`непозната анимация „${p.name}“`);
+        if (A.built.rig === 'static' && !A.fixture) e.warns.push('(i) rig „static“: само подскачане на цялото тяло, без крайници');
+        const a = { name: p.name, t0: now, dur: e.dur, loop: !!p.loop };
+        if (p.name === 'sit' || p.name === 'swing_legs') {
+          if (s.seatH == null || p.name === 'sit') { const seat = world.seatNear(s.pos); if (seat && p.name === 'sit') { s.pos = seat.pos; s.yaw = seat.yaw; s.seatH = seat.seatH; } else if (s.seatH == null) s.seatH = .1; }
+        }
+        if (p.name === 'stand') { s.base = null; s.seatH = null; s.anim = null; }
+        else if (ANIM_PERSIST.has(p.name)) { s.base = a; s.anim = null; }
+        else s.anim = a;
+        e._anim = a; break;
+      }
+      case 'transform_into': {
+        const B = actors.get(p.to), bs = states.get(p.to); if (!B) throw new Error(`целта „${p.to}“ не съществува`);
+        if (p.to === e.actor) throw new Error('трансформация в самия себе си');
+        bs.vis = true; bs.pos = [...s.pos]; bs.yaw = s.yaw; bs.appear = now; bs.implicit = false; s.vis = false; s.att = null;
+        effects.push({ t: now, pos: [s.pos[0], s.pos[1] + A.built.h * .5 * s.scale[1], s.pos[2]] });
+        if (B.fixture) e.warns.push('(i) целта е предмет от стаята');
+        break;
+      }
+      case 'set_prop': {
+        const prop = p.prop;
+        if (prop === 'color') { if (!/^#[0-9a-fA-F]{6}$/.test(p.value || '')) throw new Error('невалиден цвят'); e._from = s.color || (A.shirt || '#888888'); e._col = new THREE.Color(); }
+        else if (prop === 'scale') { const v = typeof p.value === 'number' ? [p.value, p.value, p.value] : Array.isArray(p.value) && p.value.length === 3 ? p.value : null; if (!v || !v.every(Number.isFinite)) throw new Error('невалиден scale'); e._from = [...s.scale]; e._to = v; }
+        else if (prop === 'visible') { s.vis = !!p.value; if (p.value) s.appear = now; }
+        else if (prop === 'position') { e._from = [...s.pos]; e._to = posOf(p.value); s.att = s.att; }
+        else if (prop === 'variant') {
+          if (!A.lib || !A.built.variants[p.value] && p.value !== 'normal') throw new Error(`„${p.value}“ не е вариант на ${A.ref || 'този актив'}`);
+          s.variantPrev = s.variant; s.variant = p.value; s.variantT = now; s.variantDur = Math.max(e.dur, .3);
+        } else throw new Error(`непознато свойство „${prop}“`);
+        break;
+      }
+      case 'water_level': {
+        if (!Number.isFinite(p.height)) throw new Error('липсва height');
+        if (!A.isWater) throw new Error('не е воден актив');
+        e._from = Number.isFinite(p.from) ? p.from : (s.water ?? 0);
+        if (!s.vis && !A.hasSpawn) { s.vis = true; s.appear = now; }
+        break;
+      }
+      case 'emit_particles': {
+        if (!['fire', 'water', 'snow', 'sparkles', 'smoke', 'glow'].includes(p.type)) throw new Error(`непознат вид частици „${p.type}“`);
+        const E = { idx: emitters.length, actor: e.actor, type: p.type, rate: Number.isFinite(p.rate) && p.rate > 0 ? Math.min(p.rate, 120) : 25, from: p.from !== undefined ? posOf(p.from) : null, t0: now, t1: now + (e.dur > 0 ? e.dur : 2), track: [] };
+        if (e.dur <= 0) e.warns.push('(i) dur 0 – излъчва се 2 s');
+        emitters.push(E); break;
+      }
+      case 'light': {
+        if (!/^#[0-9a-fA-F]{6}$/.test(p.color || '') || !Number.isFinite(p.intensity)) throw new Error('невалидни color/intensity');
+        s.light = { color: p.color, intensity: p.intensity }; break;
+      }
+      case 'say': { if (typeof p.text_bg !== 'string') throw new Error('липсва text_bg'); break; }
+    }
+  }
+  function tickEv(e, p, now) {
+    const par = e.params, A = actors.get(e.actor), s = states.get(e.actor);
+    switch (e.action) {
+      case 'move_to': {
+        const to = (par.to && par.to.actor) ? posOf(par.to) : e._to;
+        s.pos = lerp3(e._from, to, p);
+        const dx = to[0] - e._from[0], dz = to[2] - e._from[2], dist = Math.hypot(dx, dz);
+        if (dist > .05 && p < 1) s.yaw = headingYaw(dx, dz);
+        if (p >= 1 && e._face !== null) s.yaw = e._face;
+        if (p < 1 && A.built.rig !== 'static') {
+          const sp = dist / Math.max(e.dur, .01);
+          s.motion = par.gait === 'swim' ? 'swim' : par.gait === 'run' ? 'run' : par.gait === 'crawl' || par.gait === 'walk' ? 'walk' : (sp > 2.3 ? 'run' : 'walk');
+        }
+        break;
+      }
+      case 'fly_path': {
+        if (!e._curve) break;
+        const q = e._curve.getPointAt(ease(p) * .0 + p); s.pos = [q.x, q.y, q.z];
+        const t = e._curve.getTangentAt(Math.min(.999, p)); if (Math.hypot(t.x, t.z) > .01) s.yaw = headingYaw(t.x, t.z);
+        if (p < 1) s.motion = 'fly';
+        break;
+      }
+      case 'follow': {
+        const ts = states.get(par.target.actor), mode = par.mode, gait = par.gait || (mode === 'follow' ? 'walk' : 'run'), sp = gaitSpeed(gait) * (par.gait ? 1 : 1);
+        const dx = ts.pos[0] - s.pos[0], dz = ts.pos[2] - s.pos[2], d0 = Math.hypot(dx, dz), want = Number.isFinite(par.distance) ? par.distance : (mode === 'chase' ? .6 : 1.2);
+        let mv = 0;
+        if (mode === 'flee') { if (d0 < 8) { mv = sp * DT; s.pos[0] -= dx / (d0 || 1) * mv; s.pos[2] -= dz / (d0 || 1) * mv; s.yaw = headingYaw(-dx, -dz); } }
+        else if (d0 > want) { mv = Math.min(sp * DT, d0 - want); s.pos[0] += dx / d0 * mv; s.pos[2] += dz / d0 * mv; s.yaw = headingYaw(dx, dz); }
+        else s.yaw = headingYaw(dx, dz);
+        if (world.inRoom(s.pos)) world.clampRoom(s.pos);
+        if (mv > 0 && A.built.rig !== 'static') s.motion = gait === 'swim' ? 'swim' : (gait === 'run' ? 'run' : 'walk');
+        break;
+      }
+      case 'rotate': e._arr[e._ax] = e._base + e.params.degrees * e._k * ease(p); break;
+      case 'spin': e._arr[e._ax] = e._base + e.params.deg_per_sec * e._k * Math.min(Math.max(now - e.t, 0), e.dur); break;
+      case 'set_prop': {
+        const pr = par.prop;
+        if (pr === 'color') { e._col.set(e._from).lerp(new THREE.Color(par.value), p); s.color = '#' + e._col.getHexString(); }
+        else if (pr === 'scale') s.scale = lerp3(e._from, e._to, p);
+        else if (pr === 'position') { s.pos = lerp3(e._from, e._to, ease(p)); }
+        break;
+      }
+      case 'water_level': s.water = lerp(e._from, par.height, ease(p)); break;
+    }
+  }
+  function endEv(e, now) {
+    if (e.action === 'play_anim' && e._anim) { const s = states.get(e.actor); if (s.anim === e._anim) s.anim = null; }
+  }
+  // finish: warnings summary
+  const unusedPlace = [];
+  return { frames, dur, evs, warnings: [] };
+}
+
+// ------------------------------------------------------------- rendering a frame
+function tintMats(A) { return A.built.tintMats.length ? A.built.tintMats : A.built.mats; }
+function renderFrame(t) {
+  const f = frames[clamp(Math.round(t / DT), 0, frames.length - 1)]; if (!f) return;
+  for (const A of actors.values()) {
+    const s = f.a[A.id]; if (!s) continue;
+    const b = A.built, h = A.holder;
+    h.visible = s.vis;
+    if (!s.vis) { continue; }
+    h.position.set(...s.pos); h.rotation.y = Math.PI - s.yaw * D2R;
+    // variant (blend between previous and current variant scale)
+    const vk = ease(clamp((t - s.variantT) / s.variantDur, 0, 1));
+    const vsc = n => (b.variants[n]?.scale ?? 1), vhd = n => (b.variants[n]?.head ?? 1);
+    const vs = lerp(vsc(s.variantPrev), vsc(s.variant), vk), vh = lerp(vhd(s.variantPrev), vhd(s.variant), vk);
+    const pop = (t - s.appear >= 0 && t - s.appear < .3) ? .3 + .7 * ease((t - s.appear) / .3) : 1;
+    const k = vs * pop; h.scale.set(s.scale[0] * k, s.scale[1] * k, s.scale[2] * k);
+    if (A.lib) {
+      const hc = b.variants[s.variant]?.hairColor;
+      if (hc && vk > .5) b.hairMats.forEach(m => m.color.set(hc)); else if (b.hairMats.length && A.lastVariant !== s.variant) { /* restore handled below */ }
+    }
+    // pose
+    let name = 'stand', tt = t, o = { u: 1 };
+    const an = s.anim;
+    if (an) { name = an.name; tt = t - an.t0; o.u = an.dur > 0 ? clamp(tt / an.dur, 0, 1) : 1; if (an.loop === false && an.dur > 0 && name === 'jump' && tt > an.dur) name = 'stand'; }
+    else if (s.motion) { name = s.motion === 'fly' ? 'flap' : s.motion; tt = t; o.phase = s.phase; }
+    o.sitH = (s.seatH ?? .1) / Math.max(.2, s.scale[1] * k);
+    if (!A.lib && b.rig === 'winged' && !s.motion && !an) { name = 'stand'; }
+    const body = applyPose(b, name, tt, o);
+    A.poseG.position.y = body.y; A.poseG.rotation.set(body.rx, 0, body.rz);
+    // head scale (variants)
+    for (const j of b.jlist) if (j.id === 'head' && A.lib) j.g.scale.setScalar(vh);
+    // explicit rotations
+    for (const [id, v] of Object.entries(s.jrot)) { const j = b.joints.get(id); if (j) { j.g.rotation.x += v[0]; j.g.rotation.y += v[1]; j.g.rotation.z += v[2]; } }
+    A.rotG.rotation.set(s.rotW[0], s.rotW[1], s.rotW[2], 'YXZ');
+    // colour
+    const col = s.color || (A.shirt && !A.fixture ? A.shirt : null);
+    if (col !== A.lastColor) { if (col) tintMats(A).forEach(m => m.color.set(col)); A.lastColor = col; }
+    // water level
+    if (A.isWater && s.water != null) {
+      const H0 = b.size[1], inn = b.root;
+      if (H0 > .02) { const sy = Math.max(1e-3, s.water / H0); inn.scale.set(1, sy, 1); inn.position.y = -b.minY * sy; } else inn.position.y = s.water;
+    }
+    // lights
+    if (A.isLamp && s.light) { world.roomLight.color.set(s.light.color); world.roomLight.intensity = 14 * s.light.intensity; b.bulb?.emissive.set(s.light.color); }
+    else if (A.light) { A.light.color.set(s.light ? s.light.color : '#ffffff'); A.light.intensity = s.light ? s.light.intensity * 6 : 0; }
+  }
+  // camera
+  const cv = window.__camOverride || f.cam; camera.position.set(...cv.pos); camera.lookAt(...cv.look); if (camera.fov !== f.cam.fov) { camera.fov = f.cam.fov; camera.updateProjectionMatrix(); }
+  renderParticles(t);
+  renderBubbles(t, f);
+  $('#shot').textContent = '';
+}
+
+// ------------------------------------------------------------- particles (stateless: a function of time)
+const PTYPE = { fire: { life: .8, size: .3, add: false }, water: { life: 1.2, size: .14, add: false }, snow: { life: 4, size: .09, add: false }, sparkles: { life: 1.2, size: .12, add: true }, smoke: { life: 2, size: .32, add: false }, glow: { life: 1.5, size: .2, add: true } };
+const rnd = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+function setupParticles() {
+  for (const o of particleObjs) { partsGroup.remove(o.pts); o.pts.geometry.dispose(); }
+  particleObjs = [];
+  const mk = (max, add, size) => {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(max * 3), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(max * 3), 3));
+    const m = new THREE.PointsMaterial({ size, vertexColors: true, transparent: true, opacity: .9, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, sizeAttenuation: true });
+    const pts = new THREE.Points(g, m); pts.frustumCulled = false; partsGroup.add(pts); return { pts, max };
+  };
+  for (const E of emitters) { const T_ = PTYPE[E.type]; const max = Math.min(900, Math.ceil(E.rate * T_.life) + 4); particleObjs.push({ E, ...mk(max, T_.add, T_.size) }); }
+  const maxEff = Math.max(1, effects.length) * 16; particleObjs.push({ eff: true, ...mk(maxEff, false, .3) });
+}
+const COL = { fire: [[1, .8, .15], [1, .4, .05], [.45, .12, .05]], smoke: [[.6, .6, .62], [.5, .5, .52], [.4, .4, .42]], water: [[.4, .7, 1], [.3, .6, 1], [.7, .9, 1]], snow: [[1, 1, 1], [1, 1, 1], [.9, .95, 1]], sparkles: [[1, 1, .7], [1, .85, .3], [1, .7, .5]], glow: [[1, .95, .6], [1, .85, .3], [.9, .7, .2]] };
+const cmix = (c, u) => u < .5 ? [lerp(c[0][0], c[1][0], u * 2), lerp(c[0][1], c[1][1], u * 2), lerp(c[0][2], c[1][2], u * 2)] : [lerp(c[1][0], c[2][0], (u - .5) * 2), lerp(c[1][1], c[2][1], (u - .5) * 2), lerp(c[1][2], c[2][2], (u - .5) * 2)];
+function renderParticles(t) {
+  for (const o of particleObjs) {
+    const pos = o.pts.geometry.attributes.position, col = o.pts.geometry.attributes.color; let n = 0;
+    if (o.eff) {
+      for (const ef of effects) { const a = t - ef.t; if (a < 0 || a > .9) continue; for (let i = 0; i < 16 && n < o.max; i++) { const th = rnd(i, 3) * 6.28, ph = rnd(i, 7) * 3.14, r = .15 + a * 1.6 * (.5 + rnd(i, 1)); pos.setXYZ(n, ef.pos[0] + Math.sin(ph) * Math.cos(th) * r, ef.pos[1] + Math.cos(ph) * r, ef.pos[2] + Math.sin(ph) * Math.sin(th) * r); const g = .95 - a * .5; col.setXYZ(n, g, g, g); n++; } }
+    } else {
+      const E = o.E, T_ = PTYPE[E.type];
+      if (t >= E.t0) {
+        const tend = Math.min(t, E.t1), kmax = Math.floor((tend - E.t0) * E.rate), kmin = Math.max(0, Math.ceil((t - T_.life - E.t0) * E.rate));
+        const fr = frames[clamp(Math.round(E.t0 / DT), 0, frames.length - 1)];
+        for (let k = kmin; k <= kmax && n < o.max; k++) {
+          const tb = E.t0 + k / E.rate, a = t - tb; if (a < 0 || a > T_.life) continue; const u = a / T_.life;
+          const fi = clamp(Math.round(tb / DT) - Math.round(E.t0 / DT), 0, E.track.length - 1), p0 = E.track[fi];
+          const sf = frames[clamp(Math.round(tb / DT), 0, frames.length - 1)].a[E.actor], f = fwdOf(sf ? sf.yaw : 0);
+          const r1 = rnd(k, E.idx + 1), r2 = rnd(k, E.idx + 5), r3 = rnd(k, E.idx + 9);
+          let x = p0[0], y = p0[1], z = p0[2];
+          switch (E.type) {
+            case 'fire': { const v = 2.2 + r1; x += f[0] * v * a + (r2 - .5) * .25 * a * 3; z += f[2] * v * a + (r3 - .5) * .25 * a * 3; y += (.3 + r2 * .6) * a + .5 * a * a * 1.2; break; }
+            case 'water': { x += f[0] * 1.2 * a + (r2 - .5) * .4; z += f[2] * 1.2 * a + (r3 - .5) * .4; y += 2.5 * a - 4.9 * a * a; break; }
+            case 'snow': { x += (r1 - .5) * 1.6 + Math.sin(a * 2 + r2 * 6) * .25; z += (r3 - .5) * 1.6; y += (r2 * .6) - .9 * a; if (y < 0) y = 0; break; }
+            case 'sparkles': { const th = r1 * 6.28, ph = r2 * 3.14, sp = .6 + r3 * .8; x += Math.sin(ph) * Math.cos(th) * sp * a; y += Math.cos(ph) * sp * a + .3 * a; z += Math.sin(ph) * Math.sin(th) * sp * a; break; }
+            case 'smoke': { x += (r1 - .5) * .5 * a; z += (r3 - .5) * .5 * a; y += .6 * a; break; }
+            case 'glow': { x += (r1 - .5) * .5; z += (r3 - .5) * .5; y += .3 * a + r2 * .3; break; }
+          }
+          pos.setXYZ(n, x, y, z);
+          const c = cmix(COL[E.type], u), fade = E.type === 'snow' ? 1 : (1 - u * .7); col.setXYZ(n, c[0] * fade, c[1] * fade, c[2] * fade); n++;
+        }
+      }
+    }
+    o.pts.geometry.setDrawRange(0, n); pos.needsUpdate = true; col.needsUpdate = true;
+  }
+}
+
+// ------------------------------------------------------------- speech bubbles
+function renderBubbles(t, f) {
+  const want = new Set(); const r = $('#view').getBoundingClientRect();
+  events.forEach((e, i) => {
+    if (e.action !== 'say' || e.skip || !e.params || typeof e.params.text_bg !== 'string') return;
+    const end = e.t + Math.max(e.dur, 2.5); if (t < e.t || t >= end) return;
+    const A = actors.get(e.actor), s = f.a[e.actor]; if (!A || !s || !s.vis) return;
+    want.add(i);
+    let el = bubbleEls.get(i); if (!el) { el = document.createElement('div'); el.className = 'bubble'; el.textContent = e.params.text_bg; $('#bubbles').appendChild(el); bubbleEls.set(i, el); }
+    const v = new THREE.Vector3(s.pos[0], s.pos[1] + A.built.h * A.holder.scale.y + .25, s.pos[2]).project(camera);
+    el.style.display = v.z < 1 ? '' : 'none';
+    el.style.left = ((v.x + 1) / 2 * r.width) + 'px'; el.style.top = ((1 - v.y) / 2 * r.height) + 'px';
+  });
+  for (const [i, el] of bubbleEls) if (!want.has(i)) { el.remove(); bubbleEls.delete(i); }
+}
+
+// ------------------------------------------------------------- loading
+const TXT = (s) => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+let listing = null, requests = [], manifest = null, validation = {};
+const sel = { model: $('#selModel'), scene: $('#selScene'), run: $('#selRun') };
+async function init() {
+  manifest = await (await fetch('data/manifest.json')).json();
+  validation = await (await fetch('data/validation.json')).json();
+  listing = { models: manifest.models.map(m => ({ id: m.slug, files: m.files })) };
+  requests = manifest.scenes.map(s => ({ id: s.id, text: s.request }));
+  $('#modeltable').innerHTML = '<table><tr><th>Модел</th><th class="n">цена на сцена</th><th class="n">време на сцена</th></tr>' + manifest.models.map(m => `<tr><td>${TXT(m.name)}</td><td class="n">$${m.cost_per_scene.toFixed(4)}</td><td class="n">~${m.secs_per_scene} s</td></tr>`).join('') + '</table>';
+  sel.model.innerHTML = listing.models.map(m => `<option value="${m.id}">${TXT(manifest.models.find(x => x.slug === m.id).name)}</option>`).join('');
+  sel.scene.innerHTML = Array.from({ length: 15 }, (_, i) => `<option value="${i + 1}">${i + 1}. ${TXT(manifest.scenes[i].title)}</option>`).join('');
+  const q = new URLSearchParams(location.search);
+  if (q.get('model')) sel.model.value = q.get('model'); else sel.model.value = (listing.models.find(m => /haiku/.test(m.id)) || listing.models[0]).id;
+  if (q.get('scene')) sel.scene.value = q.get('scene');
+  fillRuns(); if (q.get('run')) sel.run.value = q.get('run');
+  for (const s of [sel.model, sel.scene, sel.run]) s.addEventListener('change', () => { if (s !== sel.run) fillRuns(); load(); });
+  await load();
+}
+function fillRuns() {
+  const m = listing.models.find(x => x.id === sel.model.value); const n = sel.scene.value;
+  const runs = m.files.slice().sort((x, y) => (x === n + '.json' ? -1 : y === n + '.json' ? 1 : x.localeCompare(y))).filter(f => f === n + '.json' || f.startsWith(n + '-r') && f.endsWith('.json') && !f.includes('.meta')).map(f => f.replace('.json', ''));
+  sel.run.innerHTML = runs.map(r => `<option value="${r}">${r === n ? 'основно' : r.slice(n.length + 1)}</option>`).join('') || '<option value="">няма файл</option>';
+  $('#runWrap').hidden = runs.length < 2;
+}
+function msg(t) { const m = $('#msg'); m.style.display = t ? 'grid' : 'none'; m.textContent = t || ''; }
+async function load() {
+  const model = sel.model.value, n = Number(sel.scene.value), run = sel.run.value;
+  const rq = requests.find(r => r.id === n);
+  $('#request').textContent = rq ? `№${n}: „${rq.text}“` : '';
+  $('#langnote').textContent = '';
+  for (const el of bubbleEls.values()) el.remove(); bubbleEls.clear();
+  data = null; frames = []; events = []; msg('');
+  if (!run) { msg('Няма файл за тази сцена и модел'); fillPanels(null, []); return; }
+  const url = `data/out2/${model}/${run}.json`;
+  const vres = validation[`${model}/${run}.json`] || null;
+  let d;
+  try { d = await (await fetch(url)).json(); } catch (err) { msg('Файлът не е валиден JSON: ' + err.message); fillPanels(null, [], vres); return; }
+  data = d;
+  if (d.refused) { msg('Моделът отказва: ' + (d.reason_bg || '')); fillPanels(d, [], vres); return; }
+  $('#langnote').textContent = d.lang_note ? 'lang_note: ' + d.lang_note : '';
+  let pwarn = [];
+  try {
+    pwarn = buildActors(d);
+    const r = simulate(d); frames = r.frames; events = r.evs; duration = r.dur; setupParticles();
+    for (const e of events) for (const w of e.warns) if (!w.startsWith('(i)')) pwarn.push(`#${e.i} ${e.action} (${e.actor}): ${w}`);
+  } catch (err) { console.error(err); msg('Грешка в плейъра: ' + err.message); pwarn.push('грешка в плейъра: ' + err.message); }
+  fillPanels(d, pwarn, vres);
+  T = 0; playing = true; $('#play').textContent = '⏸'; $('#slider').max = Math.round(duration * 20); T = 0;
+  document.title = `${model} #${run} – детски сцени`;
+}
+function fillPanels(d, pwarn, vres) {
+  $('#events').innerHTML = events.map((e, i) => {
+    const sk = e.skip, notes = e.warns.map(w => `<div class="w">${TXT(w)}</div>`).join('');
+    return `<div class="ev ${sk ? 'bad' : ''}" data-i="${i}" data-t="${e.t}"><span class="num">${(+e.t).toFixed(1)}</span><span class="a">${TXT(e.actor)} · <b>${TXT(e.action)}</b> ${TXT(summ(e))}</span>${notes}</div>`;
+  }).join('') || '<div class="hint" style="padding:6px">няма събития</div>';
+  $('#pwarn').innerHTML = pwarn.length ? `<ul class="l bad">${pwarn.map(w => `<li>${TXT(w)}</li>`).join('')}</ul>` : '—';
+  const u = d && Array.isArray(d.unsupported) ? d.unsupported : [];
+  $('#unsup').innerHTML = u.length ? `<ul class="l m">${u.map(w => `<li>${TXT(w)}</li>`).join('')}</ul>` : (d ? 'празно' : '—');
+  if (vres) { const er = vres.errors || []; const bad = er.filter(x => !x.startsWith('warn')), wn = er.filter(x => x.startsWith('warn'));
+    $('#valid').innerHTML = (bad.length ? `<ul class="l bad">${bad.map(w => `<li>${TXT(w)}</li>`).join('')}</ul>` : '<div>без грешки ✓</div>') + (wn.length ? `<ul class="l warn">${wn.map(w => `<li>${TXT(w)}</li>`).join('')}</ul>` : ''); }
+  else $('#valid').textContent = '—';
+}
+function summ(e) {
+  const p = e.params || {}; const sh = v => v == null ? '' : typeof v === 'string' ? v : (v.anchor ? v.anchor + (v.offset ? '+' : '') : v.actor ? '@' + v.actor : JSON.stringify(v));
+  switch (e.action) {
+    case 'move_to': return '→ ' + sh(p.to); case 'spawn': case 'place': return '@ ' + sh(p.at); case 'play_anim': return p.name; case 'say': return '„' + p.text_bg + '“';
+    case 'set_prop': return p.prop + '=' + (typeof p.value === 'object' ? sh(p.value) : p.value); case 'camera': return p.shot + (p.target ? ' → ' + p.target : '');
+    case 'fly_path': return (p.path || []).map(sh).join(' → '); case 'attach': return p.slot + ' @' + p.to; case 'water_level': return (p.from ?? '') + '→' + p.height;
+    case 'emit_particles': return p.type; case 'spin': return (p.target || 'whole') + ' ' + p.deg_per_sec + '°/s'; case 'rotate': return (p.target || 'whole') + ' ' + p.degrees + '°';
+    case 'transform_into': return '→ ' + p.to; case 'follow': return p.mode + ' @' + (p.target && p.target.actor); case 'light': return p.color + ' ' + p.intensity; default: return '';
+  }
+}
+
+// ------------------------------------------------------------- UI
+$('#play').onclick = () => { playing = !playing; $('#play').textContent = playing ? '⏸' : '▶'; if (playing && T >= duration) T = 0; };
+$('#bigbtn').onclick = e => { const on = document.body.classList.toggle('big'); e.target.setAttribute('aria-pressed', on); };
+$('#restart').onclick = () => { T = 0; playing = true; $('#play').textContent = '⏸'; };
+document.querySelectorAll('.sp').forEach(b => b.onclick = () => { speed = +b.dataset.s; document.querySelectorAll('.sp').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('#slider').oninput = e => { T = +e.target.value / 20; playing = false; $('#play').textContent = '▶'; };
+$('#events').onclick = e => { const el = e.target.closest('.ev'); if (!el) return; T = +el.dataset.t; playing = false; $('#play').textContent = '▶'; };
+$('#flip').onchange = e => { flipRot = e.target.checked; if (data) { load(); } };
+let last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (playing && frames.length) { T += dt * speed; if (T >= duration) { T = duration; playing = false; $('#play').textContent = '▶'; } }
+  if (frames.length) {
+    renderFrame(T);
+    $('#slider').value = Math.round(T * 20);
+    $('#tlabel').textContent = `${T.toFixed(1)} / ${duration.toFixed(1)} s`;
+    $('#clock').textContent = data ? (data.title || '') : '';
+    let on = -1; events.forEach((e, i) => { if (e.t <= T + 1e-9 && T < e.t + Math.max(e.dur, .3)) on = i; });
+    const rows = $('#events').children; for (let i = 0; i < rows.length; i++) { const e = events[i]; if (!e) continue; rows[i].classList.toggle('on', e.t <= T + 1e-9 && T < e.t + Math.max(e.dur, .5)); rows[i].classList.toggle('past', T >= e.t + Math.max(e.dur, .5)); }
+  }
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(loop);
+// test hooks (used by the verification scripts)
+window.__player = { seek(t) { T = t; playing = false; $('#play').textContent = '▶'; }, load, get events() { return events; }, get duration() { return duration; }, snap(name) { renderFrame(T); renderer.render(scene, camera); return canvas.toDataURL('image/png'); }, sel };
+init().catch(err => { console.error(err); msg('Грешка при зареждане: ' + err.message); });
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "title": "Иван и жабата",
+  "duration": 22,
+  "setting": "classroom",
+  "lang_note": "A little creature enters the classroom, turns Ivan's chin into a frog, Ivan gets scared and climbs onto a desk.",
+  "unsupported": [
+    "Creature 'turns chin into a frog' approximated by spawning a frog on Ivan's chin/face area since no shape-change action exists.",
+    "Child character expressing fear approximated by play_anim scared.",
+    "Climbing onto the desk approximated by move_to to a desk position at standing height."
+  ],
+  "assets": [
+    {
+      "id": "child_ivan",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "creature",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "body", "shape": "capsule", "size": [0.28, 0.4, 0.28], "pos": [0, 0.3, 0], "color": "#6f6f6f"},
+        {"id": "head", "shape": "sphere", "size": [0.18, 0.18, 0.18], "pos": [0, 0.6, 0], "color": "#5a5a5a"},
+        {"id": "eye1", "shape": "sphere", "size": [0.05, 0.05, 0.05], "pos": [0.07, 0.64, 0.12], "color": "#ffffff"},
+        {"id": "eye2", "shape": "sphere", "size": [0.05, 0.05, 0.05], "pos": [-0.07, 0.64, 0.12], "color": "#ffffff"}
+      ]
+    },
+    {
+      "id": "frog",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "body", "shape": "capsule", "size": [0.2, 0.12, 0.16], "pos": [0, 0.06, 0], "color": "#4f8f3f"},
+        {"id": "head", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0, 0.13, 0.06], "color": "#4f8f3f"},
+        {"id": "eye1", "shape": "sphere", "size": [0.035, 0.035, 0.035], "pos": [0.05, 0.17, 0.09], "color": "#000000"},
+        {"id": "eye2", "shape": "sphere", "size": [0.035, 0.035, 0.035], "pos": [-0.05, 0.17, 0.09], "color": "#000000"}
+      ]
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 1.0, "actor": "camera_1", "action": "camera", "params": {"shot": "wide", "target": "child_ivan"}},
+    {"t": 0.5, "dur": 3.0, "actor": "creature", "action": "spawn", "params": {"at": {"anchor": "door", "offset": [0.2, 0, 0]}, "facing": 180}},
+    {"t": 0.5, "dur": 3.0, "actor": "creature", "action": "move_to", "params": {"to": {"anchor": "desk_1", "offset": [0, 0, 0.5]}, "facing": 0}},
+    {"t": 3.5, "dur": 1.5, "actor": "creature", "action": "emit_particles", "params": {"type": "sparkles", "rate": 30, "from": {"anchor": "desk_1", "offset": [0, 0.9, 0]}}},
+    {"t": 5.0, "dur": 0.6, "actor": "frog", "action": "spawn", "params": {"at": {"anchor": "desk_1", "offset": [0.05, 0.85, 0.2]}, "facing": 0}},
+    {"t": 5.6, "dur": 1.0, "actor": "child_ivan", "action": "play_anim", "params": {"name": "scared"}},
+    {"t": 6.8, "dur": 2.5, "actor": "child_ivan", "action": "move_to", "params": {"to": {"anchor": "desk_1", "offset": [0, 0.7, 0]}, "facing": 0}},
+    {"t": 9.3, "dur": 1.0, "actor": "child_ivan", "action": "play_anim", "params": {"name": "clap"}},
+    {"t": 10.3, "dur": 4.0, "actor": "creature", "action": "fly_path", "params": {"path": [{"anchor": "desk_1", "offset": [0.3, 0.8, 0.4]}, {"anchor": "desk_1", "offset": [-0.3, 0.9, 0.2]}, {"anchor": "door", "offset": [0.2, 0.9, 0]}]}},
+    {"t": 14.3, "dur": 0.5, "actor": "creature", "action": "despawn", "params": {}},
+    {"t": 15.0, "dur": 6.0, "actor": "camera_1", "action": "camera", "params": {"shot": "follow", "target": "child_ivan"}},
+    {"t": 21.0, "dur": 1.0, "actor": "child_ivan", "action": "say", "params": {"text_bg": "Ааа, каква е тая махина?"}}
+  ]
+}

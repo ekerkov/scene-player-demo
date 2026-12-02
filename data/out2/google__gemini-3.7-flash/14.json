@@ -1,0 +1,590 @@
+{
+  "title": "Столовете стават пингвини",
+  "duration": 15,
+  "setting": "classroom",
+  "lang_note": "Chairs in the classroom turn into living penguins and queue up towards the door.",
+  "unsupported": [
+    "Penguin waddle gait approximated with standard walk gait",
+    "Direct queuing logic approximated with staggered move_to positions"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "chair_1",
+      "source": "library",
+      "ref": "chair"
+    },
+    {
+      "id": "chair_2",
+      "source": "library",
+      "ref": "chair"
+    },
+    {
+      "id": "chair_3",
+      "source": "library",
+      "ref": "chair"
+    },
+    {
+      "id": "chair_4",
+      "source": "library",
+      "ref": "chair"
+    },
+    {
+      "id": "penguin_1",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.4, 0.6, 0.35],
+          "pos": [0, 0.35, 0],
+          "color": "#1e272e"
+        },
+        {
+          "id": "belly",
+          "shape": "sphere",
+          "size": [0.32, 0.45, 0.2],
+          "pos": [0, 0.32, 0.12],
+          "color": "#f1f2f6"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.3, 0.3, 0.3],
+          "pos": [0, 0.72, 0],
+          "color": "#1e272e"
+        },
+        {
+          "id": "beak",
+          "shape": "cone",
+          "size": [0.1, 0.12, 0.1],
+          "pos": [0, 0.72, 0.18],
+          "rot": [90, 0, 0],
+          "color": "#ffa502"
+        },
+        {
+          "id": "wing_l",
+          "shape": "capsule",
+          "size": [0.08, 0.35, 0.15],
+          "pos": [-0.22, 0.4, 0],
+          "rot": [0, 0, 15],
+          "color": "#1e272e"
+        },
+        {
+          "id": "wing_r",
+          "shape": "capsule",
+          "size": [0.08, 0.35, 0.15],
+          "pos": [0.22, 0.4, 0],
+          "rot": [0, 0, -15],
+          "color": "#1e272e"
+        },
+        {
+          "id": "foot_l",
+          "shape": "box",
+          "size": [0.12, 0.05, 0.18],
+          "pos": [-0.1, 0.02, 0.05],
+          "color": "#ffa502"
+        },
+        {
+          "id": "foot_r",
+          "shape": "box",
+          "size": [0.12, 0.05, 0.18],
+          "pos": [0.1, 0.02, 0.05],
+          "color": "#ffa502"
+        }
+      ]
+    },
+    {
+      "id": "penguin_2",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.4, 0.6, 0.35],
+          "pos": [0, 0.35, 0],
+          "color": "#1e272e"
+        },
+        {
+          "id": "belly",
+          "shape": "sphere",
+          "size": [0.32, 0.45, 0.2],
+          "pos": [0, 0.32, 0.12],
+          "color": "#f1f2f6"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.3, 0.3, 0.3],
+          "pos": [0, 0.72, 0],
+          "color": "#1e272e"
+        },
+        {
+          "id": "beak",
+          "shape": "cone",
+          "size": [0.1, 0.12, 0.1],
+          "pos": [0, 0.72, 0.18],
+          "rot": [90, 0, 0],
+          "color": "#ffa502"
+        },
+        {
+          "id": "wing_l",
+          "shape": "capsule",
+          "size": [0.08, 0.35, 0.15],
+          "pos": [-0.22, 0.4, 0],
+          "rot": [0, 0, 15],
+          "color": "#1e272e"
+        },
+        {
+          "id": "wing_r",
+          "shape": "capsule",
+          "size": [0.08, 0.35, 0.15],
+          "pos": [0.22, 0.4, 0],
+          "rot": [0, 0, -15],
+          "color": "#1e272e"
+        },
+        {
+          "id": "foot_l",
+          "shape": "box",
+          "size": [0.12, 0.05, 0.18],
+          "pos": [-0.1, 0.02, 0.05],
+          "color": "#ffa502"
+        },
+        {
+          "id": "foot_r",
+          "shape": "box",
+          "size": [0.12, 0.05, 0.18],
+          "pos": [0.1, 0.02, 0.05],
+          "color": "#ffa502"
+        }
+      ]
+    },
+    {
+      "id": "penguin_3",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.4, 0.6, 0.35],
+          "pos": [0, 0.35, 0],
+          "color": "#1e272e"
+        },
+        {
+          "id": "belly",
+          "shape": "sphere",
+          "size": [0.32, 0.45, 0.2],
+          "pos": [0, 0.32, 0.12],
+          "color": "#f1f2f6"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.3, 0.3, 0.3],
+          "pos": [0, 0.72, 0],
+          "color": "#1e272e"
+        },
+        {
+          "id": "beak",
+          "shape": "cone",
+          "size": [0.1, 0.12, 0.1],
+          "pos": [0, 0.72, 0.18],
+          "rot": [90, 0, 0],
+          "color": "#ffa502"
+        },
+        {
+          "id": "wing_l",
+          "shape": "capsule",
+          "size": [0.08, 0.35, 0.15],
+          "pos": [-0.22, 0.4, 0],
+          "rot": [0, 0, 15],
+          "color": "#1e272e"
+        },
+        {
+          "id": "wing_r",
+          "shape": "capsule",
+          "size": [0.08, 0.35, 0.15],
+          "pos": [0.22, 0.4, 0],
+          "rot": [0, 0, -15],
+          "color": "#1e272e"
+        },
+        {
+          "id": "foot_l",
+          "shape": "box",
+          "size": [0.12, 0.05, 0.18],
+          "pos": [-0.1, 0.02, 0.05],
+          "color": "#ffa502"
+        },
+        {
+          "id": "foot_r",
+          "shape": "box",
+          "size": [0.12, 0.05, 0.18],
+          "pos": [0.1, 0.02, 0.05],
+          "color": "#ffa502"
+        }
+      ]
+    },
+    {
+      "id": "penguin_4",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.4, 0.6, 0.35],
+          "pos": [0, 0.35, 0],
+          "color": "#1e272e"
+        },
+        {
+          "id": "belly",
+          "shape": "sphere",
+          "size": [0.32, 0.45, 0.2],
+          "pos": [0, 0.32, 0.12],
+          "color": "#f1f2f6"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.3, 0.3, 0.3],
+          "pos": [0, 0.72, 0],
+          "color": "#1e272e"
+        },
+        {
+          "id": "beak",
+          "shape": "cone",
+          "size": [0.1, 0.12, 0.1],
+          "pos": [0, 0.72, 0.18],
+          "rot": [90, 0, 0],
+          "color": "#ffa502"
+        },
+        {
+          "id": "wing_l",
+          "shape": "capsule",
+          "size": [0.08, 0.35, 0.15],
+          "pos": [-0.22, 0.4, 0],
+          "rot": [0, 0, 15],
+          "color": "#1e272e"
+        },
+        {
+          "id": "wing_r",
+          "shape": "capsule",
+          "size": [0.08, 0.35, 0.15],
+          "pos": [0.22, 0.4, 0],
+          "rot": [0, 0, -15],
+          "color": "#1e272e"
+        },
+        {
+          "id": "foot_l",
+          "shape": "box",
+          "size": [0.12, 0.05, 0.18],
+          "pos": [-0.1, 0.02, 0.05],
+          "color": "#ffa502"
+        },
+        {
+          "id": "foot_r",
+          "shape": "box",
+          "size": [0.12, 0.05, 0.18],
+          "pos": [0.1, 0.02, 0.05],
+          "color": "#ffa502"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "board",
+          "offset": [0, 0, 1.5]
+        },
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "chair_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_1",
+          "offset": [0, 0, 0.6]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "chair_2",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [0, 0, 0.6]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "chair_3",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_3",
+          "offset": [0, 0, 0.6]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "chair_4",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_4",
+          "offset": [0, 0, 0.6]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 1.5,
+      "actor": "chair_1",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 20
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 1.5,
+      "actor": "chair_2",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 20
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 1.5,
+      "actor": "chair_3",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 20
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 1.5,
+      "actor": "chair_4",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 20
+      }
+    },
+    {
+      "t": 3,
+      "dur": 0,
+      "actor": "chair_1",
+      "action": "transform_into",
+      "params": {
+        "to": "penguin_1"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 0,
+      "actor": "chair_2",
+      "action": "transform_into",
+      "params": {
+        "to": "penguin_2"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 0,
+      "actor": "chair_3",
+      "action": "transform_into",
+      "params": {
+        "to": "penguin_3"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 0,
+      "actor": "chair_4",
+      "action": "transform_into",
+      "params": {
+        "to": "penguin_4"
+      }
+    },
+    {
+      "t": 3.2,
+      "dur": 1.5,
+      "actor": "penguin_1",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 3.2,
+      "dur": 1.5,
+      "actor": "penguin_2",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 3.2,
+      "dur": 1.5,
+      "actor": "penguin_3",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 3.2,
+      "dur": 1.5,
+      "actor": "penguin_4",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 2.5,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Олеле, столовете се превърнаха в пингвини!"
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 10.5,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "penguin_1"
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 4,
+      "actor": "penguin_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "door",
+          "offset": [0, 0, 0.8]
+        },
+        "facing": {
+          "look_at": "door"
+        },
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 4,
+      "actor": "penguin_2",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "door",
+          "offset": [0, 0, 1.5]
+        },
+        "facing": {
+          "look_at": "door"
+        },
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 7.5,
+      "dur": 4,
+      "actor": "penguin_3",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "door",
+          "offset": [0, 0, 2.2]
+        },
+        "facing": {
+          "look_at": "door"
+        },
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 4,
+      "actor": "penguin_4",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "door",
+          "offset": [0, 0, 2.9]
+        },
+        "facing": {
+          "look_at": "door"
+        },
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 12.5,
+      "dur": 2.5,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    },
+    {
+      "t": 13,
+      "dur": 2,
+      "actor": "penguin_1",
+      "action": "play_anim",
+      "params": {
+        "name": "wave"
+      }
+    }
+  ]
+}

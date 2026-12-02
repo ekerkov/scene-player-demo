@@ -1,0 +1,16 @@
+{
+"title": "Снежна буря и оживял снежен човек",
+"duration": 16,
+"setting": "classroom",
+"lang_note": "Understood as: snow blows in through the classroom window, two children build a snowman inside the room, and the snowman comes to life and waves at them.",
+"unsupported": [
+"children building the snowman by rolling snowballs is approximated by the snowman appearing and scaling up from tiny to full size while the children clap",
+"the snowstorm is approximated by a small snow cloud at the window emitting snow particles; snow does not visibly pile up on the floor",
+"the snowman coming alive and waving is approximated with sparkle particles and rotations of an arm joint instead of a real 'wave' animation"
+],
+"assets": [
+{"id": "child_1", "source": "library", "ref": "child"},
+{"id": "child_2", "source": "library", "ref": "child"},
+{"id": "snow_cloud", "source": "new", "rig": "static", "parts": [
+{"id": "puff_a", "shape": "sphere", "size": [0.6, 0.45, 0.6], "pos": [0, 0.2, 0], "color": "#eef4ff"},
+{"id": "puff_b", "shape": "sphere", "size": [0.45, 0.35, 0.45], "pos": [0.35, 0.22, 

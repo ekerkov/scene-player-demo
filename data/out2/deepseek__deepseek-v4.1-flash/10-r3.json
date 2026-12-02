@@ -1,0 +1,57 @@
+{
+  "title": "Часовникът върви назад",
+  "duration": 12,
+  "setting": "classroom",
+  "lang_note": "The child wants the wall clock to run backwards and then all the children in the class to shrink into babies.",
+  "unsupported": [
+    "The clock 'running' backwards is approximated by spinning its hour and minute hands backwards."
+  ],
+  "assets": [
+    {"id": "clock_1", "source": "library", "ref": "clock"},
+    {"id": "child_1", "source": "library", "ref": "child"},
+    {"id": "child_2", "source": "library", "ref": "child"},
+    {"id": "child_3", "source": "library", "ref": "child"},
+    {"id": "child_4", "source": "library", "ref": "child"}
+  ],
+  "timeline": [
+    {"t": 0, "dur": 0, "actor": "clock_1", "action": "place", "params": {"at": {"anchor": "board", "offset": [0, 1.2, 0]}}},
+    {"t": 0, "dur": 0, "actor": "child_1", "action": "place", "params": {"at": "desk_1", "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "child_2", "action": "place", "params": {"at": "desk_2", "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "child_3", "action": "place", "params": {"at": "desk_3", "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "child_4", "action": "place", "params": {"at": "desk_4", "facing": 0}},
+
+    {"t": 0, "dur": 0.5, "actor": "child_1", "action": "play_anim", "params": {"name": "sit"}},
+    {"t": 0, "dur": 0.5, "actor": "child_2", "action": "play_anim", "params": {"name": "sit"}},
+    {"t": 0, "dur": 0.5, "actor": "child_3", "action": "play_anim", "params": {"name": "sit"}},
+    {"t": 0, "dur": 0.5, "actor": "child_4", "action": "play_anim", "params": {"name": "sit"}},
+
+    {"t": 0, "dur": 2.5, "actor": "child_1", "action": "camera", "params": {"shot": "wide"}},
+
+    {"t": 1, "dur": 2, "actor": "child_2", "action": "say", "params": {"text_bg": "Гледайте! Часовникът върви назад!"}},
+
+    {"t": 2, "dur": 6, "actor": "clock_1", "action": "spin", "params": {"target": "hand_minute", "axis": "z", "deg_per_sec": -90}},
+    {"t": 2, "dur": 6, "actor": "clock_1", "action": "spin", "params": {"target": "hand_hour", "axis": "z", "deg_per_sec": -8}},
+    {"t": 2, "dur": 5, "actor": "clock_1", "action": "emit_particles", "params": {"type": "sparkles", "rate": 20}},
+
+    {"t": 3.5, "dur": 2, "actor": "child_1", "action": "camera", "params": {"shot": "close", "target": "clock_1"}},
+
+    {"t": 4.5, "dur": 1.2, "actor": "child_1", "action": "set_prop", "params": {"prop": "variant", "value": "baby"}},
+    {"t": 4.5, "dur": 1.2, "actor": "child_2", "action": "set_prop", "params": {"prop": "variant", "value": "baby"}},
+    {"t": 4.5, "dur": 1.2, "actor": "child_3", "action": "set_prop", "params": {"prop": "variant", "value": "baby"}},
+    {"t": 4.5, "dur": 1.2, "actor": "child_4", "action": "set_prop", "params": {"prop": "variant", "value": "baby"}},
+
+    {"t": 4.5, "dur": 1.2, "actor": "child_1", "action": "set_prop", "params": {"prop": "scale", "value": 0.75}},
+    {"t": 4.5, "dur": 1.2, "actor": "child_2", "action": "set_prop", "params": {"prop": "scale", "value": 0.75}},
+    {"t": 4.5, "dur": 1.2, "actor": "child_3", "action": "set_prop", "params": {"prop": "scale", "value": 0.75}},
+    {"t": 4.5, "dur": 1.2, "actor": "child_4", "action": "set_prop", "params": {"prop": "scale", "value": 0.75}},
+
+    {"t": 6, "dur": 2.5, "actor": "child_1", "action": "play_anim", "params": {"name": "laugh", "loop": true}},
+    {"t": 6, "dur": 2.5, "actor": "child_2", "action": "play_anim", "params": {"name": "clap", "loop": true}},
+    {"t": 6, "dur": 2.5, "actor": "child_3", "action": "play_anim", "params": {"name": "laugh", "loop": true}},
+    {"t": 6, "dur": 2.5, "actor": "child_4", "action": "play_anim", "params": {"name": "clap", "loop": true}},
+
+    {"t": 7, "dur": 2.5, "actor": "child_2", "action": "say", "params": {"text_bg": "Ох, станахме съвсем малки бебета!"}},
+
+    {"t": 9, "dur": 2.5, "actor": "child_1", "action": "camera", "params": {"shot": "wide"}}
+  ]
+}

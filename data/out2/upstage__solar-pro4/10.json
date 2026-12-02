@@ -1,0 +1,177 @@
+{
+  "title": "Часовникът тича назад, децата станаха малки",
+  "duration": 12,
+  "setting": "classroom",
+  "lang_note": "Child wants the wall clock to run backwards and all children in the classroom to become small like babies.",
+  "unsupported": [],
+  "assets": [
+    {
+      "id": "clock",
+      "source": "library",
+      "ref": "clock",
+      "variant": "normal"
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_3",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "desk_1",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "desk_2",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "desk_3",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "teacher",
+      "source": "library",
+      "ref": "teacher",
+      "variant": "normal"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "clock",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "normal"
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 11.5,
+      "actor": "clock",
+      "action": "spin",
+      "params": {
+        "target": "hand_hour",
+        "axis": "z",
+        "deg_per_sec": -30
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 11.5,
+      "actor": "clock",
+      "action": "spin",
+      "params": {
+        "target": "hand_minute",
+        "axis": "z",
+        "deg_per_sec": -360
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 4,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 4,
+      "actor": "child_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 4,
+      "actor": "child_3",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 4,
+      "actor": "teacher",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "old"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 4,
+      "actor": "teacher",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 2,
+      "dur": 6,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "swing_legs",
+        "loop": true
+      }
+    },
+    {
+      "t": 2,
+      "dur": 6,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "swing_legs",
+        "loop": true
+      }
+    },
+    {
+      "t": 2,
+      "dur": 6,
+      "actor": "child_3",
+      "action": "play_anim",
+      "params": {
+        "name": "swing_legs",
+        "loop": true
+      }
+    },
+    {
+      "t": 8,
+      "dur": 4,
+      "actor": "clock",
+      "action": "say",
+      "params": {
+        "text_bg": "Тик-так, тик-так назад!"
+      }
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "title": "Тайното съкровище под килима",
+  "duration": 22,
+  "setting": "classroom",
+  "lang_note": "Two friends discover a secret hatch under the classroom carpet, climb down on a rope, and find a glowing golden treasure.",
+  "unsupported": [
+    "physically rolling or moving the room's carpet aside",
+    "climbing down a rope animation (approximated by moving downward along rope)",
+    "underground room geometry beneath classroom floor (approximated by descending below floor level)"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "hatch_door",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "frame",
+          "shape": "box",
+          "size": [1.1, 0.05, 1.1],
+          "pos": [0, 0.01, 0],
+          "color": "#4a3b32"
+        },
+        {
+          "id": "lid",
+          "shape": "box",
+          "size": [0.95, 0.04, 0.95],
+          "pos": [0, 0.03, 0],
+          "color": "#6e543c"
+        },
+        {
+          "id": "handle",
+          "shape": "torus",
+          "size": [0.15, 0.04, 0.15],
+          "pos": [0, 0.06, 0.3],
+          "color": "#222222",
+          "parent": "lid"
+        }
+      ],
+      "joints": [
+        {
+          "id": "hinge",
+          "part": "lid",
+          "pivot": [0, 0.03, -0.475],
+          "axis": "x"
+        }
+      ]
+    },
+    {
+      "id": "rope",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "rope_body",
+          "shape": "cylinder",
+          "size": [0.08, 2.5, 0.08],
+          "pos": [0, -1.2, 0],
+          "color": "#c2a649"
+        }
+      ]
+    },
+    {
+      "id": "treasure_chest",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "chest_base",
+          "shape": "box",
+          "size": [0.7, 0.4, 0.5],
+          "pos": [0, 0.2, 0],
+          "color": "#5c3317"
+        },
+        {
+          "id": "chest_lid",
+          "shape": "cylinder",
+          "size": [0.5, 0.72, 0.25],
+          "pos": [0, 0.42, 0],
+          "rot": [0, 0, 90],
+          "color": "#8b4513"
+        },
+        {
+          "id": "gold_pile",
+          "shape": "sphere",
+          "size": [0.55, 0.2, 0.38],
+          "pos": [0, 0.35, 0],
+          "color": "#ffd700"
+        },
+        {
+          "id": "gold_gem",
+          "shape": "cone",
+          "size": [0.15, 0.2, 0.15],
+          "pos": [0.1, 0.45, 0],
+          "color": "#ffff66"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "carpet",
+          "offset": [-0.8, 0, 0.6]
+        },
+        "facing": 45
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "carpet",
+          "offset": [0.8, 0, 0.6]
+        },
+        "facing": -45
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "hatch_door",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "carpet",
+          "offset": [0, 0, 0]
+        }
+      }
+    },
+    {
+      "t": 1,
+      "dur": 2.5,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Виж! Под килима има таен люк!"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 1.5,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 3.5,
+      "dur": 2,
+      "actor": "hatch_door",
+      "action": "rotate",
+      "params": {
+        "target": "hinge",
+        "axis": "x",
+        "degrees": -105
+      }
+    },
+    {
+      "t": 5,
+      "dur": 0,
+      "actor": "rope",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "carpet",
+          "offset": [0, 0, 0]
+        }
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 2.5,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Въже за спускане! Хайде долу!"
+      }
+    },
+    {
+      "t": 6,
+      "dur": 0,
+      "actor": "treasure_chest",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "carpet",
+          "offset": [0, -2.4, 0]
+        }
+      }
+    },
+    {
+      "t": 7.5,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 3.5,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "carpet",
+          "offset": [-0.4, -2.4, 0.4]
+        },
+        "facing": {
+          "actor": "treasure_chest"
+        }
+      }
+    },
+    {
+      "t": 9.5,
+      "dur": 3.5,
+      "actor": "child_2",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "carpet",
+          "offset": [0.4, -2.4, 0.4]
+        },
+        "facing": {
+          "actor": "treasure_chest"
+        }
+      }
+    },
+    {
+      "t": 12.5,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "treasure_chest"
+      }
+    },
+    {
+      "t": 13,
+      "dur": 8,
+      "actor": "treasure_chest",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 20
+      }
+    },
+    {
+      "t": 13,
+      "dur": 8,
+      "actor": "treasure_chest",
+      "action": "light",
+      "params": {
+        "color": "#ffd700",
+        "intensity": 3
+      }
+    },
+    {
+      "t": 14,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Уау, истинско съкровище, свети в златно!"
+      }
+    },
+    {
+      "t": 15,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "clap"
+      }
+    },
+    {
+      "t": 17,
+      "dur": 2.5,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Намерихме го! Невероятно е!"
+      }
+    },
+    {
+      "t": 17.5,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 19.5,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "wave"
+      }
+    }
+  ]
+}

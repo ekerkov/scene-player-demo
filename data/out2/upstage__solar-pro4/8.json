@@ -1,0 +1,74 @@
+{
+  "title": "Снежна буря и живо снежен човек",
+  "duration": 25,
+  "setting": "classroom",
+  "lang_note": "Snowstorm blows snow in through the window, the children build a snowman in the classroom that comes to life and waves at them.",
+  "unsupported": [
+    "approximated 'children roll snowballs' by static snowman asset built from parts",
+    "children hold snowballs in hands without a carried-slot mechanic (approximated by two small sphere parts as props in hands)",
+    "sound effects are not part of this scene vocabulary"
+  ],
+  "assets": [
+    {"id": "child_1", "source": "library", "ref": "child", "variant": "normal"},
+    {"id": "child_2", "source": "library", "ref": "child", "variant": "normal"},
+    {"id": "teacher", "source": "library", "ref": "teacher", "variant": "normal"},
+    {"id": "snowman", "source": "new", "rig": "static", "parts": [
+      {"id": "sm_body", "shape": "cylinder", "size": [0.6, 0.7, 0.6], "pos": [0, 0.35, 0], "color": "#f0f4ff"},
+      {"id": "sm_head", "shape": "sphere", "size": [0.4, 0.4, 0.4], "pos": [0, 0.85, 0], "color": "#f0f4ff"},
+      {"id": "sm_hat", "shape": "cone", "size": [0.3, 0.2, 0.3], "pos": [0, 1.05, 0], "color": "#2b3a67"},
+      {"id": "sm_eyes", "shape": "sphere", "size": [0.06, 0.06, 0.06], "pos": [-0.12, 0.92, 0.22], "color": "#1a1a1a"},
+      {"id": "sm_eyes2", "shape": "sphere", "size": [0.06, 0.06, 0.06], "pos": [0.12, 0.92, 0.22], "color": "#1a1a1a"},
+      {"id": "sm_arm_l", "shape": "cylinder", "size": [0.08, 0.5, 0.08], "pos": [-0.45, 0.85, 0], "color": "#c9d4e8"},
+      {"id": "sm_arm_r", "shape": "cylinder", "size": [0.08, 0.5, 0.08], "pos": [0.45, 0.85, 0], "color": "#c9d4e8"},
+      {"id": "sm_scarf", "shape": "box", "size": [0.3, 0.06, 0.12], "pos": [0, 0.72, 0.3], "color": "#c0392b"},
+      {"id": "sm_hands1", "shape": "sphere", "size": [0.08, 0.08, 0.08], "pos": [-0.45, 1.0, 0], "color": "#c9d4e8"},
+      {"id": "sm_hands2", "shape": "sphere", "size": [0.08, 0.08, 0.08], "pos": [0.45, 1.0, 0], "color": "#c9d4e8"}
+    ]},
+    {"id": "snow_outside", "source": "new", "rig": "static", "parts": [
+      {"id": "snow_plane", "shape": "plane", "size": [40, 40, 1], "pos": [0, 0, -20], "color": "#d6e4ff"}
+    ]},
+    {"id": "snowpile_window", "source": "new", "rig": "static", "parts": [
+      {"id": "sp1", "shape": "sphere", "size": [0.5, 0.5, 0.5], "pos": [0, 0.3, 0], "color": "#e8efff"},
+      {"id": "sp2", "shape": "sphere", "size": [0.4, 0.4, 0.4], "pos": [0.25, 0.5, 0.1], "color": "#e8efff"},
+      {"id": "sp3", "shape": "sphere", "size": [0.35, 0.35, 0.35], "pos": [-0.2, 0.55, 0.1], "color": "#e8efff"}
+    ]}
+  ],
+  "timeline": [
+    {"t": 0, "dur": 0, "actor": "child_1", "action": "place", "params": {"at": {"anchor": "desk_2", "offset": [-0.5, 0, 0]}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "child_2", "action": "place", "params": {"at": {"anchor": "desk_3", "offset": [0.5, 0, 0]}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "teacher", "action": "place", "params": {"at": {"anchor": "teacher_desk", "offset": [-0.8, 0, 0]}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "snowman", "action": "place", "params": {"at": {"anchor": "floor_center", "offset": [0, 0, 0]}, "facing": 180}},
+    {"t": 0, "dur": 0, "actor": "snow_outside", "action": "place", "params": {"at": {"anchor": "window", "offset": [0, 0, -2]}, "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "snowpile_window", "action": "place", "params": {"at": {"anchor": "window", "offset": [0, 0.35, -0.15]}, "facing": 0}},
+    {"t": 0, "dur": 3, "actor": "camera", "action": "camera", "params": {"shot": "wide", "target": "child_1"}},
+    {"t": 0, "dur": 3, "actor": "snow_outside", "action": "set_prop", "params": {"prop": "visible", "value": true}},
+    {"t": 0, "dur": 3, "actor": "snow_outside", "action": "light", "params": {"color": "#9fb8e0", "intensity": 0.6}},
+    {"t": 3, "dur": 4, "actor": "child_1", "action": "say", "params": {"text_bg": "Влезна снягът през прозореца!"}},
+    {"t": 3, "dur": 4, "actor": "child_2", "action": "say", "params": {"text_bg": "Правим снежен човек!"}},
+
+    {"t": 7, "dur": 1, "actor": "snowpile_window", "action": "move_to", "params": {"to": {"anchor": "floor_center", "offset": [-1.0, 0.2, 0]}, "gait": "crawl"}},
+    {"t": 7, "dur": 1, "actor": "snowpile_window", "action": "despawn", "params": {}},
+    {"t": 8, "dur": 1, "actor": "snow_outside", "action": "set_prop", "params": {"prop": "visible", "value": false}},
+
+    {"t": 8, "dur": 4, "actor": "child_1", "action": "say", "params": {"text_bg": "Прави снежното тяло"}},
+    {"t": 8, "dur": 4, "actor": "child_2", "action": "say", "params": {"text_bg": "И после главата!"}},
+    {"t": 9, "dur": 3, "actor": "snowman", "action": "rotate", "params": {"target": "sm_body", "axis": "y", "degrees": 20}},
+    {"t": 10, "dur": 3, "actor": "snowman", "action": "rotate", "params": {"target": "sm_body", "axis": "y", "degrees": -10}},
+    {"t": 11, "dur": 2, "actor": "snowman", "action": "rotate", "params": {"target": "sm_head", "axis": "y", "degrees": 15}},
+
+    {"t": 13, "dur": 2, "actor": "child_1", "action": "play_anim", "params": {"name": "clap"}},
+    {"t": 13, "dur": 2, "actor": "child_2", "action": "play_anim", "params": {"name": "clap"}},
+    {"t": 14, "dur": 2, "actor": "child_1", "action": "say", "params": {"text_bg": "Уау, иска да живее!"}},
+    {"t": 15, "dur": 3, "actor": "snowman", "action": "rotate", "params": {"target": "sm_body", "axis": "y", "degrees": 180}},
+
+    {"t": 17, "dur": 3, "actor": "snowman", "action": "play_anim", "params": {"name": "wave"}},
+    {"t": 17, "dur": 1, "actor": "snowman", "action": "set_prop", "params": {"prop": "visible", "value": true}},
+    {"t": 18, "dur": 3, "actor": "child_1", "action": "say", "params": {"text_bg": "Снежният човек ни е познай!"}},
+    {"t": 18, "dur": 3, "actor": "child_2", "action": "say", "params": {"text_bg": "Той ни маха!"}},
+
+    {"t": 20, "dur": 3, "actor": "camera", "action": "camera", "params": {"shot": "close", "target": "snowman"}},
+    {"t": 21, "dur": 3, "actor": "snowman", "action": "play_anim", "params": {"name": "wave", "loop": true}},
+    {"t": 21, "dur": 3, "actor": "child_1", "action": "say", "params": {"text_bg": "Чук-чук, приятел!"}},
+    {"t": 23, "dur": 2, "actor": "child_2", "action": "say", "params": {"text_bg": "Дори не е студено вдъхня!"}}
+  ]
+}

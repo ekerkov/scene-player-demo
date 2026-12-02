@@ -1,0 +1,290 @@
+{
+  "title": "Времето назад",
+  "duration": 13,
+  "setting": "classroom",
+  "lang_note": "The wall clock spins backwards and all the children in the classroom shrink into babies.",
+  "unsupported": [],
+  "assets": [
+    {
+      "id": "clock_wall",
+      "source": "library",
+      "ref": "clock"
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_3",
+      "source": "library",
+      "ref": "child"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "clock_wall",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "board",
+          "offset": [0, 1.8, 0]
+        },
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": "desk_1",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": "desk_2",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_3",
+      "action": "place",
+      "params": {
+        "at": "desk_3",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "sit",
+        "loop": true
+      }
+    },
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "sit",
+        "loop": true
+      }
+    },
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "child_3",
+      "action": "play_anim",
+      "params": {
+        "name": "sit",
+        "loop": true
+      }
+    },
+    {
+      "t": 0,
+      "dur": 2.5,
+      "actor": "clock_wall",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 4.5,
+      "actor": "clock_wall",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "clock_wall"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 6,
+      "actor": "clock_wall",
+      "action": "spin",
+      "params": {
+        "target": "hand_minute",
+        "axis": "z",
+        "deg_per_sec": -720
+      }
+    },
+    {
+      "t": 2,
+      "dur": 6,
+      "actor": "clock_wall",
+      "action": "spin",
+      "params": {
+        "target": "hand_hour",
+        "axis": "z",
+        "deg_per_sec": -120
+      }
+    },
+    {
+      "t": 2.5,
+      "dur": 5,
+      "actor": "clock_wall",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 15
+      }
+    },
+    {
+      "t": 4,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Гледайте, часовникът се върти назад!"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 6.5,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1.5,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.6
+      }
+    },
+    {
+      "t": 7,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1.5,
+      "actor": "child_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.6
+      }
+    },
+    {
+      "t": 7,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1.5,
+      "actor": "child_3",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.6
+      }
+    },
+    {
+      "t": 7,
+      "dur": 0,
+      "actor": "child_3",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 4,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "swing_legs",
+        "loop": true
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 4,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": true
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 4,
+      "actor": "child_3",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh",
+        "loop": true
+      }
+    },
+    {
+      "t": 9,
+      "dur": 3,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Гу-гу, га-га! Станахме бебета!"
+      }
+    }
+  ]
+}

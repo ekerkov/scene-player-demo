@@ -1,0 +1,331 @@
+{
+  "title": "Снежна буря в клас",
+  "duration": 28,
+  "setting": "classroom",
+  "lang_note": "Child described a snowstorm through the window, kids building a snowman indoors that comes to life and waves.",
+  "unsupported": [
+    "snowstorm through the window (approximated with snow particles and water rising)",
+    "children rolling snowballs to make a snowman (approximated with snowman appearing fully formed)",
+    "sound effects for wind and magic"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child",
+      "variant": "tall"
+    },
+    {
+      "id": "snow",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "snow_surface",
+          "shape": "plane",
+          "size": [5, 0, 5],
+          "pos": [0, 0, 0],
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "snowman",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "base",
+          "shape": "sphere",
+          "size": [0.8, 0.8, 0.8],
+          "pos": [0, 0.4, 0],
+          "color": "#ffffff"
+        },
+        {
+          "id": "middle",
+          "shape": "sphere",
+          "size": [0.6, 0.6, 0.6],
+          "pos": [0, 1.0, 0],
+          "color": "#ffffff"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.4, 0.4, 0.4],
+          "pos": [0, 1.5, 0],
+          "color": "#ffffff"
+        },
+        {
+          "id": "nose",
+          "shape": "cone",
+          "size": [0.1, 0.2, 0.1],
+          "pos": [0, 1.5, 0.2],
+          "rot": [90, 0, 0],
+          "color": "#ffa500"
+        },
+        {
+          "id": "eye_left",
+          "shape": "sphere",
+          "size": [0.05, 0.05, 0.05],
+          "pos": [-0.1, 1.55, 0.15],
+          "color": "#000000"
+        },
+        {
+          "id": "eye_right",
+          "shape": "sphere",
+          "size": [0.05, 0.05, 0.05],
+          "pos": [0.1, 1.55, 0.15],
+          "color": "#000000"
+        },
+        {
+          "id": "arm_left",
+          "shape": "cylinder",
+          "size": [0.03, 0.5, 0.03],
+          "pos": [-0.4, 1.1, 0],
+          "rot": [0, 0, 30],
+          "color": "#8b4513"
+        },
+        {
+          "id": "arm_right",
+          "shape": "cylinder",
+          "size": [0.03, 0.5, 0.03],
+          "pos": [0.4, 1.1, 0],
+          "rot": [0, 0, -30],
+          "color": "#8b4513"
+        }
+      ],
+      "joints": [
+        {
+          "id": "joint_arm_left",
+          "part": "arm_left",
+          "pivot": [-0.4, 1.1, 0],
+          "axis": "z"
+        },
+        {
+          "id": "joint_arm_right",
+          "part": "arm_right",
+          "pivot": [0.4, 1.1, 0],
+          "axis": "z"
+        }
+      ]
+    },
+    {
+      "id": "window_emitter",
+      "source": "library",
+      "ref": "window"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0, 0]},
+        "facing": 90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_2", "offset": [0, 0, 0]},
+        "facing": 90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "snow",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "floor_center", "offset": [0, -0.1, 0]}
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 5,
+      "actor": "window_emitter",
+      "action": "emit_particles",
+      "params": {
+        "type": "snow",
+        "rate": 50
+      }
+    },
+    {
+      "t": 2,
+      "dur": 8,
+      "actor": "snow",
+      "action": "water_level",
+      "params": {
+        "height": 0.3,
+        "from": 0
+      }
+    },
+    {
+      "t": 3,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": false
+      }
+    },
+    {
+      "t": 3,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Вижте! Сняг в класната стая!"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh",
+        "loop": false
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Да направим снежен човек!"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 0,
+      "actor": "snowman",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "floor_center", "offset": [1, 0, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "scared",
+        "loop": false
+      }
+    },
+    {
+      "t": 8,
+      "dur": 3,
+      "actor": "snowman",
+      "action": "play_anim",
+      "params": {
+        "name": "stand",
+        "loop": false
+      }
+    },
+    {
+      "t": 11,
+      "dur": 2,
+      "actor": "snowman",
+      "action": "rotate",
+      "params": {
+        "target": "joint_arm_right",
+        "axis": "z",
+        "degrees": -30
+      }
+    },
+    {
+      "t": 13,
+      "dur": 2,
+      "actor": "snowman",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 13,
+      "dur": 2,
+      "actor": "snowman",
+      "action": "say",
+      "params": {
+        "text_bg": "Здравейте, деца!"
+      }
+    },
+    {
+      "t": 15,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 15,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Здравей, снежен човече!"
+      }
+    },
+    {
+      "t": 17,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 19,
+      "dur": 5,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "snowman"
+      }
+    }
+  ]
+}

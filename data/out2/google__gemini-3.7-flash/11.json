@@ -1,0 +1,355 @@
+{
+  "title": "Супергероят спасява учителя",
+  "duration": 11,
+  "setting": "classroom",
+  "lang_note": "A superhero with a red cape rushes in to catch a falling globe before it hits the teacher, and the class applauds.",
+  "unsupported": [
+    "dynamic cape physics simulation",
+    "globe accidentally slipping off a shelf"
+  ],
+  "assets": [
+    {
+      "id": "teacher",
+      "source": "library",
+      "ref": "teacher"
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "globe",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "base",
+          "shape": "cylinder",
+          "size": [0.2, 0.05, 0.2],
+          "pos": [0, 0.025, 0],
+          "color": "#4a4a4a"
+        },
+        {
+          "id": "rod",
+          "shape": "cylinder",
+          "size": [0.03, 0.2, 0.03],
+          "pos": [0, 0.125, 0],
+          "color": "#888888"
+        },
+        {
+          "id": "sphere",
+          "shape": "sphere",
+          "size": [0.35, 0.35, 0.35],
+          "pos": [0, 0.32, 0],
+          "color": "#2a75d3"
+        }
+      ]
+    },
+    {
+      "id": "superhero",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.35, 0.6, 0.25],
+          "pos": [0, 0.75, 0],
+          "color": "#1d4ed8"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.28, 0.28, 0.28],
+          "pos": [0, 1.2, 0],
+          "color": "#fbcfe8"
+        },
+        {
+          "id": "mask",
+          "shape": "box",
+          "size": [0.29, 0.08, 0.15],
+          "pos": [0, 1.22, 0.1],
+          "color": "#dc2626"
+        },
+        {
+          "id": "cape",
+          "shape": "box",
+          "size": [0.4, 0.7, 0.03],
+          "pos": [0, 0.7, -0.16],
+          "rot": [15, 0, 0],
+          "color": "#dc2626"
+        },
+        {
+          "id": "leg_l",
+          "shape": "cylinder",
+          "size": [0.12, 0.5, 0.12],
+          "pos": [-0.1, 0.25, 0],
+          "color": "#1e3a8a"
+        },
+        {
+          "id": "leg_r",
+          "shape": "cylinder",
+          "size": [0.12, 0.5, 0.12],
+          "pos": [0.1, 0.25, 0],
+          "color": "#1e3a8a"
+        },
+        {
+          "id": "arm_l",
+          "shape": "capsule",
+          "size": [0.1, 0.45, 0.1],
+          "pos": [-0.25, 0.8, 0],
+          "color": "#1d4ed8"
+        },
+        {
+          "id": "arm_r",
+          "shape": "capsule",
+          "size": [0.1, 0.45, 0.1],
+          "pos": [0.25, 0.8, 0],
+          "color": "#1d4ed8"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher",
+      "action": "place",
+      "params": {
+        "at": "teacher_desk",
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": "desk_1",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "sit",
+        "loop": true
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": "desk_2",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "sit",
+        "loop": true
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "globe",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "teacher_desk",
+          "offset": [0.3, 2.2, 0.2]
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "teacher",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 2,
+      "actor": "globe",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "teacher_desk",
+          "offset": [0, 0.4, 0]
+        }
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 1.5,
+      "actor": "teacher",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 0,
+      "actor": "superhero",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "window",
+          "offset": [0, 1, 0]
+        },
+        "facing": {
+          "look_at": "teacher_desk"
+        }
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 1.5,
+      "actor": "superhero",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {
+            "anchor": "window",
+            "offset": [0, 1, 0]
+          },
+          {
+            "anchor": "floor_center",
+            "offset": [0, 1.2, 0]
+          },
+          {
+            "anchor": "teacher_desk",
+            "offset": [0.2, 0.4, 0]
+          }
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "dur": 0,
+      "actor": "globe",
+      "action": "attach",
+      "params": {
+        "to": "superhero",
+        "slot": "hand_right"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 2,
+      "actor": "superhero",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "superhero"
+      }
+    },
+    {
+      "t": 3.2,
+      "dur": 0.8,
+      "actor": "superhero",
+      "action": "play_anim",
+      "params": {
+        "name": "land"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 1.5,
+      "actor": "superhero",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 20
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 2,
+      "actor": "superhero",
+      "action": "say",
+      "params": {
+        "text_bg": "Хванах го! Спокойно, учителю!"
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 1,
+      "actor": "teacher",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 6.8,
+      "dur": 2,
+      "actor": "teacher",
+      "action": "say",
+      "params": {
+        "text_bg": "Благодаря ти, малък герой!"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 3.5,
+      "actor": "teacher",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": true
+      }
+    },
+    {
+      "t": 7,
+      "dur": 3.5,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": true
+      }
+    },
+    {
+      "t": 7,
+      "dur": 3.5,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": true
+      }
+    },
+    {
+      "t": 8,
+      "dur": 2.5,
+      "actor": "superhero",
+      "action": "play_anim",
+      "params": {
+        "name": "wave"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "title": "Дете влиза в клас",
+  "duration": 8,
+  "setting": "classroom",
+  "lang_note": "Child enters the classroom and sits at a desk.",
+  "unsupported": [],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "desk_1",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "chair_1",
+      "source": "library",
+      "ref": "chair"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "desk_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1"}
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "chair_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0, -0.5]}
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "door", "offset": [0, 0, 1]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "desk_1", "offset": [0, 0, 0.5]},
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "sit"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "attach",
+      "params": {
+        "to": "chair_1",
+        "slot": "feet"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "child_1"
+      }
+    }
+  ]
+}

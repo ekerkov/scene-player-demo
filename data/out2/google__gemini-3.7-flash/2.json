@@ -1,0 +1,358 @@
+{
+  "title": "Вещицата и жабешкият чин",
+  "duration": 15,
+  "setting": "classroom",
+  "lang_note": "A witch enters the classroom and transforms Ivana's desk into a frog; Ivana gets scared and climbs onto her chair.",
+  "unsupported": [
+    "approximated climbing onto chair by jumping and standing on chair"
+  ],
+  "assets": [
+    {
+      "id": "ivana",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "chair_ivana",
+      "source": "library",
+      "ref": "chair"
+    },
+    {
+      "id": "desk_ivana",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "witch",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "cone",
+          "size": [0.6, 1.1, 0.6],
+          "pos": [0, 0.55, 0],
+          "color": "#3c1361"
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.35, 0.35, 0.35],
+          "pos": [0, 1.25, 0],
+          "color": "#98d69f"
+        },
+        {
+          "id": "hat_brim",
+          "shape": "cylinder",
+          "size": [0.7, 0.04, 0.7],
+          "pos": [0, 1.4, 0],
+          "color": "#1a1a1a"
+        },
+        {
+          "id": "hat_cone",
+          "shape": "cone",
+          "size": [0.45, 0.6, 0.45],
+          "pos": [0, 1.7, 0],
+          "color": "#1a1a1a"
+        },
+        {
+          "id": "nose",
+          "shape": "cone",
+          "size": [0.08, 0.15, 0.08],
+          "pos": [0, 1.25, 0.2],
+          "rot": [90, 0, 0],
+          "color": "#7cb883"
+        }
+      ]
+    },
+    {
+      "id": "frog",
+      "source": "new",
+      "rig": "quadruped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "sphere",
+          "size": [0.6, 0.45, 0.7],
+          "pos": [0, 0.25, 0],
+          "color": "#3cb371"
+        },
+        {
+          "id": "eye_l",
+          "shape": "sphere",
+          "size": [0.15, 0.15, 0.15],
+          "pos": [-0.15, 0.45, 0.2],
+          "color": "#ffeb3b"
+        },
+        {
+          "id": "eye_r",
+          "shape": "sphere",
+          "size": [0.15, 0.15, 0.15],
+          "pos": [0.15, 0.45, 0.2],
+          "color": "#ffeb3b"
+        },
+        {
+          "id": "pupil_l",
+          "shape": "sphere",
+          "size": [0.06, 0.06, 0.06],
+          "pos": [-0.15, 0.45, 0.27],
+          "color": "#000000"
+        },
+        {
+          "id": "pupil_r",
+          "shape": "sphere",
+          "size": [0.06, 0.06, 0.06],
+          "pos": [0.15, 0.45, 0.27],
+          "color": "#000000"
+        },
+        {
+          "id": "leg_fl",
+          "shape": "capsule",
+          "size": [0.1, 0.25, 0.1],
+          "pos": [-0.25, 0.12, 0.15],
+          "color": "#2e8b57"
+        },
+        {
+          "id": "leg_fr",
+          "shape": "capsule",
+          "size": [0.1, 0.25, 0.1],
+          "pos": [0.25, 0.12, 0.15],
+          "color": "#2e8b57"
+        },
+        {
+          "id": "leg_bl",
+          "shape": "capsule",
+          "size": [0.12, 0.3, 0.12],
+          "pos": [-0.28, 0.15, -0.2],
+          "color": "#2e8b57"
+        },
+        {
+          "id": "leg_br",
+          "shape": "capsule",
+          "size": [0.12, 0.3, 0.12],
+          "pos": [0.28, 0.15, -0.2],
+          "color": "#2e8b57"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "desk_ivana",
+      "action": "place",
+      "params": {
+        "at": "desk_2",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "chair_ivana",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [0, 0, 0.6]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "ivana",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [0, 0, 0.6]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "ivana",
+      "action": "play_anim",
+      "params": {
+        "name": "sit",
+        "loop": true
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "ivana",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 0,
+      "actor": "witch",
+      "action": "spawn",
+      "params": {
+        "at": "door",
+        "facing": 90
+      }
+    },
+    {
+      "t": 1,
+      "dur": 0,
+      "actor": "ivana",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "witch"
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 3,
+      "actor": "witch",
+      "action": "move_to",
+      "params": {
+        "to": "floor_center",
+        "facing": {
+          "look_at": "desk_2"
+        },
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 4.8,
+      "dur": 2,
+      "actor": "witch",
+      "action": "say",
+      "params": {
+        "text_bg": "Хи-хи! Чинът да се превърне в голяма жаба!"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 1.5,
+      "actor": "witch",
+      "action": "play_anim",
+      "params": {
+        "name": "wave"
+      }
+    },
+    {
+      "t": 6.2,
+      "dur": 1.5,
+      "actor": "witch",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 30,
+        "from": "desk_2"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 0,
+      "actor": "desk_ivana",
+      "action": "transform_into",
+      "params": {
+        "to": "frog"
+      }
+    },
+    {
+      "t": 7.2,
+      "dur": 2,
+      "actor": "frog",
+      "action": "play_anim",
+      "params": {
+        "name": "jump",
+        "loop": true
+      }
+    },
+    {
+      "t": 7.5,
+      "dur": 1.5,
+      "actor": "frog",
+      "action": "say",
+      "params": {
+        "text_bg": "Ква-квак!"
+      }
+    },
+    {
+      "t": 7.8,
+      "dur": 0,
+      "actor": "ivana",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "ivana"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 2,
+      "actor": "ivana",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 8.2,
+      "dur": 2,
+      "actor": "ivana",
+      "action": "say",
+      "params": {
+        "text_bg": "Олеле, жаба! Помощ!"
+      }
+    },
+    {
+      "t": 10.2,
+      "dur": 1,
+      "actor": "ivana",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 10.5,
+      "dur": 0.5,
+      "actor": "ivana",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "desk_2",
+          "offset": [0, 0.45, 0.6]
+        },
+        "facing": {
+          "look_at": "frog"
+        }
+      }
+    },
+    {
+      "t": 11,
+      "dur": 3.5,
+      "actor": "ivana",
+      "action": "play_anim",
+      "params": {
+        "name": "stand",
+        "loop": true
+      }
+    },
+    {
+      "t": 11.5,
+      "dur": 2.5,
+      "actor": "witch",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh",
+        "loop": true
+      }
+    }
+  ]
+}

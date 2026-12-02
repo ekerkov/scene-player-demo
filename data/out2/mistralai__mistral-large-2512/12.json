@@ -1,0 +1,489 @@
+{
+  "title": "Магическите рибки",
+  "duration": 25,
+  "setting": "classroom",
+  "lang_note": "Understood: a magical book on a desk opens, fish fly out, and a girl catches them with a net.",
+  "unsupported": [
+    "fish swimming in mid-air (approximated by flying)",
+    "book opening magically (approximated by play_anim open)"
+  ],
+  "assets": [
+    {
+      "id": "desk_1",
+      "source": "library",
+      "ref": "desk"
+    },
+    {
+      "id": "book_1",
+      "source": "library",
+      "ref": "book"
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "net",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "net_handle",
+          "shape": "cylinder",
+          "size": [0.05, 0.8, 0.05],
+          "color": "#8B4513",
+          "pos": [0, 0.4, 0]
+        },
+        {
+          "id": "net_ring",
+          "shape": "torus",
+          "size": [0.2, 0.02, 0.2],
+          "color": "#8B4513",
+          "pos": [0, 0.8, 0]
+        },
+        {
+          "id": "net_mesh",
+          "shape": "sphere",
+          "size": [0.22, 0.22, 0.22],
+          "color": "#FFFFFF",
+          "pos": [0, 0.8, 0],
+          "parent": "net_ring"
+        }
+      ]
+    },
+    {
+      "id": "fish_1",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {
+          "id": "fish_body",
+          "shape": "capsule",
+          "size": [0.15, 0.1, 0.1],
+          "color": "#FF6347",
+          "pos": [0, 0, 0]
+        },
+        {
+          "id": "fish_tail",
+          "shape": "cone",
+          "size": [0.05, 0.08, 0.05],
+          "color": "#FF4500",
+          "pos": [-0.08, 0, 0],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "fish_fin_top",
+          "shape": "cone",
+          "size": [0.03, 0.05, 0.03],
+          "color": "#FF4500",
+          "pos": [0, 0.05, 0],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "fish_fin_bottom",
+          "shape": "cone",
+          "size": [0.03, 0.05, 0.03],
+          "color": "#FF4500",
+          "pos": [0, -0.05, 0],
+          "rot": [0, 0, -90]
+        }
+      ],
+      "joints": [
+        {
+          "id": "tail_joint",
+          "part": "fish_tail",
+          "pivot": [-0.04, 0, 0],
+          "axis": "z"
+        }
+      ]
+    },
+    {
+      "id": "fish_2",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {
+          "id": "fish_body",
+          "shape": "capsule",
+          "size": [0.15, 0.1, 0.1],
+          "color": "#4682B4",
+          "pos": [0, 0, 0]
+        },
+        {
+          "id": "fish_tail",
+          "shape": "cone",
+          "size": [0.05, 0.08, 0.05],
+          "color": "#1E90FF",
+          "pos": [-0.08, 0, 0],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "fish_fin_top",
+          "shape": "cone",
+          "size": [0.03, 0.05, 0.03],
+          "color": "#1E90FF",
+          "pos": [0, 0.05, 0],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "fish_fin_bottom",
+          "shape": "cone",
+          "size": [0.03, 0.05, 0.03],
+          "color": "#1E90FF",
+          "pos": [0, -0.05, 0],
+          "rot": [0, 0, -90]
+        }
+      ],
+      "joints": [
+        {
+          "id": "tail_joint",
+          "part": "fish_tail",
+          "pivot": [-0.04, 0, 0],
+          "axis": "z"
+        }
+      ]
+    },
+    {
+      "id": "fish_3",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {
+          "id": "fish_body",
+          "shape": "capsule",
+          "size": [0.15, 0.1, 0.1],
+          "color": "#32CD32",
+          "pos": [0, 0, 0]
+        },
+        {
+          "id": "fish_tail",
+          "shape": "cone",
+          "size": [0.05, 0.08, 0.05],
+          "color": "#228B22",
+          "pos": [-0.08, 0, 0],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "fish_fin_top",
+          "shape": "cone",
+          "size": [0.03, 0.05, 0.03],
+          "color": "#228B22",
+          "pos": [0, 0.05, 0],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "fish_fin_bottom",
+          "shape": "cone",
+          "size": [0.03, 0.05, 0.03],
+          "color": "#228B22",
+          "pos": [0, -0.05, 0],
+          "rot": [0, 0, -90]
+        }
+      ],
+      "joints": [
+        {
+          "id": "tail_joint",
+          "part": "fish_tail",
+          "pivot": [-0.04, 0, 0],
+          "axis": "z"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "desk_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1"}
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "book_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0.4, 0]},
+        "facing": 45
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0.5, 0, 0.5]},
+        "facing": -90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "net",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0.3, 0.4, 0.3]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "desk_1"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 1,
+      "actor": "book_1",
+      "action": "play_anim",
+      "params": {
+        "name": "stand",
+        "loop": false
+      }
+    },
+    {
+      "t": 3,
+      "dur": 1,
+      "actor": "book_1",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 4,
+      "dur": 1,
+      "actor": "fish_1",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0.5, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 0.5,
+      "actor": "fish_1",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {"anchor": "desk_1", "offset": [0, 0.5, 0]},
+          {"anchor": "desk_1", "offset": [0.5, 1.2, 0.5]},
+          {"anchor": "desk_1", "offset": [0.5, 1.5, -0.5]}
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "dur": 1,
+      "actor": "fish_2",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0.5, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 0.5,
+      "actor": "fish_2",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {"anchor": "desk_1", "offset": [0, 0.5, 0]},
+          {"anchor": "desk_1", "offset": [-0.3, 1.0, 0.3]},
+          {"anchor": "desk_1", "offset": [-0.5, 1.3, -0.3]}
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "dur": 1,
+      "actor": "fish_3",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0.5, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 0.5,
+      "actor": "fish_3",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {"anchor": "desk_1", "offset": [0, 0.5, 0]},
+          {"anchor": "desk_1", "offset": [0.2, 1.1, -0.4]},
+          {"anchor": "desk_1", "offset": [0.4, 1.4, 0.2]}
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": false
+      }
+    },
+    {
+      "t": 8,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "attach",
+      "params": {
+        "to": "net",
+        "slot": "hand_right",
+        "offset": [0, 0.1, 0.4]
+      }
+    },
+    {
+      "t": 9,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "desk_1", "offset": [0.5, 0, -0.5]},
+        "facing": 180,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 11,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "desk_1", "offset": [0.3, 0, -0.3]},
+        "facing": 90,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 12,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "desk_1", "offset": [-0.2, 0, 0.2]},
+        "facing": 0,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 13,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Хванах те!"
+      }
+    },
+    {
+      "t": 13,
+      "dur": 1,
+      "actor": "fish_2",
+      "action": "attach",
+      "params": {
+        "to": "net",
+        "slot": "center",
+        "offset": [0, 0, 0]
+      }
+    },
+    {
+      "t": 14,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": false
+      }
+    },
+    {
+      "t": 15,
+      "dur": 2,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 17,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Ето още една!"
+      }
+    },
+    {
+      "t": 18,
+      "dur": 1,
+      "actor": "fish_1",
+      "action": "attach",
+      "params": {
+        "to": "net",
+        "slot": "center",
+        "offset": [0.1, 0, 0]
+      }
+    },
+    {
+      "t": 19,
+      "dur": 1,
+      "actor": "fish_3",
+      "action": "attach",
+      "params": {
+        "to": "net",
+        "slot": "center",
+        "offset": [-0.1, 0, 0]
+      }
+    },
+    {
+      "t": 20,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "desk_1", "offset": [0, 0, 0]},
+        "facing": -90,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 22,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Всички са в мрежата!"
+      }
+    },
+    {
+      "t": 23,
+      "dur": 2,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    }
+  ]
+}

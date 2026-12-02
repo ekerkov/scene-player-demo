@@ -1,0 +1,242 @@
+{
+  "title": "Часовникът обърна времето",
+  "duration": 25,
+  "setting": "classroom",
+  "lang_note": "Understood: clock runs backwards, children shrink to baby size.",
+  "unsupported": [
+    "clock running backwards implies time reversal, approximated by spinning hands backwards and children shrinking",
+    "children becoming babies in appearance, approximated by scaling and variant change"
+  ],
+  "assets": [
+    {
+      "id": "clock_1",
+      "source": "library",
+      "ref": "clock"
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_3",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "teacher_1",
+      "source": "library",
+      "ref": "teacher"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "clock_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "board",
+          "offset": [0, 1.5, -0.1]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_1",
+          "offset": [0, 0, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [0, 0, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_3",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_3",
+          "offset": [0, 0, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "teacher_desk",
+          "offset": [0, 0, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 3,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 10,
+      "actor": "clock_1",
+      "action": "spin",
+      "params": {
+        "target": "hand_hour",
+        "axis": "z",
+        "deg_per_sec": -30
+      }
+    },
+    {
+      "t": 3,
+      "dur": 10,
+      "actor": "clock_1",
+      "action": "spin",
+      "params": {
+        "target": "hand_minute",
+        "axis": "z",
+        "deg_per_sec": -360
+      }
+    },
+    {
+      "t": 5,
+      "dur": 5,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.5
+      }
+    },
+    {
+      "t": 5,
+      "dur": 5,
+      "actor": "child_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 6,
+      "dur": 5,
+      "actor": "child_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.5
+      }
+    },
+    {
+      "t": 6,
+      "dur": 5,
+      "actor": "child_2",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 5,
+      "actor": "child_3",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.5
+      }
+    },
+    {
+      "t": 7,
+      "dur": 5,
+      "actor": "child_3",
+      "action": "set_prop",
+      "params": {
+        "prop": "variant",
+        "value": "baby"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 5,
+      "actor": "teacher_1",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.7
+      }
+    },
+    {
+      "t": 10,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Мамо!"
+      }
+    },
+    {
+      "t": 12,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Къде съм?"
+      }
+    },
+    {
+      "t": 15,
+      "dur": 3,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 18,
+      "dur": 7,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    }
+  ]
+}

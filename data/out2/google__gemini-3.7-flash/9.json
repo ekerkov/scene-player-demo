@@ -1,0 +1,387 @@
+{
+  "title": "Динозавър в коридора",
+  "duration": 14,
+  "setting": "corridor",
+  "lang_note": "A dinosaur enters the school corridor; children flee except for one boy who offers it an apple, making it friendly.",
+  "unsupported": [
+    "Wall physically breaking into pieces (approximated by smoke particles as dinosaur enters)",
+    "Feeding/eating interaction (approximated by attaching apple to dinosaur's mouth)"
+  ],
+  "assets": [
+    {
+      "id": "child_boy",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "dinosaur",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [1.2, 1.8, 1.0],
+          "pos": [0, 1.4, 0],
+          "rot": [20, 0, 0],
+          "color": "#3b7a32"
+        },
+        {
+          "id": "head",
+          "shape": "box",
+          "size": [0.8, 0.7, 1.1],
+          "pos": [0, 2.3, 0.6],
+          "color": "#48933d",
+          "parent": "body"
+        },
+        {
+          "id": "jaw",
+          "shape": "box",
+          "size": [0.7, 0.3, 0.9],
+          "pos": [0, 2.0, 0.6],
+          "color": "#33692b",
+          "parent": "body"
+        },
+        {
+          "id": "eye_left",
+          "shape": "sphere",
+          "size": [0.15, 0.15, 0.15],
+          "pos": [-0.35, 2.45, 0.7],
+          "color": "#ffff00",
+          "parent": "head"
+        },
+        {
+          "id": "eye_right",
+          "shape": "sphere",
+          "size": [0.15, 0.15, 0.15],
+          "pos": [0.35, 2.45, 0.7],
+          "color": "#ffff00",
+          "parent": "head"
+        },
+        {
+          "id": "leg_left",
+          "shape": "cylinder",
+          "size": [0.4, 1.2, 0.4],
+          "pos": [-0.45, 0.6, 0],
+          "color": "#2e5f27"
+        },
+        {
+          "id": "leg_right",
+          "shape": "cylinder",
+          "size": [0.4, 1.2, 0.4],
+          "pos": [0.45, 0.6, 0],
+          "color": "#2e5f27"
+        },
+        {
+          "id": "tail",
+          "shape": "cone",
+          "size": [0.6, 1.8, 0.6],
+          "pos": [0, 1.2, -1.1],
+          "rot": [-70, 0, 0],
+          "color": "#3b7a32",
+          "parent": "body"
+        },
+        {
+          "id": "arm_left",
+          "shape": "capsule",
+          "size": [0.2, 0.5, 0.2],
+          "pos": [-0.5, 1.6, 0.4],
+          "rot": [45, -20, 0],
+          "color": "#48933d",
+          "parent": "body"
+        },
+        {
+          "id": "arm_right",
+          "shape": "capsule",
+          "size": [0.2, 0.5, 0.2],
+          "pos": [0.5, 1.6, 0.4],
+          "rot": [45, 20, 0],
+          "color": "#48933d",
+          "parent": "body"
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "fruit",
+          "shape": "sphere",
+          "size": [0.18, 0.18, 0.18],
+          "pos": [0, 0.09, 0],
+          "color": "#dd2222"
+        },
+        {
+          "id": "stem",
+          "shape": "cylinder",
+          "size": [0.02, 0.06, 0.02],
+          "pos": [0, 0.2, 0],
+          "color": "#4a2e12",
+          "parent": "fruit"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_boy",
+      "action": "place",
+      "params": {
+        "at": "floor_center",
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "floor_center",
+          "offset": [-1.2, 0, -0.5]
+        },
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "floor_center",
+          "offset": [1.2, 0, -0.5]
+        },
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "child_boy",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 0,
+      "actor": "dinosaur",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "door",
+          "offset": [0, 0, 1.5]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 1,
+      "dur": 1.5,
+      "actor": "dinosaur",
+      "action": "emit_particles",
+      "params": {
+        "type": "smoke",
+        "rate": 20
+      }
+    },
+    {
+      "t": 1.2,
+      "dur": 2.5,
+      "actor": "dinosaur",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "floor_center",
+          "offset": [0, 0, -2.5]
+        },
+        "gait": "walk",
+        "facing": {
+          "look_at": "child_boy"
+        }
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 2.5,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": "corridor_end",
+        "gait": "run"
+      }
+    },
+    {
+      "t": 2.5,
+      "dur": 3,
+      "actor": "child_2",
+      "action": "move_to",
+      "params": {
+        "to": "corridor_end",
+        "gait": "run"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 0,
+      "actor": "apple",
+      "action": "spawn",
+      "params": {
+        "at": "floor_center"
+      }
+    },
+    {
+      "t": 3,
+      "dur": 0,
+      "actor": "apple",
+      "action": "attach",
+      "params": {
+        "to": "child_boy",
+        "slot": "hand_right"
+      }
+    },
+    {
+      "t": 3.5,
+      "dur": 2.5,
+      "actor": "child_boy",
+      "action": "say",
+      "params": {
+        "text_bg": "Не се бой, динозавърче! Искаш ли ябълка?"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 3,
+      "actor": "child_boy",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "child_boy"
+      }
+    },
+    {
+      "t": 6,
+      "dur": 2,
+      "actor": "child_boy",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "floor_center",
+          "offset": [0, 0, -1.2]
+        },
+        "gait": "walk",
+        "facing": {
+          "look_at": "dinosaur"
+        }
+      }
+    },
+    {
+      "t": 8,
+      "dur": 0,
+      "actor": "apple",
+      "action": "detach",
+      "params": {}
+    },
+    {
+      "t": 8,
+      "dur": 0,
+      "actor": "apple",
+      "action": "attach",
+      "params": {
+        "to": "dinosaur",
+        "slot": "mouth"
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 2,
+      "actor": "dinosaur",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    },
+    {
+      "t": 9,
+      "dur": 1.5,
+      "actor": "apple",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.01
+      }
+    },
+    {
+      "t": 9.5,
+      "dur": 2.5,
+      "actor": "dinosaur",
+      "action": "say",
+      "params": {
+        "text_bg": "Ммм, вкусна ябълка! Вече сме приятели!"
+      }
+    },
+    {
+      "t": 10,
+      "dur": 2,
+      "actor": "child_boy",
+      "action": "play_anim",
+      "params": {
+        "name": "wave"
+      }
+    },
+    {
+      "t": 10.5,
+      "dur": 3,
+      "actor": "dinosaur",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 11,
+      "dur": 2,
+      "actor": "dinosaur",
+      "action": "play_anim",
+      "params": {
+        "name": "wave"
+      }
+    }
+  ]
+}

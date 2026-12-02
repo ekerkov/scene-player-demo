@@ -1,0 +1,94 @@
+{
+  "title": "Бип и вълшебната дъска",
+  "duration": 20,
+  "setting": "classroom",
+  "lang_note": "I understood: robot Bip wipes the whiteboard, the board comes alive and draws colourful flowers by itself, and Bip is left puzzled and surprised.",
+  "unsupported": [
+    "robot wiping the whiteboard with a cloth (approximated with the robot's wave animation and sparkle particles in front of the board)",
+    "the whiteboard literally coming alive (approximated by a wobbling rotation of the board plus sparkles)",
+    "flowers being drawn stroke by stroke on the board by an invisible hand (approximated by flowers appearing and growing in size)",
+    "the robot's puzzled facial expression (approximated by a jump, a step back and surprised lines)"
+  ],
+  "assets": [
+    {
+      "id": "robot_bip",
+      "source": "library",
+      "ref": "robot",
+      "variant": "small"
+    },
+    {
+      "id": "board_1",
+      "source": "library",
+      "ref": "whiteboard"
+    },
+    {
+      "id": "flower_1",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "stem", "shape": "cylinder", "size": [0.05, 0.4, 0.05], "pos": [0, 0.2, 0], "color": "#3aa03a"},
+        {"id": "leaf", "shape": "sphere", "size": [0.16, 0.05, 0.08], "pos": [0.1, 0.2, 0], "color": "#3aa03a"},
+        {"id": "core", "shape": "sphere", "size": [0.1, 0.1, 0.1], "pos": [0, 0.44, 0], "color": "#ffd93b"},
+        {"id": "petal_1", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0.1, 0.44, 0], "color": "#ff77aa"},
+        {"id": "petal_2", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [-0.1, 0.44, 0], "color": "#ff77aa"},
+        {"id": "petal_3", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0, 0.54, 0], "color": "#ff77aa"},
+        {"id": "petal_4", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0, 0.34, 0], "color": "#ff77aa"}
+      ]
+    },
+    {
+      "id": "flower_2",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "stem", "shape": "cylinder", "size": [0.05, 0.45, 0.05], "pos": [0, 0.22, 0], "color": "#2f8f3a"},
+        {"id": "leaf", "shape": "sphere", "size": [0.15, 0.05, 0.08], "pos": [-0.09, 0.24, 0], "color": "#2f8f3a"},
+        {"id": "core", "shape": "sphere", "size": [0.1, 0.1, 0.1], "pos": [0, 0.48, 0], "color": "#ff8c2b"},
+        {"id": "petal_1", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0.1, 0.48, 0], "color": "#ffe14d"},
+        {"id": "petal_2", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [-0.1, 0.48, 0], "color": "#ffe14d"},
+        {"id": "petal_3", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0, 0.58, 0], "color": "#ffe14d"},
+        {"id": "petal_4", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0, 0.38, 0], "color": "#ffe14d"}
+      ]
+    },
+    {
+      "id": "flower_3",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "stem", "shape": "cylinder", "size": [0.05, 0.42, 0.05], "pos": [0, 0.21, 0], "color": "#3aa03a"},
+        {"id": "leaf", "shape": "sphere", "size": [0.15, 0.05, 0.08], "pos": [0.09, 0.22, 0], "color": "#3aa03a"},
+        {"id": "core", "shape": "sphere", "size": [0.1, 0.1, 0.1], "pos": [0, 0.45, 0], "color": "#ffd93b"},
+        {"id": "petal_1", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0.1, 0.45, 0], "color": "#7fb8ff"},
+        {"id": "petal_2", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [-0.1, 0.45, 0], "color": "#7fb8ff"},
+        {"id": "petal_3", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0, 0.55, 0], "color": "#7fb8ff"},
+        {"id": "petal_4", "shape": "sphere", "size": [0.12, 0.12, 0.12], "pos": [0, 0.35, 0], "color": "#7fb8ff"}
+      ]
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 0.3, "actor": "robot_bip", "action": "camera", "params": {"shot": "wide"}},
+    {"t": 0, "dur": 0, "actor": "board_1", "action": "place", "params": {"at": {"anchor": "board"}}},
+    {"t": 0, "dur": 0, "actor": "robot_bip", "action": "place", "params": {"at": {"anchor": "board", "offset": [0, 0, -1.2]}, "facing": 0}},
+    {"t": 1, "dur": 3, "actor": "robot_bip", "action": "play_anim", "params": {"name": "wave", "loop": true}},
+    {"t": 4, "dur": 0.5, "actor": "robot_bip", "action": "play_anim", "params": {"name": "stand"}},
+    {"t": 5, "dur": 0.35, "actor": "board_1", "action": "rotate", "params": {"axis": "y", "degrees": 6}},
+    {"t": 5.4, "dur": 0.6, "actor": "board_1", "action": "rotate", "params": {"axis": "y", "degrees": -12}},
+    {"t": 6, "dur": 0.6, "actor": "board_1", "action": "rotate", "params": {"axis": "y", "degrees": 6}},
+    {"t": 6, "dur": 0.5, "actor": "robot_bip", "action": "camera", "params": {"shot": "close", "target": "board_1"}},
+    {"t": 6, "dur": 11, "actor": "board_1", "action": "emit_particles", "params": {"type": "sparkles", "rate": 25, "from": {"anchor": "board"}}},
+    {"t": 7.5, "dur": 0, "actor": "flower_1", "action": "spawn", "params": {"at": {"anchor": "board", "offset": [-0.6, -0.28, 0.12]}}},
+    {"t": 7.5, "dur": 0, "actor": "flower_1", "action": "set_prop", "params": {"prop": "scale", "value": 0.05}},
+    {"t": 7.6, "dur": 1.2, "actor": "flower_1", "action": "set_prop", "params": {"prop": "scale", "value": 1}},
+    {"t": 8.4, "dur": 0, "actor": "flower_2", "action": "spawn", "params": {"at": {"anchor": "board", "offset": [0, -0.18, 0.12]}}},
+    {"t": 8.4, "dur": 0, "actor": "flower_2", "action": "set_prop", "params": {"prop": "scale", "value": 0.05}},
+    {"t": 8.5, "dur": 1.2, "actor": "flower_2", "action": "set_prop", "params": {"prop": "scale", "value": 1}},
+    {"t": 9.3, "dur": 0, "actor": "flower_3", "action": "spawn", "params": {"at": {"anchor": "board", "offset": [0.6, -0.3, 0.12]}}},
+    {"t": 9.3, "dur": 0, "actor": "flower_3", "action": "set_prop", "params": {"prop": "scale", "value": 0.05}},
+    {"t": 9.4, "dur": 1.2, "actor": "flower_3", "action": "set_prop", "params": {"prop": "scale", "value": 1}},
+    {"t": 10.4, "dur": 1.4, "actor": "robot_bip", "action": "play_anim", "params": {"name": "jump"}},
+    {"t": 11.5, "dur": 1.5, "actor": "robot_bip", "action": "move_to", "params": {"to": {"anchor": "board", "offset": [0, 0, -2.3]}, "facing": 0, "gait": "walk"}},
+    {"t": 12.5, "dur": 0.5, "actor": "robot_bip", "action": "camera", "params": {"shot": "close", "target": "robot_bip"}},
+    {"t": 13, "dur": 2.5, "actor": "robot_bip", "action": "say", "params": {"text_bg": "Ооо! Дъската сама рисува цветя!"}},
+    {"t": 15.5, "dur": 2.5, "actor": "robot_bip", "action": "say", "params": {"text_bg": "Бип се чуди как става това... но му харесва!"}},
+    {"t": 18, "dur": 0.5, "actor": "robot_bip", "action": "camera", "params": {"shot": "wide"}}
+  ]
+}

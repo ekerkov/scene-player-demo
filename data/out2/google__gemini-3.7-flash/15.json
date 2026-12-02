@@ -1,0 +1,70 @@
+{
+  "title": "Дете сяда на чина",
+  "duration": 8,
+  "setting": "classroom",
+  "lang_note": "A child enters the classroom and sits down at a desk.",
+  "unsupported": [],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": "door",
+        "facing": {
+          "look_at": "desk_1"
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 3.5,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "desk_1",
+          "offset": [0, 0, 0.4]
+        },
+        "facing": 0,
+        "gait": "walk"
+      }
+    },
+    {
+      "t": 4.0,
+      "dur": 1.5,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "sit"
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 2.0,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Готов съм за часа!"
+      }
+    }
+  ]
+}

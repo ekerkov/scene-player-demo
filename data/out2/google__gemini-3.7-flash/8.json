@@ -1,0 +1,314 @@
+{
+  "title": "Снежен човек в класната стая",
+  "duration": 18,
+  "setting": "classroom",
+  "lang_note": "Understood as a snowstorm blowing snow inside through the window, two children building a snowman in class, and the snowman magically coming alive and waving.",
+  "unsupported": [
+    "accumulating snow layer on the classroom floor",
+    "physically rolling and assembling snowballs piece by piece (approximated by spawning and scaling up the snowman while children interact)",
+    "snowman magical awakening effect"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "snowman",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "snow_base",
+          "shape": "sphere",
+          "size": [0.8, 0.8, 0.8],
+          "pos": [0, 0.4, 0],
+          "color": "#ffffff"
+        },
+        {
+          "id": "snow_middle",
+          "shape": "sphere",
+          "size": [0.6, 0.6, 0.6],
+          "pos": [0, 0.95, 0],
+          "color": "#ffffff"
+        },
+        {
+          "id": "snow_head",
+          "shape": "sphere",
+          "size": [0.45, 0.45, 0.45],
+          "pos": [0, 1.35, 0],
+          "color": "#ffffff"
+        },
+        {
+          "id": "carrot_nose",
+          "shape": "cone",
+          "size": [0.08, 0.2, 0.08],
+          "pos": [0, 1.35, 0.25],
+          "rot": [90, 0, 0],
+          "color": "#ff6600"
+        },
+        {
+          "id": "eye_l",
+          "shape": "sphere",
+          "size": [0.04, 0.04, 0.04],
+          "pos": [-0.08, 1.42, 0.2],
+          "color": "#222222"
+        },
+        {
+          "id": "eye_r",
+          "shape": "sphere",
+          "size": [0.04, 0.04, 0.04],
+          "pos": [0.08, 1.42, 0.2],
+          "color": "#222222"
+        },
+        {
+          "id": "hat_brim",
+          "shape": "cylinder",
+          "size": [0.4, 0.04, 0.4],
+          "pos": [0, 1.58, 0],
+          "color": "#333333"
+        },
+        {
+          "id": "hat_top",
+          "shape": "cylinder",
+          "size": [0.25, 0.3, 0.25],
+          "pos": [0, 1.73, 0],
+          "color": "#333333"
+        },
+        {
+          "id": "arm_l",
+          "shape": "capsule",
+          "size": [0.06, 0.4, 0.06],
+          "pos": [-0.4, 1.0, 0],
+          "rot": [0, 0, 45],
+          "color": "#5c3a21"
+        },
+        {
+          "id": "arm_r",
+          "shape": "capsule",
+          "size": [0.06, 0.4, 0.06],
+          "pos": [0.4, 1.0, 0],
+          "rot": [0, 0, -45],
+          "color": "#5c3a21"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": "desk_1",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": "desk_2",
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 18,
+      "actor": "child_1",
+      "action": "emit_particles",
+      "params": {
+        "type": "snow",
+        "rate": 30,
+        "from": "window"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Снежна буря! Снегът влиза през прозореца!"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "carpet",
+          "offset": [-0.8, 0, 0]
+        },
+        "gait": "run"
+      }
+    },
+    {
+      "t": 2.5,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "carpet",
+          "offset": [0.8, 0, 0]
+        },
+        "gait": "run"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Хайде да направим снежен човек тук!"
+      }
+    },
+    {
+      "t": 5,
+      "dur": 0,
+      "actor": "snowman",
+      "action": "spawn",
+      "params": {
+        "at": "carpet",
+        "facing": 180
+      }
+    },
+    {
+      "t": 5,
+      "dur": 0,
+      "actor": "snowman",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 0.2
+      }
+    },
+    {
+      "t": 5,
+      "dur": 3,
+      "actor": "snowman",
+      "action": "set_prop",
+      "params": {
+        "prop": "scale",
+        "value": 1
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 2.5,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "clap"
+      }
+    },
+    {
+      "t": 6,
+      "dur": 2.5,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "snowman"
+      }
+    },
+    {
+      "t": 9,
+      "dur": 3,
+      "actor": "snowman",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 15
+      }
+    },
+    {
+      "t": 9.5,
+      "dur": 2.5,
+      "actor": "snowman",
+      "action": "say",
+      "params": {
+        "text_bg": "Здравейте, деца!"
+      }
+    },
+    {
+      "t": 10,
+      "dur": 3,
+      "actor": "snowman",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": true
+      }
+    },
+    {
+      "t": 12,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 12.5,
+      "dur": 2.5,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Ура, той оживя!"
+      }
+    },
+    {
+      "t": 13,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "wave",
+        "loop": true
+      }
+    },
+    {
+      "t": 13,
+      "dur": 3,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh",
+        "loop": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "title": "Драконът става дете",
+  "duration": 28,
+  "setting": "roof",
+  "lang_note": "Child wants a dragon that lands, breathes fire, transforms into a child, and sits dangling legs on the roof eave.",
+  "unsupported": [
+    "fire breath effect approximated by particle emitter",
+    "dangling legs approximated by swing_legs animation"
+  ],
+  "assets": [
+    {
+      "id": "dragon",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {"id": "body", "shape": "capsule", "size": [1.8, 0.8, 0.8], "pos": [0, 0.9, 0], "color": "#2a5c44"},
+        {"id": "head", "shape": "sphere", "size": [0.6, 0.6, 0.6], "pos": [0.9, 1.1, 0], "color": "#2a5c44"},
+        {"id": "neck", "shape": "cylinder", "size": [0.3, 0.5, 0.3], "pos": [0.5, 1.1, 0], "color": "#2a5c44"},
+        {"id": "wing_l", "shape": "plane", "size": [1.5, 1.5, 0], "pos": [-0.2, 1.0, -0.6], "rot": [0, 0, 30], "color": "#1a3a2a"},
+        {"id": "wing_r", "shape": "plane", "size": [1.5, 1.5, 0], "pos": [-0.2, 1.0, 0.6], "rot": [0, 0, -30], "color": "#1a3a2a"},
+        {"id": "tail", "shape": "cone", "size": [0.3, 1.2, 0.3], "pos": [-1.0, 0.8, 0], "rot": [0, 0, -20], "color": "#2a5c44"},
+        {"id": "leg_fl", "shape": "cylinder", "size": [0.2, 0.6, 0.2], "pos": [0.3, 0.3, -0.3], "color": "#2a5c44"},
+        {"id": "leg_fr", "shape": "cylinder", "size": [0.2, 0.6, 0.2], "pos": [0.3, 0.3, 0.3], "color": "#2a5c44"},
+        {"id": "leg_bl", "shape": "cylinder", "size": [0.2, 0.6, 0.2], "pos": [-0.5, 0.3, -0.3], "color": "#2a5c44"},
+        {"id": "leg_br", "shape": "cylinder", "size": [0.2, 0.6, 0.2], "pos": [-0.5, 0.3, 0.3], "color": "#2a5c44"}
+      ],
+      "joints": [
+        {"id": "wing_l_joint", "part": "wing_l", "pivot": [-0.2, 1.0, -0.6], "axis": "y"},
+        {"id": "wing_r_joint", "part": "wing_r", "pivot": [-0.2, 1.0, 0.6], "axis": "y"},
+        {"id": "neck_joint", "part": "neck", "pivot": [0.3, 1.1, 0], "axis": "x"}
+      ]
+    },
+    {
+      "id": "child_dragon",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "fire_emitter",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {"id": "emitter", "shape": "sphere", "size": [0.1, 0.1, 0.1], "pos": [0, 0, 0], "color": "#ff0000"}
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "camera_1",
+      "action": "camera",
+      "params": {"shot": "wide", "target": "dragon"}
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "dragon",
+      "action": "spawn",
+      "params": {"at": {"anchor": "sky_above_school", "offset": [0, 20, 0]}, "facing": 180}
+    },
+    {
+      "t": 0,
+      "dur": 5,
+      "actor": "dragon",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {"anchor": "sky_above_school", "offset": [0, 20, 0]},
+          {"anchor": "roof_eave", "offset": [0, 5, 0]},
+          {"anchor": "roof_eave", "offset": [0, 2, 0]}
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "dragon",
+      "action": "play_anim",
+      "params": {"name": "land", "loop": false}
+    },
+    {
+      "t": 7,
+      "dur": 0,
+      "actor": "fire_emitter",
+      "action": "spawn",
+      "params": {"at": {"anchor": "roof_eave", "offset": [1, 1.5, 0]}}
+    },
+    {
+      "t": 7,
+      "dur": 1,
+      "actor": "fire_emitter",
+      "action": "emit_particles",
+      "params": {"type": "fire", "rate": 50}
+    },
+    {
+      "t": 8,
+      "dur": 0,
+      "actor": "fire_emitter",
+      "action": "despawn",
+      "params": {}
+    },
+    {
+      "t": 8,
+      "dur": 2,
+      "actor": "dragon",
+      "action": "transform_into",
+      "params": {"to": "child_dragon"}
+    },
+    {
+      "t": 10,
+      "dur": 0,
+      "actor": "child_dragon",
+      "action": "place",
+      "params": {"at": {"anchor": "roof_eave", "offset": [0, 0, 0]}, "facing": 90}
+    },
+    {
+      "t": 10,
+      "dur": 1,
+      "actor": "child_dragon",
+      "action": "play_anim",
+      "params": {"name": "sit", "loop": false}
+    },
+    {
+      "t": 11,
+      "dur": 15,
+      "actor": "child_dragon",
+      "action": "play_anim",
+      "params": {"name": "swing_legs", "loop": true}
+    },
+    {
+      "t": 11,
+      "dur": 0,
+      "actor": "child_dragon",
+      "action": "say",
+      "params": {"text_bg": "Хей, колко е хубаво тук горе!"}
+    },
+    {
+      "t": 20,
+      "dur": 0,
+      "actor": "camera_1",
+      "action": "camera",
+      "params": {"shot": "close", "target": "child_dragon"}
+    }
+  ]
+}

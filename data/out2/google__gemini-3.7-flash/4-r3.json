@@ -1,0 +1,349 @@
+{
+  "title": "Наводнение и сърф в класната стая",
+  "duration": 18,
+  "setting": "classroom",
+  "lang_note": "A flood fills the classroom to desk level, and two children ride floating boards across the room laughing.",
+  "unsupported": [
+    "buoyancy physics for floating objects on rising water; approximated by lifting actors together with water level and attaching boards to feet"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "board_1",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "plank_body",
+          "shape": "box",
+          "size": [0.6, 0.08, 1.4],
+          "pos": [0, 0.04, 0],
+          "color": "#ffaa33"
+        }
+      ]
+    },
+    {
+      "id": "board_2",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "plank_body",
+          "shape": "box",
+          "size": [0.6, 0.08, 1.4],
+          "pos": [0, 0.04, 0],
+          "color": "#33cc88"
+        }
+      ]
+    },
+    {
+      "id": "water_flood",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "water_box",
+          "shape": "box",
+          "size": [14, 0.1, 14],
+          "pos": [0, 0.05, 0],
+          "color": "#29b6f6"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "floor_center",
+          "offset": [-1, 0, -0.5]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "floor_center",
+          "offset": [1, 0, -0.5]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "board_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "floor_center",
+          "offset": [-1, 0, -0.5]
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "board_2",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "floor_center",
+          "offset": [1, 0, -0.5]
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "water_flood",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "floor_center",
+          "offset": [0, 0, 0]
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 7,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 2.5,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Олеле, класната се пълни с вода!"
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 5.5,
+      "actor": "water_flood",
+      "action": "water_level",
+      "params": {
+        "from": 0,
+        "height": 0.75
+      }
+    },
+    {
+      "t": 1,
+      "dur": 5.5,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "floor_center",
+          "offset": [-1, 0.75, -0.5]
+        }
+      }
+    },
+    {
+      "t": 1,
+      "dur": 5.5,
+      "actor": "child_2",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "floor_center",
+          "offset": [1, 0.75, -0.5]
+        }
+      }
+    },
+    {
+      "t": 1,
+      "dur": 5.5,
+      "actor": "board_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "floor_center",
+          "offset": [-1, 0.75, -0.5]
+        }
+      }
+    },
+    {
+      "t": 1,
+      "dur": 5.5,
+      "actor": "board_2",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "floor_center",
+          "offset": [1, 0.75, -0.5]
+        }
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 0,
+      "actor": "board_1",
+      "action": "attach",
+      "params": {
+        "to": "child_1",
+        "slot": "feet"
+      }
+    },
+    {
+      "t": 6.5,
+      "dur": 0,
+      "actor": "board_2",
+      "action": "attach",
+      "params": {
+        "to": "child_2",
+        "slot": "feet"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 11,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 2.5,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Супер! Взимай дъската, сърфираме!"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 2.5,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    },
+    {
+      "t": 9.5,
+      "dur": 4,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "teacher_desk",
+          "offset": [-0.5, 0.75, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 9.5,
+      "dur": 4,
+      "actor": "child_2",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "window",
+          "offset": [0, 0.75, -0.5]
+        },
+        "facing": 90
+      }
+    },
+    {
+      "t": 10,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Плуваме до учителското бюро!"
+      }
+    },
+    {
+      "t": 10,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    },
+    {
+      "t": 13.5,
+      "dur": 4,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "desk_2",
+          "offset": [0, 0.75, 0]
+        },
+        "facing": 180
+      }
+    },
+    {
+      "t": 13.5,
+      "dur": 4,
+      "actor": "child_2",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "desk_3",
+          "offset": [0, 0.75, 0]
+        },
+        "facing": 180
+      }
+    },
+    {
+      "t": 14,
+      "dur": 3.5,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    },
+    {
+      "t": 14.5,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "wave"
+      }
+    }
+  ]
+}

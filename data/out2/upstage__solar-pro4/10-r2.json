@@ -1,0 +1,60 @@
+{
+  "title": "Часовникът тича назад и децата стават бебета",
+  "duration": 20,
+  "setting": "classroom",
+  "lang_note": "Understood: the wall clock starts running backwards and all children in the class shrink down to baby size.",
+  "unsupported": [
+    "approximated 'clock runs backwards' by animating clock hands backward with spin",
+    "mock wall clock via a new static asset since library has no wall-clock element"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "teacher_1",
+      "source": "library",
+      "ref": "teacher",
+      "variant": "normal"
+    },
+    {
+      "id": "wall_clock",
+      "source": "new",
+      "parts": [
+        {"id": "case", "shape": "box", "size": [0.5, 0.5, 0.12], "pos": [0, 0.25, 0], "color": "#3a3a3a"},
+        {"id": "face", "shape": "circle", "size": [0.34, 0.34, 0.02], "pos": [0, 0.25, 0.07], "color": "#fffff0"},
+        {"id": "hand_hour", "shape": "box", "size": [0.02, 0.12, 0.02], "pos": [0, 0.25, 0.08], "color": "#111111"},
+        {"id": "hand_minute", "shape": "box", "size": [0.015, 0.18, 0.015], "pos": [0, 0.25, 0.08], "color": "#111111"}
+      ],
+      "joints": [
+        {"id": "joint_hour", "part": "hand_hour", "pivot": [0, 0.25, 0.08], "axis": "z"},
+        {"id": "joint_minute", "part": "hand_minute", "pivot": [0, 0.25, 0.08], "axis": "z"}
+      ],
+      "rig": "static"
+    }
+  ],
+  "timeline": [
+    {"t": 0, "dur": 0, "actor": "wall_clock", "action": "place", "params": {"at": "wall_clock", "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "child_1", "action": "place", "params": {"at": "desk_1", "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "child_2", "action": "place", "params": {"at": "desk_2", "facing": 0}},
+    {"t": 0, "dur": 0, "actor": "teacher_1", "action": "place", "params": {"at": "teacher_desk", "facing": 0}},
+    {"t": 0, "dur": 3, "actor": "camera_1", "action": "camera", "params": {"shot": "wide"}},
+    {"t": 3, "dur": 6, "actor": "wall_clock", "action": "spin", "params": {"target": "joint_hour", "axis": "z", "deg_per_sec": -120}},
+    {"t": 3, "dur": 6, "actor": "wall_clock", "action": "spin", "params": {"target": "joint_minute", "axis": "z", "deg_per_sec": -360}},
+    {"t": 9, "dur": 2, "actor": "child_1", "action": "set_prop", "params": {"prop": "scale", "value": 0.5}},
+    {"t": 9, "dur": 2, "actor": "child_2", "action": "set_prop", "params": {"prop": "scale", "value": 0.5}},
+    {"t": 9, "dur": 2, "actor": "child_1", "action": "set_prop", "params": {"prop": "variant", "value": "baby"}},
+    {"t": 9, "dur": 2, "actor": "child_2", "action": "set_prop", "params": {"prop": "variant", "value": "baby"}},
+    {"t": 11, "dur": 3, "actor": "camera_1", "action": "camera", "params": {"shot": "close", "target": "child_1"}},
+    {"t": 14, "dur": 4, "actor": "child_1", "action": "say", "params": {"text_bg": "Стопа, часовникът тича назад!"}}
+  ]
+}

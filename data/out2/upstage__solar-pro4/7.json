@@ -1,0 +1,83 @@
+{
+  "title": "Таен люк под килима",
+  "duration": 24,
+  "setting": "classroom",
+  "lang_note": "Under the classroom carpet two friends find a hidden hatch, climb down a rope, and find a glowing golden treasure inside.",
+  "unsupported": [
+    "Reveal mechanism of the hidden hatch approximated by lifting the carpet (the carpet is a carried prop, not a hinged floor panel).",
+    "The golden glow is shown by a light + sparkle particles on the treasure, not a true emissive surface material."
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child",
+      "variant": "normal"
+    },
+    {
+      "id": "carpet",
+      "source": "new",
+      "parts": [
+        { "id": "carpet_top", "shape": "box", "size": [2.4, 0.02, 1.4], "pos": [0, 0.01, 0], "color": "#8b4513" }
+      ],
+      "rig": "static"
+    },
+    {
+      "id": "hatch",
+      "source": "new",
+      "parts": [
+        { "id": "hatch_board", "shape": "box", "size": [0.5, 0.02, 0.5], "pos": [0, 0.01, 0], "color": "#5c3a1e" }
+      ],
+      "rig": "static"
+    },
+    {
+      "id": "rope",
+      "source": "new",
+      "parts": [
+        { "id": "rope_chain", "shape": "cylinder", "size": [0.015, 2.6, 0.015], "pos": [0, 1.3, 0], "color": "#3a2a1a" }
+      ],
+      "rig": "static"
+    },
+    {
+      "id": "treasure",
+      "source": "new",
+      "parts": [
+        { "id": "chest", "shape": "box", "size": [0.4, 0.2, 0.3], "pos": [0, 0.1, 0], "color": "#8b6914" },
+        { "id": "lid", "shape": "box", "size": [0.4, 0.04, 0.32], "pos": [0, 0.22, 0], "color": "#b8860b" }
+      ],
+      "rig": "static"
+    }
+  ],
+  "timeline": [
+    { "t": 0, "dur": 4, "actor": "child_1", "action": "play_anim", "params": { "name": "wave", "loop": false } },
+    { "t": 0, "dur": 4, "actor": "child_2", "action": "play_anim", "params": { "name": "wave", "loop": false } },
+    { "t": 2, "dur": 2, "actor": "camera", "action": "camera", "params": { "shot": "close", "target": "child_1" } },
+    { "t": 4, "dur": 2, "actor": "carpet", "action": "set_prop", "params": { "prop": "position", "value": { "anchor": "floor_center", "offset": [0, 0.35, 0] } } },
+    { "t": 4, "dur": 2, "actor": "hatch", "action": "set_prop", "params": { "prop": "visible", "value": true } },
+    { "t": 6, "dur": 3, "actor": "child_1", "action": "play_anim", "params": { "name": "laugh", "loop": false } },
+    { "t": 6, "dur": 3, "actor": "child_2", "action": "play_anim", "params": { "name": "laugh", "loop": false } },
+    { "t": 7, "dur": 1.5, "actor": "child_1", "action": "say", "params": { "text_bg": "О, виж тая дупка под килима!" } },
+    { "t": 8.5, "dur": 1, "actor": "child_2", "action": "say", "params": { "text_bg": "Спускаме се!" } },
+    { "t": 9.5, "dur": 1, "actor": "child_1", "action": "set_prop", "params": { "prop": "color", "value": "#e8c47a" } },
+    { "t": 9.5, "dur": 1, "actor": "child_2", "action": "set_prop", "params": { "prop": "color", "value": "#e8c47a" } },
+    { "t": 10.5, "dur": 2.5, "actor": "child_1", "action": "attach", "params": { "to": "child_2", "slot": "back", "offset": [0, 0, 0] } },
+    { "t": 10.5, "dur": 2.5, "actor": "child_1", "action": "play_anim", "params": { "name": "sit", "loop": false } },
+    { "t": 10.5, "dur": 2.5, "actor": "child_2", "action": "play_anim", "params": { "name": "sit", "loop": false } },
+    { "t": 11, "dur": 1, "actor": "rope", "action": "set_prop", "params": { "prop": "visible", "value": true } },
+    { "t": 13, "dur": 3, "actor": "child_1", "action": "move_to", "params": { "to": { "anchor": "floor_center", "offset": [0, 0.2, 0] }, "gait": "crawl", "facing": 180 } },
+    { "t": 13, "dur": 3, "actor": "child_2", "action": "move_to", "params": { "to": { "anchor": "floor_center", "offset": [0, 0.2, 0] }, "gait": "crawl", "facing": 180 } },
+    { "t": 16, "dur": 2, "actor": "treasure", "action": "set_prop", "params": { "prop": "visible", "value": true } },
+    { "t": 17, "dur": 2, "actor": "light_treasure", "action": "light", "params": { "color": "#ffd700", "intensity": 1.2 } },
+    { "t": 17, "dur": 3, "actor": "treasure", "action": "emit_particles", "params": { "type": "sparkles", "rate": 40, "from": { "anchor": "floor_center", "offset": [0, 0.25, 0] } } },
+    { "t": 19, "dur": 2, "actor": "camera", "action": "camera", "params": { "shot": "close", "target": "treasure" } },
+    { "t": 21, "dur": 3, "actor": "child_1", "action": "play_anim", "params": { "name": "laugh", "loop": false } },
+    { "t": 21, "dur": 3, "actor": "child_2", "action": "play_anim", "params": { "name": "laugh", "loop": false } },
+    { "t": 23, "dur": 1, "actor": "child_1", "action": "say", "params": { "text_bg": "Уау, това е впекено!" } }
+  ]
+}

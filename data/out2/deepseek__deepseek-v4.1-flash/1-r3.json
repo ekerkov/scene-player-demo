@@ -1,0 +1,51 @@
+{
+  "title": "Драконът над училището",
+  "duration": 20,
+  "setting": "roof",
+  "lang_note": "Understood: a dragon flies over the school, lands on the roof, breathes fire, then turns into a child who sits on the roof eave and swings its legs.",
+  "unsupported": [
+    "the fire breath is approximated with fire particles coming from the dragon's mouth, there is no real flame jet",
+    "the transformation into a child is a direct swap with sparkles, not a gradual morph"
+  ],
+  "assets": [
+    {
+      "id": "dragon",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {"id": "body", "shape": "capsule", "size": [0.9, 1.6, 0.9], "pos": [0, 0.95, 0], "rot": [90, 0, 0], "color": "#4a8c3f"},
+        {"id": "neck", "shape": "cylinder", "size": [0.45, 0.7, 0.45], "pos": [0, 1.35, 0.6], "rot": [30, 0, 0], "color": "#4a8c3f"},
+        {"id": "head", "shape": "sphere", "size": [0.75, 0.7, 0.75], "pos": [0, 1.55, 0.95], "color": "#4a8c3f"},
+        {"id": "snout", "shape": "box", "size": [0.42, 0.32, 0.5], "pos": [0, 1.45, 1.35], "color": "#5fa04f"},
+        {"id": "eye_left", "shape": "sphere", "size": [0.14, 0.14, 0.14], "pos": [-0.22, 1.7, 1.18], "color": "#ffdd33"},
+        {"id": "eye_right", "shape": "sphere", "size": [0.14, 0.14, 0.14], "pos": [0.22, 1.7, 1.18], "color": "#ffdd33"},
+        {"id": "tail", "shape": "cone", "size": [0.5, 1.6, 0.5], "pos": [0, 0.85, -1.4], "rot": [-90, 0, 0], "color": "#3f7a35"},
+        {"id": "wing_left", "shape": "box", "size": [1.7, 0.08, 0.9], "pos": [-1.15, 1.55, -0.1], "color": "#3f7a35"},
+        {"id": "wing_right", "shape": "box", "size": [1.7, 0.08, 0.9], "pos": [1.15, 1.55, -0.1], "color": "#3f7a35"},
+        {"id": "leg_left", "shape": "cylinder", "size": [0.3, 0.7, 0.3], "pos": [-0.35, 0.35, -0.35], "color": "#3f7a35"},
+        {"id": "leg_right", "shape": "cylinder", "size": [0.3, 0.7, 0.3], "pos": [0.35, 0.35, -0.35], "color": "#3f7a35"}
+      ],
+      "joints": [
+        {"id": "wing_left_joint", "part": "wing_left", "pivot": [-0.6, 0, 0], "axis": "z"},
+        {"id": "wing_right_joint", "part": "wing_right", "pivot": [0.6, 0, 0], "axis": "z"}
+      ]
+    },
+    {"id": "child_1", "source": "library", "ref": "child"}
+  ],
+  "timeline": [
+    {"t": 0, "dur": 0, "actor": "dragon", "action": "spawn", "params": {"at": {"anchor": "sky_above_school", "offset": [-9, 0, -3]}, "facing": {"look_at": "roof_eave"}}},
+    {"t": 0, "dur": 0, "actor": "dragon", "action": "camera", "params": {"shot": "wide"}},
+    {"t": 0.5, "dur": 4, "actor": "dragon", "action": "play_anim", "params": {"name": "flap", "loop": true}},
+    {"t": 0.5, "dur": 5, "actor": "dragon", "action": "fly_path", "params": {"path": [{"anchor": "sky_above_school", "offset": [-9, 0, -3]}, {"anchor": "sky_above_school", "offset": [0, 1, 0]}, {"anchor": "sky_above_school", "offset": [8, 0, 3]}, {"anchor": "roof_eave", "offset": [0, 3.5, -2]}]}},
+    {"t": 5.5, "dur": 1.5, "actor": "dragon", "action": "move_to", "params": {"to": "roof_eave", "facing": 0, "gait": "walk"}},
+    {"t": 5.5, "dur": 1.5, "actor": "dragon", "action": "play_anim", "params": {"name": "land", "loop": false}},
+    {"t": 7.2, "dur": 0, "actor": "dragon", "action": "camera", "params": {"shot": "close", "target": "dragon"}},
+    {"t": 7.5, "dur": 2, "actor": "dragon", "action": "emit_particles", "params": {"type": "fire", "rate": 40, "from": {"anchor": "roof_eave", "offset": [0, 1.6, 1.2]}}},
+    {"t": 9.7, "dur": 0.8, "actor": "dragon", "action": "emit_particles", "params": {"type": "sparkles", "rate": 30, "from": {"anchor": "roof_eave", "offset": [0, 1.2, 0]}}},
+    {"t": 10, "dur": 1.2, "actor": "dragon", "action": "transform_into", "params": {"to": "child_1"}},
+    {"t": 11.2, "dur": 1, "actor": "child_1", "action": "play_anim", "params": {"name": "sit", "loop": false}},
+    {"t": 12.2, "dur": 6, "actor": "child_1", "action": "play_anim", "params": {"name": "swing_legs", "loop": true}},
+    {"t": 12.5, "dur": 0, "actor": "child_1", "action": "camera", "params": {"shot": "close", "target": "child_1"}},
+    {"t": 13.5, "dur": 3, "actor": "child_1", "action": "say", "params": {"text_bg": "Бях дракон! Сега си клатя краката на стрехата."}}
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "title": "Супергерой спасява учителя",
+  "duration": 25,
+  "setting": "classroom",
+  "lang_note": "Child described a superhero with a red cape catching a falling globe before it hits the teacher, followed by applause.",
+  "unsupported": [
+    "superhero cape physics (approximated with a static red plane part)",
+    "globe breaking into pieces if it hit the teacher (not shown)",
+    "sound of applause"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child",
+      "variant": "tall"
+    },
+    {
+      "id": "teacher_1",
+      "source": "library",
+      "ref": "teacher"
+    },
+    {
+      "id": "globe",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "globe_sphere",
+          "shape": "sphere",
+          "size": [0.3, 0.3, 0.3],
+          "color": "#a0d0ff",
+          "pos": [0, 0, 0]
+        },
+        {
+          "id": "globe_stand",
+          "shape": "cylinder",
+          "size": [0.05, 0.1, 0.05],
+          "color": "#8b4513",
+          "pos": [0, -0.15, 0]
+        }
+      ]
+    },
+    {
+      "id": "superhero",
+      "source": "new",
+      "rig": "biped",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.3, 0.8, 0.3],
+          "color": "#0000ff",
+          "pos": [0, 0.8, 0]
+        },
+        {
+          "id": "head",
+          "shape": "sphere",
+          "size": [0.25, 0.25, 0.25],
+          "color": "#ffdbac",
+          "pos": [0, 1.2, 0]
+        },
+        {
+          "id": "cape",
+          "shape": "plane",
+          "size": [0.5, 0.8, 0],
+          "color": "#ff0000",
+          "pos": [0, 1.0, -0.15],
+          "rot": [0, 0, 20]
+        },
+        {
+          "id": "arm_left",
+          "shape": "capsule",
+          "size": [0.1, 0.4, 0.1],
+          "color": "#0000ff",
+          "pos": [-0.2, 1.0, 0]
+        },
+        {
+          "id": "arm_right",
+          "shape": "capsule",
+          "size": [0.1, 0.4, 0.1],
+          "color": "#0000ff",
+          "pos": [0.2, 1.0, 0]
+        },
+        {
+          "id": "leg_left",
+          "shape": "capsule",
+          "size": [0.12, 0.5, 0.12],
+          "color": "#0000ff",
+          "pos": [-0.1, 0.3, 0]
+        },
+        {
+          "id": "leg_right",
+          "shape": "capsule",
+          "size": [0.12, 0.5, 0.12],
+          "color": "#0000ff",
+          "pos": [0.1, 0.3, 0]
+        }
+      ],
+      "joints": [
+        {
+          "id": "shoulder_left",
+          "part": "arm_left",
+          "pivot": [-0.2, 1.0, 0],
+          "axis": "z"
+        },
+        {
+          "id": "shoulder_right",
+          "part": "arm_right",
+          "pivot": [0.2, 1.0, 0],
+          "axis": "z"
+        }
+      ]
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_3",
+      "source": "library",
+      "ref": "child"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "teacher_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "teacher_desk", "offset": [0, 0, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_1", "offset": [0, 0, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_2", "offset": [0, 0, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_3",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "desk_3", "offset": [0, 0, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "globe",
+      "action": "place",
+      "params": {
+        "at": {"anchor": "ceiling_light", "offset": [0, -0.5, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "superhero",
+      "action": "spawn",
+      "params": {
+        "at": {"anchor": "floor_center", "offset": [0, 0, 2]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 2,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 2,
+      "dur": 1,
+      "actor": "globe",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "teacher_desk", "offset": [0, 1.5, 0]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 3,
+      "dur": 1,
+      "actor": "superhero",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "teacher_desk", "offset": [0, 0, -1]},
+        "gait": "run"
+      }
+    },
+    {
+      "t": 4,
+      "dur": 0.5,
+      "actor": "superhero",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 0.1,
+      "actor": "superhero",
+      "action": "attach",
+      "params": {
+        "to": "globe",
+        "slot": "hand_right"
+      }
+    },
+    {
+      "t": 4.6,
+      "dur": 0.4,
+      "actor": "superhero",
+      "action": "move_to",
+      "params": {
+        "to": {"anchor": "floor_center", "offset": [0, 0, 1]},
+        "facing": 0
+      }
+    },
+    {
+      "t": 5,
+      "dur": 0.5,
+      "actor": "superhero",
+      "action": "play_anim",
+      "params": {
+        "name": "stand"
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 0.5,
+      "actor": "superhero",
+      "action": "say",
+      "params": {
+        "text_bg": "Успях!"
+      }
+    },
+    {
+      "t": 6,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": true
+      }
+    },
+    {
+      "t": 6,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": true
+      }
+    },
+    {
+      "t": 6,
+      "dur": 2,
+      "actor": "child_3",
+      "action": "play_anim",
+      "params": {
+        "name": "clap",
+        "loop": true
+      }
+    },
+    {
+      "t": 6,
+      "dur": 2,
+      "actor": "teacher_1",
+      "action": "play_anim",
+      "params": {
+        "name": "clap"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 1,
+      "actor": "camera_operator",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "superhero"
+      }
+    },
+    {
+      "t": 9,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Браво!"
+      }
+    }
+  ]
+}

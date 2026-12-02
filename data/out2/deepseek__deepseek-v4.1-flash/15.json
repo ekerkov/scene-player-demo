@@ -1,0 +1,19 @@
+{
+  "title": "Дете влиза в класа и сяда",
+  "duration": 8,
+  "setting": "classroom",
+  "lang_note": "The child describes a simple sequence: a child enters the classroom and sits down at a desk, which maps directly to walk-in plus sit.",
+  "unsupported": [],
+  "assets": [
+    {"id": "child_1", "source": "library", "ref": "child"}
+  ],
+  "timeline": [
+    {"t": 0, "dur": 0, "actor": "child_1", "action": "place", "params": {"at": "door", "facing": 0}},
+    {"t": 0, "dur": 8, "actor": "child_1", "action": "camera", "params": {"shot": "wide"}},
+    {"t": 0.5, "dur": 3.5, "actor": "child_1", "action": "move_to", "params": {"to": {"anchor": "desk_1", "offset": [0, 0, -0.45]}, "facing": 0, "gait": "walk"}},
+    {"t": 2, "dur": 5, "actor": "child_1", "action": "camera", "params": {"shot": "follow", "target": "child_1"}},
+    {"t": 4, "dur": 1, "actor": "child_1", "action": "play_anim", "params": {"name": "sit"}},
+    {"t": 5, "dur": 3, "actor": "child_1", "action": "camera", "params": {"shot": "close", "target": "child_1"}},
+    {"t": 5.5, "dur": 2, "actor": "child_1", "action": "say", "params": {"text_bg": "Ето ме, седнах си на чина!"}}
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "title": "Футбол с хартиена топка и падаща лампа",
+  "duration": 14,
+  "setting": "classroom",
+  "lang_note": "Two kids play football with a crumpled paper ball in the classroom, the ball hits the ceiling lamp, which falls down and flashes in multiple colors.",
+  "unsupported": [
+    "Crumpled paper texture on ball",
+    "Physics simulation of lamp detaching from ceiling cable",
+    "Continuous rainbow color cycle approximated by sequential light color changes"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "child_2",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "paper_ball",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "core",
+          "shape": "sphere",
+          "size": [0.2, 0.2, 0.2],
+          "pos": [0, 0.1, 0],
+          "color": "#e0e0e0"
+        },
+        {
+          "id": "fold_1",
+          "shape": "box",
+          "size": [0.15, 0.15, 0.15],
+          "pos": [0.03, 0.1, -0.02],
+          "rot": [15, 30, 10],
+          "color": "#cccccc"
+        },
+        {
+          "id": "fold_2",
+          "shape": "box",
+          "size": [0.14, 0.14, 0.14],
+          "pos": [-0.02, 0.12, 0.03],
+          "rot": [-20, 45, -15],
+          "color": "#dcdcdc"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "source": "library",
+      "ref": "lamp"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_1",
+          "offset": [0, 0, 1]
+        },
+        "facing": {
+          "look_at": "child_2"
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_2",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_3",
+          "offset": [0, 0, 1]
+        },
+        "facing": {
+          "look_at": "child_1"
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "paper_ball",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_1",
+          "offset": [0, 0, 0.5]
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "lamp",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "ceiling_light",
+          "offset": [0, -0.2, 0]
+        }
+      }
+    },
+    {
+      "t": 0,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide"
+      }
+    },
+    {
+      "t": 0.5,
+      "dur": 1.5,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Пас! Внимавай!"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 1,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 1.2,
+      "dur": 1.2,
+      "actor": "paper_ball",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "desk_3",
+          "offset": [0, 0, 0.5]
+        }
+      }
+    },
+    {
+      "t": 2.2,
+      "dur": 1.5,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Стрелям към вратата!"
+      }
+    },
+    {
+      "t": 2.5,
+      "dur": 1,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 2.7,
+      "dur": 1.5,
+      "actor": "paper_ball",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {
+            "anchor": "floor_center",
+            "offset": [0, 1.8, 0]
+          },
+          {
+            "anchor": "ceiling_light",
+            "offset": [0, -0.2, 0]
+          }
+        ]
+      }
+    },
+    {
+      "t": 4.2,
+      "dur": 0.8,
+      "actor": "paper_ball",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "floor_center",
+          "offset": [0.5, 0, 0.5]
+        }
+      }
+    },
+    {
+      "t": 4.2,
+      "dur": 1.2,
+      "actor": "lamp",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "floor_center",
+          "offset": [0, 0, 0]
+        }
+      }
+    },
+    {
+      "t": 4.2,
+      "dur": 1.2,
+      "actor": "lamp",
+      "action": "rotate",
+      "params": {
+        "axis": "z",
+        "degrees": 90
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "scared"
+      }
+    },
+    {
+      "t": 4.8,
+      "dur": 1.5,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Опаа! Лампата падна!"
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 1.5,
+      "actor": "lamp",
+      "action": "light",
+      "params": {
+        "color": "#ff0000",
+        "intensity": 2
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 6,
+      "actor": "lamp",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 15
+      }
+    },
+    {
+      "t": 7,
+      "dur": 1.5,
+      "actor": "lamp",
+      "action": "light",
+      "params": {
+        "color": "#00ff00",
+        "intensity": 2
+      }
+    },
+    {
+      "t": 8.5,
+      "dur": 1.5,
+      "actor": "lamp",
+      "action": "light",
+      "params": {
+        "color": "#0088ff",
+        "intensity": 2.5
+      }
+    },
+    {
+      "t": 10,
+      "dur": 3,
+      "actor": "lamp",
+      "action": "light",
+      "params": {
+        "color": "#ff00ff",
+        "intensity": 3
+      }
+    },
+    {
+      "t": 7.5,
+      "dur": 2,
+      "actor": "child_2",
+      "action": "say",
+      "params": {
+        "text_bg": "Гледай, свети като дискотека!"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    },
+    {
+      "t": 8,
+      "dur": 3,
+      "actor": "child_2",
+      "action": "play_anim",
+      "params": {
+        "name": "clap"
+      }
+    }
+  ]
+}

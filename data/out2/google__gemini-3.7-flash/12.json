@@ -1,0 +1,364 @@
+{
+  "title": "Летящи рибки от магическа книга",
+  "duration": 15,
+  "setting": "classroom",
+  "lang_note": "A magic book on a desk opens, glowing fish fly out around the room, and a girl chases and catches them with a net.",
+  "unsupported": [
+    "animated book opening cover",
+    "explicit net scooping physics/catching mechanic (approximated by moving girl near fish and despawning them)"
+  ],
+  "assets": [
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    },
+    {
+      "id": "book_1",
+      "source": "library",
+      "ref": "book"
+    },
+    {
+      "id": "butterfly_net",
+      "source": "new",
+      "rig": "static",
+      "parts": [
+        {
+          "id": "handle",
+          "shape": "cylinder",
+          "size": [0.03, 0.9, 0.03],
+          "pos": [0, 0.45, 0],
+          "color": "#8b5a2b"
+        },
+        {
+          "id": "ring",
+          "shape": "torus",
+          "size": [0.35, 0.03, 0.35],
+          "pos": [0, 0.95, 0],
+          "rot": [90, 0, 0],
+          "color": "#4a90e2"
+        },
+        {
+          "id": "mesh_bag",
+          "shape": "cone",
+          "size": [0.3, 0.4, 0.3],
+          "pos": [0, 0.95, -0.2],
+          "rot": [-90, 0, 0],
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "id": "fish_1",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.15, 0.15, 0.35],
+          "pos": [0, 0, 0],
+          "rot": [90, 0, 0],
+          "color": "#ff7043"
+        },
+        {
+          "id": "tail",
+          "shape": "cone",
+          "size": [0.05, 0.2, 0.25],
+          "pos": [0, 0, -0.25],
+          "rot": [-90, 0, 0],
+          "color": "#ffca28"
+        },
+        {
+          "id": "fin_left",
+          "shape": "box",
+          "size": [0.12, 0.02, 0.08],
+          "pos": [-0.1, 0, 0.05],
+          "rot": [0, 20, 20],
+          "color": "#ffca28"
+        },
+        {
+          "id": "fin_right",
+          "shape": "box",
+          "size": [0.12, 0.02, 0.08],
+          "pos": [0.1, 0, 0.05],
+          "rot": [0, -20, -20],
+          "color": "#ffca28"
+        }
+      ]
+    },
+    {
+      "id": "fish_2",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.14, 0.14, 0.32],
+          "pos": [0, 0, 0],
+          "rot": [90, 0, 0],
+          "color": "#29b6f6"
+        },
+        {
+          "id": "tail",
+          "shape": "cone",
+          "size": [0.05, 0.18, 0.22],
+          "pos": [0, 0, -0.22],
+          "rot": [-90, 0, 0],
+          "color": "#ab47bc"
+        },
+        {
+          "id": "fin_left",
+          "shape": "box",
+          "size": [0.1, 0.02, 0.07],
+          "pos": [-0.09, 0, 0.04],
+          "rot": [0, 20, 20],
+          "color": "#ab47bc"
+        },
+        {
+          "id": "fin_right",
+          "shape": "box",
+          "size": [0.1, 0.02, 0.07],
+          "pos": [0.09, 0, 0.04],
+          "rot": [0, -20, -20],
+          "color": "#ab47bc"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [-0.8, 0, 0]
+        },
+        "facing": 90
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "book_1",
+      "action": "place",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [0, 0.76, 0]
+        },
+        "facing": 0
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "butterfly_net",
+      "action": "attach",
+      "params": {
+        "to": "child_1",
+        "slot": "hand_right",
+        "offset": [0, 0, 0]
+      }
+    },
+    {
+      "t": 0,
+      "dur": 4,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "desk_2"
+      }
+    },
+    {
+      "t": 1,
+      "dur": 3,
+      "actor": "book_1",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 15
+      }
+    },
+    {
+      "t": 1.5,
+      "dur": 2,
+      "actor": "book_1",
+      "action": "light",
+      "params": {
+        "color": "#00e5ff",
+        "intensity": 2.5
+      }
+    },
+    {
+      "t": 2,
+      "dur": 0,
+      "actor": "fish_1",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [0, 0.9, 0]
+        },
+        "facing": 45
+      }
+    },
+    {
+      "t": 2.3,
+      "dur": 0,
+      "actor": "fish_2",
+      "action": "spawn",
+      "params": {
+        "at": {
+          "anchor": "desk_2",
+          "offset": [0.1, 0.95, 0]
+        },
+        "facing": -45
+      }
+    },
+    {
+      "t": 2.3,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Леле! Летящи рибки!"
+      }
+    },
+    {
+      "t": 2.5,
+      "dur": 5,
+      "actor": "fish_1",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {
+            "anchor": "board",
+            "offset": [-0.5, 1.8, 1.2]
+          },
+          {
+            "anchor": "ceiling_light",
+            "offset": [0, -0.6, 0]
+          },
+          {
+            "anchor": "window",
+            "offset": [0, 1.5, 0.8]
+          }
+        ]
+      }
+    },
+    {
+      "t": 2.8,
+      "dur": 6,
+      "actor": "fish_2",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          {
+            "anchor": "window",
+            "offset": [0.4, 1.6, 0.5]
+          },
+          {
+            "anchor": "carpet",
+            "offset": [0, 1.4, 0]
+          },
+          {
+            "anchor": "teacher_desk",
+            "offset": [0, 1.5, 0.5]
+          }
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "dur": 11,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 4.5,
+      "dur": 2.5,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "board",
+          "offset": [-0.5, 0, 1.2]
+        },
+        "gait": "run"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 0.8,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "jump"
+      }
+    },
+    {
+      "t": 7.5,
+      "dur": 0,
+      "actor": "fish_1",
+      "action": "despawn",
+      "params": {}
+    },
+    {
+      "t": 8,
+      "dur": 2.5,
+      "actor": "child_1",
+      "action": "move_to",
+      "params": {
+        "to": {
+          "anchor": "teacher_desk",
+          "offset": [0, 0, 0.8]
+        },
+        "gait": "run"
+      }
+    },
+    {
+      "t": 8.8,
+      "dur": 0,
+      "actor": "fish_2",
+      "action": "despawn",
+      "params": {}
+    },
+    {
+      "t": 11,
+      "dur": 1.5,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "clap"
+      }
+    },
+    {
+      "t": 12,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Хванах ги и двете!"
+      }
+    },
+    {
+      "t": 13,
+      "dur": 2,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "laugh"
+      }
+    }
+  ]
+}

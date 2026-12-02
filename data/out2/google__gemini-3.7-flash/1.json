@@ -1,0 +1,256 @@
+{
+  "title": "Драконът на покрива",
+  "duration": 20,
+  "setting": "roof",
+  "lang_note": "A dragon flies above the school, lands on the roof eave, breathes fire, transforms into a child who sits down and swings legs.",
+  "unsupported": [],
+  "assets": [
+    {
+      "id": "dragon",
+      "source": "new",
+      "rig": "winged",
+      "parts": [
+        {
+          "id": "body",
+          "shape": "capsule",
+          "size": [0.9, 1.2, 1.6],
+          "pos": [0, 0.9, 0],
+          "color": "#2e7d32"
+        },
+        {
+          "id": "neck",
+          "shape": "cylinder",
+          "size": [0.4, 0.7, 0.4],
+          "pos": [0, 1.4, 0.7],
+          "rot": [-25, 0, 0],
+          "color": "#388e3c"
+        },
+        {
+          "id": "head",
+          "shape": "box",
+          "size": [0.5, 0.45, 0.7],
+          "pos": [0, 1.8, 1.0],
+          "color": "#43a047"
+        },
+        {
+          "id": "wing_left",
+          "shape": "box",
+          "size": [1.4, 0.05, 0.8],
+          "pos": [-0.9, 1.1, 0],
+          "rot": [0, 0, 15],
+          "color": "#1b5e20"
+        },
+        {
+          "id": "wing_right",
+          "shape": "box",
+          "size": [1.4, 0.05, 0.8],
+          "pos": [0.9, 1.1, 0],
+          "rot": [0, 0, -15],
+          "color": "#1b5e20"
+        },
+        {
+          "id": "tail",
+          "shape": "cone",
+          "size": [0.35, 1.2, 0.35],
+          "pos": [0, 0.8, -1.0],
+          "rot": [80, 0, 0],
+          "color": "#2e7d32"
+        },
+        {
+          "id": "leg_front_left",
+          "shape": "cylinder",
+          "size": [0.2, 0.5, 0.2],
+          "pos": [-0.35, 0.25, 0.4],
+          "color": "#1b5e20"
+        },
+        {
+          "id": "leg_front_right",
+          "shape": "cylinder",
+          "size": [0.2, 0.5, 0.2],
+          "pos": [0.35, 0.25, 0.4],
+          "color": "#1b5e20"
+        },
+        {
+          "id": "leg_back_left",
+          "shape": "cylinder",
+          "size": [0.25, 0.5, 0.25],
+          "pos": [-0.4, 0.25, -0.4],
+          "color": "#1b5e20"
+        },
+        {
+          "id": "leg_back_right",
+          "shape": "cylinder",
+          "size": [0.25, 0.5, 0.25],
+          "pos": [0.4, 0.25, -0.4],
+          "color": "#1b5e20"
+        }
+      ],
+      "joints": [
+        {
+          "id": "joint_wing_l",
+          "part": "wing_left",
+          "pivot": [-0.45, 1.1, 0],
+          "axis": "z"
+        },
+        {
+          "id": "joint_wing_r",
+          "part": "wing_right",
+          "pivot": [0.45, 1.1, 0],
+          "axis": "z"
+        }
+      ]
+    },
+    {
+      "id": "child_1",
+      "source": "library",
+      "ref": "child"
+    }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "dragon",
+      "action": "spawn",
+      "params": {
+        "at": "sky_above_school",
+        "facing": 180
+      }
+    },
+    {
+      "t": 0,
+      "dur": 0,
+      "actor": "dragon",
+      "action": "camera",
+      "params": {
+        "shot": "wide",
+        "target": "dragon"
+      }
+    },
+    {
+      "t": 0,
+      "dur": 5,
+      "actor": "dragon",
+      "action": "play_anim",
+      "params": {
+        "name": "flap",
+        "loop": true
+      }
+    },
+    {
+      "t": 0,
+      "dur": 5,
+      "actor": "dragon",
+      "action": "fly_path",
+      "params": {
+        "path": [
+          "sky_above_school",
+          {
+            "anchor": "roof_eave",
+            "offset": [0, 4, -2]
+          },
+          {
+            "anchor": "roof_eave",
+            "offset": [0, 1.5, 0]
+          }
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "dragon",
+      "action": "move_to",
+      "params": {
+        "to": "roof_eave",
+        "facing": 0
+      }
+    },
+    {
+      "t": 5,
+      "dur": 2,
+      "actor": "dragon",
+      "action": "play_anim",
+      "params": {
+        "name": "land"
+      }
+    },
+    {
+      "t": 6,
+      "dur": 0,
+      "actor": "dragon",
+      "action": "camera",
+      "params": {
+        "shot": "follow",
+        "target": "dragon"
+      }
+    },
+    {
+      "t": 7,
+      "dur": 3.5,
+      "actor": "dragon",
+      "action": "emit_particles",
+      "params": {
+        "type": "fire",
+        "rate": 30
+      }
+    },
+    {
+      "t": 10.5,
+      "dur": 1.5,
+      "actor": "dragon",
+      "action": "emit_particles",
+      "params": {
+        "type": "sparkles",
+        "rate": 20
+      }
+    },
+    {
+      "t": 12,
+      "dur": 0,
+      "actor": "dragon",
+      "action": "transform_into",
+      "params": {
+        "to": "child_1"
+      }
+    },
+    {
+      "t": 12,
+      "dur": 0,
+      "actor": "child_1",
+      "action": "camera",
+      "params": {
+        "shot": "close",
+        "target": "child_1"
+      }
+    },
+    {
+      "t": 12,
+      "dur": 1.5,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "sit"
+      }
+    },
+    {
+      "t": 13.5,
+      "dur": 6.5,
+      "actor": "child_1",
+      "action": "play_anim",
+      "params": {
+        "name": "swing_legs",
+        "loop": true
+      }
+    },
+    {
+      "t": 14,
+      "dur": 3,
+      "actor": "child_1",
+      "action": "say",
+      "params": {
+        "text_bg": "Харесва ми да седя на покрива!"
+      }
+    }
+  ]
+}
